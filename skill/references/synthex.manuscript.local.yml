@@ -1,0 +1,41 @@
+# SynthEx 매뉴스크립트 프로필의 지역 설정.
+#
+# 원본은 _models/synthex/configs/synthex.manuscript.yml 이며 두 가지만 바꿨다.
+#   1. completion.enabled 를 false 로 두어 AiZynthFinder 보완 단계를 끈다.
+#      경로 탐색은 이미 AiZynthFinder 를 따로 돌려 확보했고, SynthEx 는 LLM 기반
+#      전략 수립이 어떤 경로를 내는지 비교하는 용도로만 쓴다.
+#   2. aizynthfinder_config 와 external_asset_manifest 를 생략한다.
+#      둘 다 선택 항목이며 보완 단계를 끄면 필요 없다.
+#
+# LLM 호출은 google-genai SDK 가 GOOGLE_GEMINI_BASE_URL 환경변수를 읽어
+# BAZE API 게이트웨이로 나간다. SynthEx 소스는 수정하지 않았다.
+format_version: synthex-config-1.0
+profile: manuscript
+
+llm:
+  provider: gemini
+  model: gemini-3.1-pro-preview
+  use_vertex_ai: false
+  timeout_seconds: 600
+  max_attempts: 3
+  thinking_level: null
+
+agents:
+  strategy_count: 3
+  route_step_limit: 25
+  route_proposal_attempts: 3
+  edit_iteration_limit: 6
+  editor_turn_limit: 60
+  strategy_temperature: 0.1
+  route_temperature: 0.3
+  critic_temperature: 0.1
+  editor_temperature: 0.3
+  analyst_temperature: 0.3
+  strategy_thinking_level: null
+  route_thinking_level: medium
+  critic_thinking_level: medium
+  editor_thinking_level: medium
+  analyst_thinking_level: null
+
+completion:
+  enabled: false

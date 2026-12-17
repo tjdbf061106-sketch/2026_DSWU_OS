@@ -1,0 +1,6 @@
+{
+  "name": "ibuprofen",
+  "name_ko": "이부프로펜",
+  "smiles": "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+  "selection_rationale": "AiZynthFinder 기본 설정에서 재고로 완결되는 4단계 경로가 최상위로 탐색되었고, 목표 분자가 ZINC 재고에 없어 재고 보충이나 탐색 설정 변경 없이 다단계 경로를 얻을 수 있었다."
+}

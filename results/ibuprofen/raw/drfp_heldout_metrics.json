@@ -1,0 +1,22 @@
+{
+  "dataset": "AstraZeneca ELN yield data bundled with reymond-group/drfp",
+  "dataset_path": "data/az/az-2048-3-true.pkl.gz",
+  "dataset_sha256": "478a89e504dabe78cc4bc862a1efddb38b47d9bc51fb2f0b5ad342ba02552e50",
+  "official_split_index": 0,
+  "train_plus_validation_samples": 577,
+  "train_plus_validation_note": "The upstream split draws the validation set as a 10 % sample of the training set and concatenates the two before fitting, so this count includes that overlap.",
+  "test_samples": 225,
+  "fingerprint_dimensions": 2048,
+  "random_forest_trees": 1000,
+  "random_forest_random_state": 42,
+  "mean_baseline_prediction_percent": 41.112946273830154,
+  "mean_baseline_mae_percentage_points": 26.362973387252072,
+  "drfp_random_forest_mae_percentage_points": 20.814174348959785,
+  "drfp_random_forest_r2": 0.23103143783271252,
+  "versions": {
+    "python": "3.10.11",
+    "drfp": "0.3.7",
+    "numpy": "2.2.6",
+    "scikit_learn": "1.7.2"
+  }
+}

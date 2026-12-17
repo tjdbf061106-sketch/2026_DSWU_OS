@@ -1,0 +1,106 @@
+{
+  "aizynthfinder": {
+    "role": "합성 경로",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "version": "4.4.1",
+    "install_method": "pip install aizynthfinder==4.4.1 (conda env: aizynth, python 3.10)",
+    "expansion_policy": "uspto (uspto_model.onnx + uspto_templates.csv.gz)",
+    "filter_policy": "uspto (uspto_filter_model.onnx)",
+    "stock": "zinc (zinc_stock.hdf5)",
+    "executed": true
+  },
+  "synthex": {
+    "role": "합성 경로",
+    "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+    "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+    "profile": "manuscript",
+    "config": "skill/references/synthex.manuscript.local.yml",
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.1-pro-preview",
+    "llm_served_by": "BAZE API Gateway (https://factchat-cloud.mindlogic.ai/v1/gateway/gemini)",
+    "llm_routing_note": "SynthEx 는 google-genai SDK 를 쓰고, 이 SDK 가 GOOGLE_GEMINI_BASE_URL 환경변수를 읽는다. 따라서 SynthEx 의 LLM 호출 코드는 수정하지 않고 환경변수만으로 게이트웨이를 경유시켰다. API 키는 환경변수에만 두었고 설정 파일과 산출물에는 기록하지 않았다.",
+    "completion_stage_enabled": false,
+    "completion_stage_note": "AiZynthFinder 보완 단계는 껐다. 경로 탐색은 AiZynthFinder 를 따로 돌려 확보했고, SynthEx 는 LLM 기반 전략 수립이 어떤 경로를 내는지 비교하는 용도로 썼다.",
+    "local_patches": [
+      "src/synthex/artifacts.py (4곳): write_text/read_text 에 encoding='utf-8' 과 newline='\\n' 을 지정했다."
+    ],
+    "local_patch_reason": "write_checkpoint 는 digest 를 LF 문자열로 계산하는데 Windows 의 텍스트 모드 쓰기가 LF 를 CRLF 로 바꿔 저장한다. 그래서 같은 내용인데도 read_checkpoint 의 digest 대조가 실패하고 'checkpoint digest mismatch: strategies.json' 으로 중단됐다. 실제 바이트로 확인한 결과 디스크 파일은 946ce2b1..., LF 로 되돌리면 7e7eabff... 로 manifest 가 기대한 값과 일치했다. 수정 전 원본은 artifacts.py.orig 로 보존했다.",
+    "run_id": "4f1c0834528516d9",
+    "completed_stages": [
+      "strategies",
+      "routes",
+      "reviewed_routes",
+      "analyses",
+      "stitched_routes"
+    ],
+    "llm_usage": {
+      "calls": 18,
+      "input_tokens": 58153,
+      "cached_input_tokens": 2514,
+      "output_tokens": 7880,
+      "thought_tokens": 19016,
+      "total_tokens": 85049
+    },
+    "stage_durations_seconds": {
+      "strategies": 15.2,
+      "routes": 62.6,
+      "reviewed_routes": 87.7,
+      "analyses": 132.2,
+      "stitched_routes": 0.0
+    },
+    "status": "complete",
+    "executed": true
+  },
+  "askcos_context_recommender": {
+    "role": "합성 조건",
+    "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+    "commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+    "model": "v2 FP",
+    "endpoint": "POST /api/v2/condition/FP",
+    "request_fields": [
+      "smiles",
+      "reagents",
+      "n_conditions"
+    ],
+    "served_by": "uvicorn app.main:app --host 127.0.0.1 --port 8901",
+    "docker_used": false,
+    "docker_note": "공식 배포는 Docker 이미지이지만, Dockerfile 이 설치하는 것과 같은 스택(python 3.8.17 + rdkit 2020.09.5 + tensorflow-cpu 2.7.4)을 conda 환경으로 직접 재현해 uvicorn 으로 띄웠다. 기본 포트 9901 은 이 컴퓨터에서 Windows 예약 구간(9812-9911)에 속해 바인딩할 수 없어 8901 을 썼다.",
+    "temperature_unit": "kelvin",
+    "score_meaning": "반응물별 점수의 곱이며 수율이 아니다",
+    "executed": true
+  },
+  "parrot": {
+    "role": "합성 조건",
+    "repository": "https://github.com/wangxr0526/Parrot",
+    "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+    "checkpoint": "outputs/Parrot_train_in_USPTO_Condition_enhance",
+    "config": "configs/config_inference_use_uspto.yaml",
+    "predicts_temperature": false,
+    "score_meaning": "빔 서치 로그 확률 순위 점수이며 수율이 아니다",
+    "local_patches": [
+      "inference.py: test_df.text.parallel_apply -> test_df.text.apply (pandarallel 이 Windows spawn 에서 작업자 프로세스에 함수를 전달하지 못해 NameError 가 난다)",
+      "models/utils.py: DataFrame.append -> pd.concat (pandas 2.x 에서 제거된 API)"
+    ],
+    "local_patch_note": "수정 전 원본을 같은 위치에 *.orig 로 보존했다. 두 수정 모두 Windows 호환성과 라이브러리 버전 문제이며 예측 로직은 바꾸지 않는다.",
+    "executed": true
+  },
+  "yield_bert": {
+    "role": "수율",
+    "repository": "https://github.com/rxn4chemistry/rxn_yields",
+    "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+    "checkpoint": "trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+    "training_reaction_class": "Buchwald-Hartwig coupling",
+    "applicable_to_route_steps": false,
+    "executed": true
+  },
+  "drfp": {
+    "role": "수율",
+    "repository": "https://github.com/reymond-group/drfp",
+    "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "version": "0.3.7",
+    "regressor": "random forest (n_estimators=1000, random_state=42)",
+    "training_data": "data/az/az-2048-3-true.pkl.gz, 공식 분할 0번",
+    "applicable_to_route_steps": false,
+    "executed": true
+  }
+}

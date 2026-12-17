@@ -1,0 +1,45 @@
+{
+  "run": "plain",
+  "description": "라이브러리 기본 한도로 실행한 비교 기준",
+  "aizynthfinder_version": "4.4.1",
+  "target_smiles": "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+  "target_in_original_stock": false,
+  "selected_expansion_policy": "uspto",
+  "selected_stock": "zinc",
+  "limits": {
+    "iteration_limit": 100,
+    "time_limit_seconds": 120,
+    "max_transforms": 6,
+    "seed": 20261217
+  },
+  "statistics": {
+    "target": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "search_time": 28.6667537689209,
+    "first_solution_time": 23.318276166915894,
+    "first_solution_iteration": 79,
+    "number_of_nodes": 477,
+    "max_transforms": 6,
+    "max_children": 50,
+    "number_of_routes": 127,
+    "number_of_solved_routes": 1,
+    "top_score": 0.975,
+    "is_solved": true,
+    "number_of_steps": 4,
+    "number_of_precursors": 2,
+    "number_of_precursors_in_stock": 2,
+    "precursors_in_stock": "CC(C)C(=O)c1ccc(F)cc1, CCOC(=O)C(C)C(=O)OCC",
+    "precursors_not_in_stock": "",
+    "precursors_availability": "zinc;zinc",
+    "policy_used_counts": {
+      "uspto": 476
+    },
+    "profiling": {
+      "expansion_calls": 389,
+      "reactants_generations": 4858,
+      "iterations": 100
+    }
+  },
+  "multistep_solved_route_indices": [
+    0
+  ]
+}

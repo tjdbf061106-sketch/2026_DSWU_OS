@@ -1,0 +1,50 @@
+{
+  "note": "AiZynthFinder 의 USPTO 템플릿 라벨이 네 단계 모두 '0.0 Unrecognized' 로 나와 반응 유형을 제공하지 못했다. 그래서 각 단계의 구조 변화를 직접 검토해 분류를 붙이고, 그 근거가 되는 원자 수지를 RDKit 으로 확인하도록 했다. 분류는 사람이 붙인 해석이며 모델 출력이 아니다. 역합성 반응 SMILES 는 부산물을 기록하지 않으므로 원자 수지가 맞지 않는 것이 정상이며, 줄어든 원자가 예상 부산물과 일치하는지를 확인하는 방식으로 검증했다.",
+  "steps": {
+    "rxn-94233898": {
+      "class": "malonate_arylation",
+      "title": "말로네이트 음이온에 의한 방향족 친핵 치환",
+      "reference_reaction_type": "nucleophilic aromatic substitution (SNAr) / malonic ester synthesis",
+      "description": "다이에틸 메틸말로네이트의 두 에스터 사이 탄소는 산성이어서 염기로 음이온을 만들 수 있다. 이 음이온이 4'-플루오로이소뷰티로페논의 플루오린이 붙은 탄소를 공격하고 플루오린이 떨어져 나간다. 파라 위치의 케톤이 음전하를 안정화해 주기 때문에 이 자리가 공격받는다. 형식적인 변화는 C-F 결합이 끊어지고 C-C 결합이 생기는 것이다.",
+      "model_support": "ASKCOS 와 Parrot 모두 1순위로 NaH 를 제시했고 용매도 둘 다 비양성자성(THF, DMF)이다. 말로네이트 음이온을 만들어야 한다는 해석과 들어맞는다.",
+      "expected_byproducts": [
+        "HF"
+      ],
+      "byproduct_note": "플루오린화수소가 염기에 붙잡혀 빠진다. 잃은 F1 H1 이 여기에 해당한다."
+    },
+    "rxn-ce6ea061": {
+      "class": "monoester_hydrolysis",
+      "title": "말로네이트 다이에스터의 선택적 단일 가수분해",
+      "reference_reaction_type": "base-mediated ester hydrolysis (saponification)",
+      "description": "두 개의 에틸 에스터 중 하나만 가수분해되어 카르복실산이 된다. 에틸기 하나가 빠지고 그 자리에 수소가 들어오므로 형식적으로 C2H4 가 줄어든다. 남은 에스터는 다음 단계까지 유지된다.",
+      "model_support": "ASKCOS 1순위는 에탄올 + 물 + KOH, Parrot 1순위는 에탄올 + KOH 이다. 두 모델이 알코올성 염기 조건이라는 같은 답을 냈다.",
+      "expected_byproducts": [
+        "CCO"
+      ],
+      "byproduct_note": "에스터에서 떨어진 에톡시기가 에탄올로 나간다. 기록상으로는 C2 H4 가 줄어든 것으로 보인다."
+    },
+    "rxn-683b3dd0": {
+      "class": "aryl_ketone_deoxygenation",
+      "title": "아릴 케톤의 메틸렌으로의 환원",
+      "reference_reaction_type": "catalytic hydrogenolysis of a benzylic ketone",
+      "description": "아릴 케톤의 C=O 가 CH2 로 바뀌어 이소뷰틸기가 완성된다. 산소 하나가 빠지고 수소 둘이 더해진다. 벤질 위치의 케톤이라 수소화 분해가 잘 일어나는 자리다.",
+      "model_support": "ASKCOS 1순위는 에탄올 + H2 + Pd, Parrot 1순위는 Pd + 에탄올 이다. 두 모델이 독립적으로 팔라듐 촉매 수소화를 지목했다.",
+      "expected_byproducts": [
+        "O"
+      ],
+      "byproduct_note": "케톤의 산소가 물로 빠지고 수소는 반응물인 H2 에서 온다. 기록상으로는 O1 이 줄고 H2 가 늘어난 것으로 보인다."
+    },
+    "rxn-b3aaebe2": {
+      "class": "decarboxylation_deesterification",
+      "title": "탈카르복실화 및 잔여 에스터 제거",
+      "reference_reaction_type": "malonic ester synthesis work-up (hydrolysis then decarboxylation)",
+      "description": "말로닉 에스터 합성의 마무리 단계다. 남아 있던 에틸 에스터가 가수분해되고 생성된 이중 카르복실산에서 이산화탄소 하나가 빠지면서 이부프로펜이 된다. 형식적으로 CO2 와 C2H4 가 함께 줄어든다.",
+      "model_support": "ASKCOS 1순위는 NaOH 86.4 °C, Parrot 1순위는 에탄올 + NaOH 이다. 탈카르복실화에 필요한 고온 염기 조건과 일치한다.",
+      "expected_byproducts": [
+        "O=C=O",
+        "CCO"
+      ],
+      "byproduct_note": "이산화탄소와 에탄올이 함께 빠진다. 잃은 C3 H4 O2 는 CO2 와 C2H4 의 합에 해당한다."
+    }
+  }
+}

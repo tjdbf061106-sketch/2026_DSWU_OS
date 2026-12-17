@@ -1,0 +1,51 @@
+{
+  "note": "SMILES -> 한국어/영어 이름 대응표. 분자식은 RDKit CalcMolFormula 로 확인했다. 같은 물질을 ASKCOS 와 Parrot 이 서로 다른 SMILES 로 쓰는 경우가 있어 표기 차이를 note 에 남긴다.",
+  "compounds": {
+    "CC(C)Cc1ccc(C(C)C(=O)O)cc1": {"ko": "이부프로펜", "en": "ibuprofen", "note": "목표 물질"},
+    "CC(C)C(=O)c1ccc(F)cc1": {"ko": "4'-플루오로이소뷰티로페논", "en": "4'-fluoroisobutyrophenone", "formula": "C10H11FO"},
+    "CCOC(=O)C(C)C(=O)OCC": {"ko": "다이에틸 메틸말로네이트", "en": "diethyl methylmalonate", "formula": "C8H14O4"},
+    "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1": {"ko": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트", "en": "diethyl 2-methyl-2-[4-(2-methylpropanoyl)phenyl]malonate", "formula": "C18H24O5"},
+    "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1": {"ko": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산", "en": "3-ethoxy-2-methyl-2-[4-(2-methylpropanoyl)phenyl]-3-oxopropanoic acid", "formula": "C16H20O5", "note": "말로네이트 다이에스터의 한쪽만 가수분해된 모노에스터-모노산"},
+    "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1": {"ko": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산", "en": "3-ethoxy-2-methyl-2-[4-(2-methylpropyl)phenyl]-3-oxopropanoic acid", "formula": "C16H22O4", "note": "케톤이 메틸렌으로 환원된 중간체"},
+
+    "O": {"ko": "물", "en": "water"},
+    "CCO": {"ko": "에탄올", "en": "ethanol"},
+    "CO": {"ko": "메탄올", "en": "methanol"},
+    "OCCO": {"ko": "에틸렌글라이콜", "en": "ethylene glycol"},
+    "CC(=O)O": {"ko": "아세트산", "en": "acetic acid"},
+    "CCOC(C)=O": {"ko": "에틸 아세테이트", "en": "ethyl acetate"},
+    "CN(C)C=O": {"ko": "DMF", "en": "N,N-dimethylformamide"},
+    "CS(C)=O": {"ko": "DMSO", "en": "dimethyl sulfoxide"},
+    "C1CCOC1": {"ko": "THF", "en": "tetrahydrofuran"},
+    "Cc1ccccc1": {"ko": "톨루엔", "en": "toluene"},
+
+    "[NaH]": {"ko": "수소화나트륨", "en": "sodium hydride", "note": "ASKCOS 표기(중성 원자형)"},
+    "[H-].[Na+]": {"ko": "수소화나트륨", "en": "sodium hydride", "note": "Parrot 표기(이온 분리형)"},
+    "O[Na]": {"ko": "수산화나트륨", "en": "sodium hydroxide", "note": "ASKCOS 표기(O-Na 연결형)"},
+    "[Na+].[OH-]": {"ko": "수산화나트륨", "en": "sodium hydroxide", "note": "Parrot 표기(이온 분리형)"},
+    "O[K]": {"ko": "수산화칼륨", "en": "potassium hydroxide", "note": "ASKCOS 표기(O-K 연결형)"},
+    "[K+].[OH-]": {"ko": "수산화칼륨", "en": "potassium hydroxide", "note": "Parrot 표기(이온 분리형)"},
+    "[Li+].[OH-]": {"ko": "수산화리튬", "en": "lithium hydroxide"},
+    "CC(C)(C)[O-].[K+]": {"ko": "칼륨 tert-뷰톡사이드", "en": "potassium tert-butoxide"},
+    "O=C([O-])[O-].[K+].[K+]": {"ko": "탄산칼륨", "en": "potassium carbonate"},
+    "O=P([O-])([O-])[O-].[K+].[K+].[K+]": {"ko": "인산삼칼륨", "en": "tripotassium phosphate"},
+    "C[Si](C)(C)[N-][Si](C)(C)C.[Li+]": {"ko": "LiHMDS(리튬 비스(트라이메틸실릴)아마이드)", "en": "lithium bis(trimethylsilyl)amide", "formula": "C6H18LiNSi2"},
+    "[Cl-].[NH4+]": {"ko": "염화암모늄", "en": "ammonium chloride"},
+    "Cl": {"ko": "염화수소(염산)", "en": "hydrogen chloride", "formula": "HCl"},
+    "O=C(O)C(F)(F)F": {"ko": "트라이플루오로아세트산(TFA)", "en": "trifluoroacetic acid"},
+    "[O-][Cl+3]([O-])([O-])O": {"ko": "과염소산", "en": "perchloric acid", "formula": "HClO4"},
+
+    "[H][H]": {"ko": "수소 기체", "en": "dihydrogen"},
+    "[Pd]": {"ko": "팔라듐", "en": "palladium", "note": "담지 형태(예: Pd/C)를 구분하지 않은 금속 원자 표기"},
+    "[Cu]I": {"ko": "아이오딘화 구리(I)", "en": "copper(I) iodide", "formula": "CuI"},
+    "CC[SiH](CC)CC": {"ko": "트라이에틸실레인", "en": "triethylsilane", "formula": "C6H16Si"},
+    "B": {"ko": "보레인", "en": "borane", "formula": "H3B", "note": "SMILES 는 붕소 원자 하나이며 RDKit 이 H3B 로 채운다"},
+    "CNCCNC": {"ko": "N,N'-다이메틸에틸렌다이아민", "en": "N,N'-dimethylethylenediamine", "formula": "C4H12N2", "note": "구리 촉매 반응의 리간드로 쓰인다"}
+  },
+  "reaction_classes": {
+    "malonate_arylation": "말로네이트 음이온의 방향족 치환(아릴화)",
+    "monoester_hydrolysis": "말로네이트 다이에스터의 선택적 단일 가수분해",
+    "aryl_ketone_deoxygenation": "아릴 케톤의 메틸렌으로의 환원(탈산소)",
+    "decarboxylation_deesterification": "탈카르복실화 및 잔여 에스터 제거"
+  }
+}

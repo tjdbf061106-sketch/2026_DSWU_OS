@@ -1,0 +1,126 @@
+[
+  {
+    "forward_step": 1,
+    "unique_reaction_id": "rxn-94233898",
+    "retrosynthetic_depth": 4,
+    "forward_reaction_smiles": "CC(C)C(=O)c1ccc(F)cc1.CCOC(=O)C(C)C(=O)OCC>>CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+    "reactants": [
+      "CC(C)C(=O)c1ccc(F)cc1",
+      "CCOC(=O)C(C)C(=O)OCC"
+    ],
+    "product": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+    "policy_name": "uspto",
+    "policy_probability": 0.04520000144839287,
+    "template_label": "0.0 Unrecognized",
+    "template_code": 19233,
+    "supported_reaction_class": "malonate_arylation",
+    "reaction_class_source": "reviewed_by_hand",
+    "atom_balance_check": {
+      "precursor_formula": "C10H11FO.C8H14O4",
+      "product_formula": "C18H24O5",
+      "atoms_lost": {
+        "F": 1,
+        "H": 1
+      },
+      "atoms_gained": {},
+      "atom_balanced_as_recorded": false,
+      "expected_byproducts": [
+        "HF"
+      ],
+      "byproduct_note": "플루오린화수소가 염기에 붙잡혀 빠진다. 잃은 F1 H1 이 여기에 해당한다."
+    }
+  },
+  {
+    "forward_step": 2,
+    "unique_reaction_id": "rxn-ce6ea061",
+    "retrosynthetic_depth": 3,
+    "forward_reaction_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+    "reactants": [
+      "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1"
+    ],
+    "product": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+    "policy_name": "uspto",
+    "policy_probability": 0.008999999612569809,
+    "template_label": "0.0 Unrecognized",
+    "template_code": 18186,
+    "supported_reaction_class": "monoester_hydrolysis",
+    "reaction_class_source": "reviewed_by_hand",
+    "atom_balance_check": {
+      "precursor_formula": "C18H24O5",
+      "product_formula": "C16H20O5",
+      "atoms_lost": {
+        "C": 2,
+        "H": 4
+      },
+      "atoms_gained": {},
+      "atom_balanced_as_recorded": false,
+      "expected_byproducts": [
+        "CCO"
+      ],
+      "byproduct_note": "에스터에서 떨어진 에톡시기가 에탄올로 나간다. 기록상으로는 C2 H4 가 줄어든 것으로 보인다."
+    }
+  },
+  {
+    "forward_step": 3,
+    "unique_reaction_id": "rxn-683b3dd0",
+    "retrosynthetic_depth": 2,
+    "forward_reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+    "reactants": [
+      "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1"
+    ],
+    "product": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+    "policy_name": "uspto",
+    "policy_probability": 0.032499998807907104,
+    "template_label": "0.0 Unrecognized",
+    "template_code": 41562,
+    "supported_reaction_class": "aryl_ketone_deoxygenation",
+    "reaction_class_source": "reviewed_by_hand",
+    "atom_balance_check": {
+      "precursor_formula": "C16H20O5",
+      "product_formula": "C16H22O4",
+      "atoms_lost": {
+        "O": 1
+      },
+      "atoms_gained": {
+        "H": 2
+      },
+      "atom_balanced_as_recorded": false,
+      "expected_byproducts": [
+        "O"
+      ],
+      "byproduct_note": "케톤의 산소가 물로 빠지고 수소는 반응물인 H2 에서 온다. 기록상으로는 O1 이 줄고 H2 가 늘어난 것으로 보인다."
+    }
+  },
+  {
+    "forward_step": 4,
+    "unique_reaction_id": "rxn-b3aaebe2",
+    "retrosynthetic_depth": 1,
+    "forward_reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "reactants": [
+      "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1"
+    ],
+    "product": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "policy_name": "uspto",
+    "policy_probability": 0.0008999999845400453,
+    "template_label": "0.0 Unrecognized",
+    "template_code": 39702,
+    "supported_reaction_class": "decarboxylation_deesterification",
+    "reaction_class_source": "reviewed_by_hand",
+    "atom_balance_check": {
+      "precursor_formula": "C16H22O4",
+      "product_formula": "C13H18O2",
+      "atoms_lost": {
+        "C": 3,
+        "H": 4,
+        "O": 2
+      },
+      "atoms_gained": {},
+      "atom_balanced_as_recorded": false,
+      "expected_byproducts": [
+        "O=C=O",
+        "CCO"
+      ],
+      "byproduct_note": "이산화탄소와 에탄올이 함께 빠진다. 잃은 C3 H4 O2 는 CO2 와 C2H4 의 합에 해당한다."
+    }
+  }
+]

@@ -1,0 +1,774 @@
+{
+  "target": {
+    "name": "ibuprofen",
+    "name_ko": "이부프로펜",
+    "smiles": "CC(C)Cc1ccc(cc1)C(C)C(=O)O"
+  },
+  "route": {
+    "target_smiles": "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+    "target_in_original_stock": false,
+    "search": {
+      "aizynthfinder_version": "4.4.1",
+      "policy": "uspto",
+      "iterations": 100,
+      "time_limit_s": 120,
+      "max_transforms": 6,
+      "seed": 20261217,
+      "routes_generated": 127,
+      "routes_solved": 1,
+      "routes_exported": 10,
+      "stock_solved_multistep_routes": 1,
+      "stock_sources": [
+        "zinc"
+      ],
+      "catalog_entries": 0
+    },
+    "plain_run": {
+      "policy": "uspto",
+      "stock": "zinc",
+      "iterations": 100,
+      "time_limit_s": 120,
+      "top_score": 0.975,
+      "top_route_steps": 4,
+      "top_route_precursors": [
+        {
+          "smiles": "CC(C)C(=O)c1ccc(F)cc1",
+          "name_ko": "4'-플루오로이소뷰티로페논"
+        },
+        {
+          "smiles": "CCOC(=O)C(C)C(=O)OCC",
+          "name_ko": "다이에틸 메틸말로네이트"
+        }
+      ],
+      "multistep_solved_routes": 1
+    },
+    "steps": [
+      {
+        "forward_step": 1,
+        "id": "rxn-94233898",
+        "reaction_smiles": "CC(C)C(=O)c1ccc(F)cc1.CCOC(=O)C(C)C(=O)OCC>>CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+        "reaction_class": "malonate_arylation",
+        "reaction_class_ko": "말로네이트 음이온의 방향족 치환(아릴화)",
+        "reactants": [
+          {
+            "smiles": "CC(C)C(=O)c1ccc(F)cc1",
+            "name_ko": "4'-플루오로이소뷰티로페논",
+            "stock": "ZINC"
+          },
+          {
+            "smiles": "CCOC(=O)C(C)C(=O)OCC",
+            "name_ko": "다이에틸 메틸말로네이트",
+            "stock": "ZINC"
+          }
+        ],
+        "products": [
+          {
+            "smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+            "name_ko": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트"
+          }
+        ],
+        "policy_name": "uspto",
+        "policy_probability": 0.0452,
+        "template_label": "0.0 Unrecognized"
+      },
+      {
+        "forward_step": 2,
+        "id": "rxn-ce6ea061",
+        "reaction_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+        "reaction_class": "monoester_hydrolysis",
+        "reaction_class_ko": "말로네이트 다이에스터의 선택적 단일 가수분해",
+        "reactants": [
+          {
+            "smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+            "name_ko": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+            "stock": "앞 단계 생성물"
+          }
+        ],
+        "products": [
+          {
+            "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+            "name_ko": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산"
+          }
+        ],
+        "policy_name": "uspto",
+        "policy_probability": 0.009,
+        "template_label": "0.0 Unrecognized"
+      },
+      {
+        "forward_step": 3,
+        "id": "rxn-683b3dd0",
+        "reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+        "reaction_class": "aryl_ketone_deoxygenation",
+        "reaction_class_ko": "아릴 케톤의 메틸렌으로의 환원(탈산소)",
+        "reactants": [
+          {
+            "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+            "name_ko": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+            "stock": "앞 단계 생성물"
+          }
+        ],
+        "products": [
+          {
+            "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+            "name_ko": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산"
+          }
+        ],
+        "policy_name": "uspto",
+        "policy_probability": 0.0325,
+        "template_label": "0.0 Unrecognized"
+      },
+      {
+        "forward_step": 4,
+        "id": "rxn-b3aaebe2",
+        "reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+        "reaction_class": "decarboxylation_deesterification",
+        "reaction_class_ko": "탈카르복실화 및 잔여 에스터 제거",
+        "reactants": [
+          {
+            "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+            "name_ko": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+            "stock": "앞 단계 생성물"
+          }
+        ],
+        "products": [
+          {
+            "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+            "name_ko": "이부프로펜"
+          }
+        ],
+        "policy_name": "uspto",
+        "policy_probability": 0.0009,
+        "template_label": "0.0 Unrecognized"
+      }
+    ]
+  },
+  "conditions": {
+    "rxn-94233898": {
+      "askcos": [
+        {
+          "rank": 1,
+          "components": [
+            {
+              "smiles": "C1CCOC1",
+              "name_ko": "THF"
+            },
+            {
+              "smiles": "[NaH]",
+              "name_ko": "수소화나트륨"
+            }
+          ],
+          "temperature_K": 292.7,
+          "temperature_C": 19.55,
+          "score": 0.02273,
+          "review_flags": []
+        },
+        {
+          "rank": 2,
+          "components": [
+            {
+              "smiles": "O",
+              "name_ko": "물"
+            },
+            {
+              "smiles": "CS(C)=O",
+              "name_ko": "DMSO"
+            },
+            {
+              "smiles": "[NaH]",
+              "name_ko": "수소화나트륨"
+            }
+          ],
+          "temperature_K": 309.62,
+          "temperature_C": 36.47,
+          "score": 0.01022,
+          "review_flags": [
+            "수소화물과 물이 한 후보에 있다. 수소화물이 물과 반응해 H2를 내며 소모된다."
+          ]
+        },
+        {
+          "rank": 3,
+          "components": [
+            {
+              "smiles": "O",
+              "name_ko": "물"
+            },
+            {
+              "smiles": "C1CCOC1",
+              "name_ko": "THF"
+            },
+            {
+              "smiles": "[NaH]",
+              "name_ko": "수소화나트륨"
+            }
+          ],
+          "temperature_K": 296.59,
+          "temperature_C": 23.44,
+          "score": 0.00654,
+          "review_flags": [
+            "수소화물과 물이 한 후보에 있다. 수소화물이 물과 반응해 H2를 내며 소모된다."
+          ]
+        }
+      ],
+      "parrot": [
+        {
+          "rank": 1,
+          "slots": {
+            "solvent1": {
+              "smiles": "CN(C)C=O",
+              "name_ko": "DMF"
+            },
+            "reagent1": {
+              "smiles": "[H-].[Na+]",
+              "name_ko": "수소화나트륨"
+            }
+          },
+          "score": -1.9308
+        },
+        {
+          "rank": 2,
+          "slots": {
+            "solvent1": {
+              "smiles": "Cc1ccccc1",
+              "name_ko": "톨루엔"
+            },
+            "reagent1": {
+              "smiles": "[H-].[Na+]",
+              "name_ko": "수소화나트륨"
+            }
+          },
+          "score": -3.3753
+        },
+        {
+          "rank": 3,
+          "slots": {
+            "solvent1": {
+              "smiles": "CN(C)C=O",
+              "name_ko": "DMF"
+            },
+            "reagent1": {
+              "smiles": "O",
+              "name_ko": "물"
+            },
+            "reagent2": {
+              "smiles": "[H-].[Na+]",
+              "name_ko": "수소화나트륨"
+            }
+          },
+          "score": -3.3968
+        }
+      ],
+      "top1_common_components": [
+        "수소화나트륨"
+      ]
+    },
+    "rxn-ce6ea061": {
+      "askcos": [
+        {
+          "rank": 1,
+          "components": [
+            {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            {
+              "smiles": "O",
+              "name_ko": "물"
+            },
+            {
+              "smiles": "O[K]",
+              "name_ko": "수산화칼륨"
+            }
+          ],
+          "temperature_K": 312.19,
+          "temperature_C": 39.04,
+          "score": 0.02267,
+          "review_flags": []
+        },
+        {
+          "rank": 2,
+          "components": [
+            {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            {
+              "smiles": "O[K]",
+              "name_ko": "수산화칼륨"
+            }
+          ],
+          "temperature_K": 319.58,
+          "temperature_C": 46.43,
+          "score": 0.01739,
+          "review_flags": []
+        },
+        {
+          "rank": 3,
+          "components": [
+            {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            {
+              "smiles": "O[Na]",
+              "name_ko": "수산화나트륨"
+            }
+          ],
+          "temperature_K": 318.89,
+          "temperature_C": 45.74,
+          "score": 0.01695,
+          "review_flags": []
+        }
+      ],
+      "parrot": [
+        {
+          "rank": 1,
+          "slots": {
+            "solvent1": {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            "reagent1": {
+              "smiles": "[K+].[OH-]",
+              "name_ko": "수산화칼륨"
+            }
+          },
+          "score": -1.4744
+        },
+        {
+          "rank": 2,
+          "slots": {
+            "solvent1": {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            "reagent1": {
+              "smiles": "[Na+].[OH-]",
+              "name_ko": "수산화나트륨"
+            }
+          },
+          "score": -1.8527
+        },
+        {
+          "rank": 3,
+          "slots": {
+            "solvent1": {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            "reagent1": {
+              "smiles": "Cl",
+              "name_ko": "염화수소(염산)"
+            },
+            "reagent2": {
+              "smiles": "[Na+].[OH-]",
+              "name_ko": "수산화나트륨"
+            }
+          },
+          "score": -3.4167
+        }
+      ],
+      "top1_common_components": [
+        "수산화칼륨",
+        "에탄올"
+      ]
+    },
+    "rxn-683b3dd0": {
+      "askcos": [
+        {
+          "rank": 1,
+          "components": [
+            {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            {
+              "smiles": "[H][H]",
+              "name_ko": "수소 기체"
+            },
+            {
+              "smiles": "[Pd]",
+              "name_ko": "팔라듐"
+            }
+          ],
+          "temperature_K": 315.75,
+          "temperature_C": 42.6,
+          "score": 0.08648,
+          "review_flags": []
+        },
+        {
+          "rank": 2,
+          "components": [
+            {
+              "smiles": "[H][H]",
+              "name_ko": "수소 기체"
+            },
+            {
+              "smiles": "[Pd]",
+              "name_ko": "팔라듐"
+            }
+          ],
+          "temperature_K": 326.69,
+          "temperature_C": 53.54,
+          "score": 0.05463,
+          "review_flags": []
+        },
+        {
+          "rank": 3,
+          "components": [
+            {
+              "smiles": "[H][H]",
+              "name_ko": "수소 기체"
+            }
+          ],
+          "temperature_K": 334.41,
+          "temperature_C": 61.26,
+          "score": 0.02371,
+          "review_flags": []
+        }
+      ],
+      "parrot": [
+        {
+          "rank": 1,
+          "slots": {
+            "catalyst1": {
+              "smiles": "[Pd]",
+              "name_ko": "팔라듐"
+            },
+            "solvent1": {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            }
+          },
+          "score": -1.8676
+        },
+        {
+          "rank": 2,
+          "slots": {
+            "solvent1": {
+              "smiles": "O=C(O)C(F)(F)F",
+              "name_ko": "트라이플루오로아세트산(TFA)"
+            },
+            "reagent1": {
+              "smiles": "CC[SiH](CC)CC",
+              "name_ko": "트라이에틸실레인"
+            }
+          },
+          "score": -1.9951
+        },
+        {
+          "rank": 3,
+          "slots": {
+            "catalyst1": {
+              "smiles": "[Pd]",
+              "name_ko": "팔라듐"
+            },
+            "solvent1": {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            "reagent1": {
+              "smiles": "[H][H]",
+              "name_ko": "수소 기체"
+            }
+          },
+          "score": -2.6408
+        }
+      ],
+      "top1_common_components": [
+        "에탄올",
+        "팔라듐"
+      ]
+    },
+    "rxn-b3aaebe2": {
+      "askcos": [
+        {
+          "rank": 1,
+          "components": [
+            {
+              "smiles": "O[Na]",
+              "name_ko": "수산화나트륨"
+            }
+          ],
+          "temperature_K": 359.51,
+          "temperature_C": 86.36,
+          "score": 0.0224,
+          "review_flags": []
+        },
+        {
+          "rank": 2,
+          "components": [
+            {
+              "smiles": "Cl",
+              "name_ko": "염화수소(염산)"
+            }
+          ],
+          "temperature_K": 328.18,
+          "temperature_C": 55.03,
+          "score": 0.0222,
+          "review_flags": []
+        },
+        {
+          "rank": 3,
+          "components": [
+            {
+              "smiles": "O",
+              "name_ko": "물"
+            },
+            {
+              "smiles": "O[Na]",
+              "name_ko": "수산화나트륨"
+            }
+          ],
+          "temperature_K": 343.97,
+          "temperature_C": 70.82,
+          "score": 0.01605,
+          "review_flags": []
+        }
+      ],
+      "parrot": [
+        {
+          "rank": 1,
+          "slots": {
+            "solvent1": {
+              "smiles": "CCO",
+              "name_ko": "에탄올"
+            },
+            "reagent1": {
+              "smiles": "[Na+].[OH-]",
+              "name_ko": "수산화나트륨"
+            }
+          },
+          "score": -2.8336
+        },
+        {
+          "rank": 2,
+          "slots": {
+            "solvent1": {
+              "smiles": "OCCO",
+              "name_ko": "에틸렌글라이콜"
+            },
+            "reagent1": {
+              "smiles": "O",
+              "name_ko": "물"
+            },
+            "reagent2": {
+              "smiles": "[K+].[OH-]",
+              "name_ko": "수산화칼륨"
+            }
+          },
+          "score": -2.9682
+        },
+        {
+          "rank": 3,
+          "slots": {
+            "solvent1": {
+              "smiles": "OCCO",
+              "name_ko": "에틸렌글라이콜"
+            },
+            "reagent1": {
+              "smiles": "[Na+].[OH-]",
+              "name_ko": "수산화나트륨"
+            }
+          },
+          "score": -3.0477
+        }
+      ],
+      "top1_common_components": [
+        "수산화나트륨"
+      ]
+    }
+  },
+  "yields": {
+    "per_step": {
+      "rxn-94233898": {
+        "yieldbert_raw_percent": 23.8,
+        "drfp_raw_percent": 39.47,
+        "drfp_tree_std_pp": 31.84,
+        "applicable": {
+          "yieldbert": false,
+          "drfp": false
+        },
+        "reported_yield_percent": null
+      },
+      "rxn-ce6ea061": {
+        "yieldbert_raw_percent": 32.29,
+        "drfp_raw_percent": 37.47,
+        "drfp_tree_std_pp": 29.66,
+        "applicable": {
+          "yieldbert": false,
+          "drfp": false
+        },
+        "reported_yield_percent": null
+      },
+      "rxn-683b3dd0": {
+        "yieldbert_raw_percent": 29.81,
+        "drfp_raw_percent": 41.7,
+        "drfp_tree_std_pp": 30.93,
+        "applicable": {
+          "yieldbert": false,
+          "drfp": false
+        },
+        "reported_yield_percent": null
+      },
+      "rxn-b3aaebe2": {
+        "yieldbert_raw_percent": 35.97,
+        "drfp_raw_percent": 28.82,
+        "drfp_tree_std_pp": 27.86,
+        "applicable": {
+          "yieldbert": false,
+          "drfp": false
+        },
+        "reported_yield_percent": null
+      }
+    },
+    "checks": {
+      "yieldbert": {
+        "model": "Yield-BERT Buchwald-Hartwig FullCV_01 checkpoint-1730-epoch-10",
+        "training_reaction_class": "Buchwald-Hartwig coupling",
+        "in_domain_controls": [
+          {
+            "label": "A",
+            "true_percent": 0.0,
+            "predicted_percent": 4.31,
+            "abs_error_pp": 4.31
+          },
+          {
+            "label": "B",
+            "true_percent": 30.84,
+            "predicted_percent": 29.62,
+            "abs_error_pp": 1.22
+          },
+          {
+            "label": "C",
+            "true_percent": 99.62,
+            "predicted_percent": 93.11,
+            "abs_error_pp": 6.51
+          }
+        ],
+        "rank_flips": []
+      },
+      "drfp_random_forest": {
+        "dataset": "AstraZeneca ELN yield data bundled with reymond-group/drfp",
+        "train_plus_validation_samples": 577,
+        "test_samples": 225,
+        "fingerprint_bits": 2048,
+        "random_forest_trees": 1000,
+        "mae_pp": 20.81,
+        "r2": 0.231,
+        "mean_baseline_mae_pp": 26.36
+      }
+    },
+    "reasons": {
+      "yieldbert": "The installed checkpoint is a regression head trained on the Dreher-Doyle Buchwald-Hartwig C-N coupling screen, where every input carries the ligand, base and additive the model was trained to read. This route step is a different reaction class and its input carries no condition components, so the numeric output is an out-of-domain diagnostic and not a usable yield estimate.",
+      "drfp": "The AstraZeneca regressor was fitted on reaction SMILES that carry the reactants, the solvent and the base. This route input carries only the precursors and the product, so its numeric output is an out-of-distribution diagnostic and not a usable yield estimate."
+    },
+    "ranking_permitted": false
+  },
+  "models": {
+    "aizynthfinder": {
+      "role": "합성 경로",
+      "repository": "https://github.com/MolecularAI/aizynthfinder",
+      "version": "4.4.1",
+      "install_method": "pip install aizynthfinder==4.4.1 (conda env: aizynth, python 3.10)",
+      "expansion_policy": "uspto (uspto_model.onnx + uspto_templates.csv.gz)",
+      "filter_policy": "uspto (uspto_filter_model.onnx)",
+      "stock": "zinc (zinc_stock.hdf5)",
+      "executed": true
+    },
+    "synthex": {
+      "role": "합성 경로",
+      "repository": "https://github.com/schwallergroup/synthex/tree/submission",
+      "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty",
+      "profile": "manuscript",
+      "config": "skill/references/synthex.manuscript.local.yml",
+      "llm_provider": "gemini",
+      "llm_model": "gemini-3.1-pro-preview",
+      "llm_served_by": "BAZE API Gateway (https://factchat-cloud.mindlogic.ai/v1/gateway/gemini)",
+      "llm_routing_note": "SynthEx 는 google-genai SDK 를 쓰고, 이 SDK 가 GOOGLE_GEMINI_BASE_URL 환경변수를 읽는다. 따라서 SynthEx 의 LLM 호출 코드는 수정하지 않고 환경변수만으로 게이트웨이를 경유시켰다. API 키는 환경변수에만 두었고 설정 파일과 산출물에는 기록하지 않았다.",
+      "completion_stage_enabled": false,
+      "completion_stage_note": "AiZynthFinder 보완 단계는 껐다. 경로 탐색은 AiZynthFinder 를 따로 돌려 확보했고, SynthEx 는 LLM 기반 전략 수립이 어떤 경로를 내는지 비교하는 용도로 썼다.",
+      "local_patches": [
+        "src/synthex/artifacts.py (4곳): write_text/read_text 에 encoding='utf-8' 과 newline='\\n' 을 지정했다."
+      ],
+      "local_patch_reason": "write_checkpoint 는 digest 를 LF 문자열로 계산하는데 Windows 의 텍스트 모드 쓰기가 LF 를 CRLF 로 바꿔 저장한다. 그래서 같은 내용인데도 read_checkpoint 의 digest 대조가 실패하고 'checkpoint digest mismatch: strategies.json' 으로 중단됐다. 실제 바이트로 확인한 결과 디스크 파일은 946ce2b1..., LF 로 되돌리면 7e7eabff... 로 manifest 가 기대한 값과 일치했다. 수정 전 원본은 artifacts.py.orig 로 보존했다.",
+      "run_id": "4f1c0834528516d9",
+      "completed_stages": [
+        "strategies",
+        "routes",
+        "reviewed_routes",
+        "analyses",
+        "stitched_routes"
+      ],
+      "llm_usage": {
+        "calls": 18,
+        "input_tokens": 58153,
+        "cached_input_tokens": 2514,
+        "output_tokens": 7880,
+        "thought_tokens": 19016,
+        "total_tokens": 85049
+      },
+      "stage_durations_seconds": {
+        "strategies": 15.2,
+        "routes": 62.6,
+        "reviewed_routes": 87.7,
+        "analyses": 132.2,
+        "stitched_routes": 0.0
+      },
+      "status": "complete",
+      "executed": true
+    },
+    "askcos_context_recommender": {
+      "role": "합성 조건",
+      "repository": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "model": "v2 FP",
+      "endpoint": "POST /api/v2/condition/FP",
+      "request_fields": [
+        "smiles",
+        "reagents",
+        "n_conditions"
+      ],
+      "served_by": "uvicorn app.main:app --host 127.0.0.1 --port 8901",
+      "docker_used": false,
+      "docker_note": "공식 배포는 Docker 이미지이지만, Dockerfile 이 설치하는 것과 같은 스택(python 3.8.17 + rdkit 2020.09.5 + tensorflow-cpu 2.7.4)을 conda 환경으로 직접 재현해 uvicorn 으로 띄웠다. 기본 포트 9901 은 이 컴퓨터에서 Windows 예약 구간(9812-9911)에 속해 바인딩할 수 없어 8901 을 썼다.",
+      "temperature_unit": "kelvin",
+      "score_meaning": "반응물별 점수의 곱이며 수율이 아니다",
+      "executed": true
+    },
+    "parrot": {
+      "role": "합성 조건",
+      "repository": "https://github.com/wangxr0526/Parrot",
+      "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+      "checkpoint": "outputs/Parrot_train_in_USPTO_Condition_enhance",
+      "config": "configs/config_inference_use_uspto.yaml",
+      "predicts_temperature": false,
+      "score_meaning": "빔 서치 로그 확률 순위 점수이며 수율이 아니다",
+      "local_patches": [
+        "inference.py: test_df.text.parallel_apply -> test_df.text.apply (pandarallel 이 Windows spawn 에서 작업자 프로세스에 함수를 전달하지 못해 NameError 가 난다)",
+        "models/utils.py: DataFrame.append -> pd.concat (pandas 2.x 에서 제거된 API)"
+      ],
+      "local_patch_note": "수정 전 원본을 같은 위치에 *.orig 로 보존했다. 두 수정 모두 Windows 호환성과 라이브러리 버전 문제이며 예측 로직은 바꾸지 않는다.",
+      "executed": true
+    },
+    "yield_bert": {
+      "role": "수율",
+      "repository": "https://github.com/rxn4chemistry/rxn_yields",
+      "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "checkpoint": "trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
+      "training_reaction_class": "Buchwald-Hartwig coupling",
+      "applicable_to_route_steps": false,
+      "executed": true
+    },
+    "drfp": {
+      "role": "수율",
+      "repository": "https://github.com/reymond-group/drfp",
+      "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+      "version": "0.3.7",
+      "regressor": "random forest (n_estimators=1000, random_state=42)",
+      "training_data": "data/az/az-2048-3-true.pkl.gz, 공식 분할 0번",
+      "applicable_to_route_steps": false,
+      "executed": true
+    }
+  },
+  "names_missing": []
+}

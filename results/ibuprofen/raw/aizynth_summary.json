@@ -1,0 +1,54 @@
+{
+  "run": "adopted",
+  "aizynthfinder_version": "4.4.1",
+  "executed_at_utc": "2026-12-17T06:25:45.999744+00:00",
+  "target_smiles": "CC(C)Cc1ccc(cc1)C(C)C(=O)O",
+  "target_in_original_stock": false,
+  "policy": "uspto",
+  "selected_stock_sources": [
+    "zinc"
+  ],
+  "settings_changed_from_default": {},
+  "search_limits": {
+    "iterations": 100,
+    "seconds": 120,
+    "max_transforms": 6,
+    "seed": 20261217
+  },
+  "statistics": {
+    "target": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "search_time": 28.6667537689209,
+    "first_solution_time": 23.318276166915894,
+    "first_solution_iteration": 79,
+    "number_of_nodes": 477,
+    "max_transforms": 6,
+    "max_children": 50,
+    "number_of_routes": 127,
+    "number_of_solved_routes": 1,
+    "top_score": 0.975,
+    "is_solved": true,
+    "number_of_steps": 4,
+    "number_of_precursors": 2,
+    "number_of_precursors_in_stock": 2,
+    "precursors_in_stock": "CC(C)C(=O)c1ccc(F)cc1, CCOC(=O)C(C)C(=O)OCC",
+    "precursors_not_in_stock": "",
+    "precursors_availability": "zinc;zinc",
+    "policy_used_counts": {
+      "uspto": 476
+    },
+    "profiling": {
+      "expansion_calls": 389,
+      "reactants_generations": 4858,
+      "iterations": 100
+    }
+  },
+  "route_count": 10,
+  "stock_solved_multistep_route_count": 1,
+  "catalog_entry_count": 0,
+  "adopted_route": {
+    "index": 0,
+    "steps": 4,
+    "state_score": 0.975,
+    "selection_rule": "solved 경로 중 단계 수 최대, 동률이면 state score 최대"
+  }
+}

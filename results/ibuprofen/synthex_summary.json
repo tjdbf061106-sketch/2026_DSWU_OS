@@ -1,0 +1,187 @@
+{
+  "run_id": "4f1c0834528516d9",
+  "status": "complete",
+  "completed_stages": [
+    "strategies",
+    "routes",
+    "reviewed_routes",
+    "analyses",
+    "stitched_routes"
+  ],
+  "llm_model": "gemini-3.1-pro-preview",
+  "llm_usage": {
+    "calls": 18,
+    "input_tokens": 58153,
+    "cached_input_tokens": 2514,
+    "output_tokens": 7880,
+    "thought_tokens": 19016,
+    "total_tokens": 85049
+  },
+  "stage_durations_seconds": {
+    "strategies": 15.2,
+    "routes": 62.6,
+    "reviewed_routes": 87.7,
+    "analyses": 132.2,
+    "stitched_routes": 0.0
+  },
+  "completion_stage_enabled": false,
+  "strategies": [
+    "Construct the alpha-methyl carboxylic acid moiety via a palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol.",
+    "Form the propionic acid side chain by alpha-methylation of a 4-isobutylphenylacetate derivative using a strong base and methyl iodide.",
+    "Establish the stereocenter and the carboxylic acid group via asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid."
+  ],
+  "routes": [
+    {
+      "index": 1,
+      "strategy": "Construct the alpha-methyl carboxylic acid moiety via a palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol.",
+      "status": "ok",
+      "termination": "model_finished",
+      "target_smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "step_count": 2,
+      "steps": [
+        {
+          "id": "S1",
+          "kind": "key",
+          "description": "Palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol to form the carboxylic acid.",
+          "conditions": "Transition-metal catalyst, acidic conditions, carbon monoxide atmosphere.",
+          "rationale": "Constructs the alpha-methyl carboxylic acid moiety via a palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol, following the BHC industrial process for ibuprofen."
+        },
+        {
+          "id": "S2",
+          "kind": "supporting",
+          "description": "Reduction of 4-isobutylacetophenone to 1-(4-isobutylphenyl)ethanol.",
+          "conditions": "Transition-metal catalyst, hydrogen atmosphere, or hydride reducing agent in a polar protic solvent.",
+          "rationale": "Prepares the alcohol precursor via reduction of the corresponding ketone, a standard step in the BHC ibuprofen synthesis."
+        }
+      ],
+      "feasibility_rating": "excellent",
+      "feasibility_summary": "A textbook, highly efficient, and atom-economical industrial route to ibuprofen (BHC process) that is highly feasible given appropriate pressure equipment.",
+      "top_risks": [
+        {
+          "mitigation": "Use a well-maintained pressure reactor with appropriate safety monitors, or alternative carbonylation protocols if scaling down for a standard lab.",
+          "rank": 1,
+          "risk": "High-pressure CO handling in Step 0 requires specialized autoclave equipment."
+        },
+        {
+          "mitigation": "Strictly control acidity and temperature; ensure high CO pressure to favor carbonylation over dehydration.",
+          "rank": 2,
+          "risk": "Potential elimination of the alcohol to 4-isobutylstyrene during carbonylation."
+        },
+        {
+          "mitigation": "Carefully monitor hydrogen uptake or use a milder reducing agent like NaBH4 for lab-scale synthesis.",
+          "rank": 3,
+          "risk": "Over-reduction of the ketone to the alkane in Step 1 if using H2/Pd."
+        }
+      ],
+      "topology": "linear",
+      "longest_linear_path": 2,
+      "asymmetric_catalysis_used": false,
+      "asymmetric_catalysis_summary": "The route is achiral, which is appropriate for racemic ibuprofen. If the single enantiomer (dexibuprofen) is desired, an asymmetric reduction of the ketone in Step 1 would be highly effective.",
+      "missed_asymmetric_opportunities": [
+        {
+          "current_approach": "non-stereoselective reduction",
+          "mol_index": "B",
+          "opportunity": "Reduction of the acetophenone derivative to the chiral alcohol, which can then be carbonylated with stereochemical fidelity to yield dexibuprofen (S-ibuprofen).",
+          "replace_step_index": 1,
+          "stereocenters_affected": [
+            "C11 secondary alcohol"
+          ],
+          "suggested_method": "Noyori asymmetric hydrogenation using RuCl2[(S)-BINAP][(S)-DAIPEN] and H2 to give the enantiopure alcohol in high ee."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "strategy": "Form the propionic acid side chain by alpha-methylation of a 4-isobutylphenylacetate derivative using a strong base and methyl iodide.",
+      "status": "ok",
+      "termination": "model_finished",
+      "target_smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "step_count": 1,
+      "steps": [
+        {
+          "id": "S1",
+          "kind": "key",
+          "description": "Alpha-methylation of 4-isobutylphenylacetic acid to form ibuprofen.",
+          "conditions": "Strong base, aprotic solvent, low temperature.",
+          "rationale": "Disconnecting the alpha-methyl group reveals 4-isobutylphenylacetic acid, which can be alkylated using a strong base and a methylating agent."
+        }
+      ],
+      "feasibility_rating": "good",
+      "feasibility_summary": "A concise, one-step synthesis of racemic ibuprofen from a commercial precursor, requiring careful execution of dianion alkylation.",
+      "top_risks": [
+        {
+          "mitigation": "Use >2.0 equivalents of a strong base (e.g., LDA) to ensure complete formation of the enediolate dianion before adding MeI.",
+          "rank": 1,
+          "risk": "O-alkylation forming the methyl ester instead of C-alkylation."
+        },
+        {
+          "mitigation": "Strict control of methyl iodide stoichiometry (1.0 eq) and slow addition at low temperature.",
+          "rank": 2,
+          "risk": "Over-alkylation (dimethylation) at the alpha position."
+        },
+        {
+          "mitigation": "Acceptable for racemic ibuprofen; use a chiral auxiliary or resolution step if dexibuprofen is required.",
+          "rank": 3,
+          "risk": "Lack of stereocontrol yielding racemic product."
+        }
+      ],
+      "topology": "linear",
+      "longest_linear_path": 1,
+      "asymmetric_catalysis_used": false,
+      "asymmetric_catalysis_summary": "The route produces racemic ibuprofen. Asymmetric methods could be applied if the active (S)-enantiomer is specifically targeted.",
+      "missed_asymmetric_opportunities": [
+        {
+          "current_approach": "non-stereoselective enediolate alkylation",
+          "mol_index": "A",
+          "opportunity": "Setting the alpha-stereocenter enantioselectively to produce dexibuprofen directly.",
+          "replace_step_index": 0,
+          "stereocenters_affected": [
+            "C11 alpha-carbon"
+          ],
+          "suggested_method": "Evans chiral auxiliary (oxazolidinone) for diastereoselective alpha-methylation, or asymmetric hydrogenation of a 2-aryl acrylic acid precursor using Ru-BINAP."
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "strategy": "Establish the stereocenter and the carboxylic acid group via asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid.",
+      "status": "ok",
+      "termination": "model_finished",
+      "target_smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "step_count": 1,
+      "steps": [
+        {
+          "id": "S1",
+          "kind": "key",
+          "description": "Asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid to form ibuprofen.",
+          "conditions": "Transition-metal catalyzed asymmetric hydrogenation under hydrogen atmosphere in a polar protic solvent.",
+          "rationale": "Establish the stereocenter and the carboxylic acid group via asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid."
+        }
+      ],
+      "feasibility_rating": "excellent",
+      "feasibility_summary": "A highly feasible, single-step asymmetric hydrogenation route that aligns with established industrial processes for profen synthesis.",
+      "top_risks": [
+        {
+          "mitigation": "Careful screening of chiral ligands (e.g., BINAP, DuPhos) and optimization of hydrogen pressure and solvent.",
+          "rank": 1,
+          "risk": "Incomplete conversion or suboptimal enantiomeric excess during hydrogenation."
+        },
+        {
+          "mitigation": "Use of metal scavengers (e.g., functionalized silica) or crystallization to reduce residual Ru/Rh to acceptable ppm levels.",
+          "rank": 2,
+          "risk": "Trace heavy metal contamination in the final active pharmaceutical ingredient (API)."
+        },
+        {
+          "mitigation": "Perform the reaction in a dedicated high-pressure hydrogenation facility with appropriate safety protocols.",
+          "rank": 3,
+          "risk": "Safety hazards associated with high-pressure hydrogen gas."
+        }
+      ],
+      "topology": "linear",
+      "longest_linear_path": 1,
+      "asymmetric_catalysis_used": true,
+      "asymmetric_catalysis_summary": "The route effectively employs asymmetric hydrogenation to establish the required stereocenter with high anticipated enantioselectivity.",
+      "missed_asymmetric_opportunities": []
+    }
+  ]
+}

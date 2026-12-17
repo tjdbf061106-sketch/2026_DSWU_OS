@@ -1,30 +1,226 @@
 ---
-name: ai-drug-synthesis-final-report
-description: 물질명과 SMILES를 받아 실제 합성 경로·반응 조건·수율 예측 결과를 보존하고 Solar Pro 4로 최종 유기합성 보고서를 작성한다. 기말 프로젝트 실행과 제출용 보고서 생성에 사용한다.
+name: ai-drug-synthesis-report
+description: 물질 이름과 SMILES를 받아 합성 경로·반응 조건·수율 예측 모델 여섯 개를 실행하고, 그 출력만 근거로 구조 이미지가 들어간 한국어 합성 보고서(20쪽 이하)를 Solar Pro 4로 작성한다. 약물의 합성 경로 예측, 조건·수율 모델 결과 정리, 합성 보고서 작성에 사용한다.
 ---
 
-# AI 신약 유기합성 기말 프로젝트 Skill
+# 입력
 
-## 입력
+| 항목 | 필수 | 예 |
+|---|---|---|
+| 물질 이름(영문 소문자) | 필수 | `ibuprofen` |
+| 물질 이름(한국어) | 필수 | 이부프로펜 |
+| SMILES | 필수 | `CC(C)Cc1ccc(cc1)C(C)C(=O)O` |
+| 선정 이유 | 필수 | 탐색 결과로 설명할 수 있는 내용만 쓴다 |
 
-입력 JSON에서 `target_id`, 물질명, 유효한 SMILES, 선정 이유를 확인한다. 실행 전 `config/project.local.yaml`의 모델명, 버전, 명령, 자산 경로, 실행 한도를 확인한다. API 키는 환경변수 또는 OpenCode 자격 증명에만 두고 어떤 산출물에도 기록하지 않는다.
+`results/<영문이름>/input.json`에 `name`, `name_ko`, `smiles`, `selection_rationale`로 적는다.
+SMILES를 RDKit으로 읽지 못하거나 이름과 구조가 맞지 않으면 멈추고 사용자에게 알린다.
 
-## 실행 순서
+# 작업 폴더
 
-1. `scripts/prepare_run.py`로 새 `runs/<run-id>/` 폴더와 `manifest.json`을 만든다.
-2. 선택된 경로 모델을 실행하고 원본 출력·표준 출력·표준 오류를 저장한다.
-3. 경로의 각 유효 반응 단계에 선택된 조건 모델을 실행하고 단계별 원본 출력을 저장한다.
-4. 같은 단계에 선택된 수율 모델을 실행하고 예측값·단위·모델 출력을 저장한다.
-5. 구조식 이미지와 경로 도식을 생성한다. 생성 실패 시 오류와 누락 파일을 기록한다.
-6. 모든 근거 파일을 읽은 뒤 Solar Pro 4로만 최종 보고서를 작성한다. 보고서는 최대 20페이지 PDF 또는 DOCX로 `report/`에 저장한다.
+```
+results/<이름>/
+  input.json              입력
+  raw/                    모델 원본 출력. 만든 뒤에는 고치지 않는다
+  synthex/                SynthEx 실행 산출물(manifest, strategies, routes, analyses)
+  names.json              화합물·반응 유형 이름. 확인한 이름만 넣는다
+  step_classes.json       단계별 반응 유형 배정과 예상 부산물. 사람이 쓴다
+  step_notes.md           annotate_steps.py 가 만든다
+  summary.json, tables/   collect_results.py 가 만든다
+  synthex_summary.json    collect_synthex.py 가 만든다
+  report/                 report.md, report.docx, report.pdf, figures/, generation_log.json
+```
 
-## 사실성 규칙
+`raw/`에 둘 파일과 이름은 `results/ibuprofen/raw/`를 따른다.
 
-- 실제 실행 출력, 문헌 측정값, 예시, 미실행 항목을 분명히 구분한다.
-- 경로·조건·수율 모델 중 하나가 실패하면 실패 단계와 오류를 보고하고 없는 결과를 채우지 않는다.
-- 보고서 본문을 사람이 수동으로 고치지 않는다. 문체나 근거 연결을 개선하려면 이 Skill 또는 `templates/report_prompt.md`를 고친 뒤 Solar Pro 4로 다시 생성한다.
-- 모델·가중치·자산이 아직 확정되지 않으면 실행을 중단하고 필요한 설정을 보고한다.
+# 실행 환경
 
-## 출력
+의존성이 서로 충돌해 모델마다 환경을 따로 둔다. 모든 환경은 conda-forge 채널만 쓴다.
 
-각 실행은 입력 사본, `manifest.json`, 모델별 원본 응답, stdout/stderr, 구조 이미지, 통합 결과 JSON, Solar Pro 4 보고서를 포함해야 한다. 보고서에는 대상 물질·선정 이유·경로·조건·수율·통합 해석·한계·실패 사례·구조식 이미지를 포함한다.
+| 환경 | 파이썬 | 쓰는 곳 | 핵심 패키지 |
+|---|---|---|---|
+| `aizynth` | 3.10 | AiZynthFinder | aizynthfinder 4.4.1, onnxruntime |
+| `askcos` | 3.8.17 | ASKCOS 서버 | rdkit 2020.09.5, tensorflow-cpu 2.7.4, fastapi, uvicorn |
+| `parrot` | 3.9 | Parrot | torch 1.13.1+cpu, transformers 4.18.0, rxnfp |
+| `yieldbert` | 3.8 | Yield-BERT | torch 1.5.1+cpu, transformers 2.11.0, simpletransformers 0.34.4 |
+| `synthex` | 3.12 | SynthEx | synthex 0.1.0, google-genai |
+| `.venv` | 3.10 | 후처리 전체 | rdkit, drfp, scikit-learn, matplotlib, python-docx, pymupdf |
+
+모델 가중치와 외부 자료는 저장소에 넣지 않는다. 받는 방법과 버전만 적는다.
+
+# 비밀 관리
+
+API 키는 환경 변수에만 둔다. 설정 파일, 산출물, 로그, 보고서 어디에도 키 값을 쓰지 않는다.
+`generate_report.py`와 SynthEx는 환경 변수 이름만 받고 값은 기록하지 않는다.
+LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.json`에 적되 키는 적지 않는다.
+
+# 절차
+
+단계마다 결과를 파일로 저장한다. 어느 단계든 실패하면 "실패했을 때"를 따른다.
+
+1. **입력 점검** `input.json`을 만든다.
+2. **경로 탐색**
+   `<aizynth>/python.exe skill/scripts/run_aizynth.py --smiles <SMILES> --out results/<이름>/raw`
+   기본 설정 결과와 채택 경로를 모두 남긴다. 같은 시드로 두 번 돌려 `route_reactions.json`의
+   해시가 같은지 확인한다.
+3. **반응 유형 배정** `step_classes.json`을 손으로 쓴 뒤
+   `.venv/Scripts/python.exe skill/scripts/annotate_steps.py --dir results/<이름>`
+   원자 수지와 예상 부산물이 맞는지 확인하고 `step_notes.md`를 만든다.
+4. **조건 예측**
+   ASKCOS 서버를 먼저 띄운다(`<askcos>/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8901`).
+   `.venv/Scripts/python.exe skill/scripts/run_askcos.py --raw-dir results/<이름>/raw`
+   `.venv/Scripts/python.exe skill/scripts/run_parrot.py --raw-dir results/<이름>/raw --parrot-root _models/Parrot --python <parrot>/python.exe`
+5. **수율 예측**
+   `<yieldbert>/python.exe skill/scripts/run_yieldbert.py --raw-dir results/<이름>/raw --repo _models/rxn_yields`
+   `.venv/Scripts/python.exe skill/scripts/run_drfp.py --raw-dir results/<이름>/raw --repo _models/drfp`
+6. **두 번째 경로 모델**
+   `PYTHONUTF8=1 GOOGLE_GEMINI_BASE_URL=<게이트웨이> GEMINI_API_KEY=$<키 변수> <synthex>/python.exe -m synthex.cli plan "<SMILES>" --config skill/references/synthex.manuscript.local.yml --output results/<이름>/synthex --target-id <이름>`
+7. **버전 기록** 모델마다 저장소, 버전 또는 커밋, 체크포인트, 지역 수정, 실행 여부를
+   `raw/model_versions.json`에 쓴다.
+8. **취합**
+   `.venv/Scripts/python.exe skill/scripts/collect_results.py --dir results/<이름>`
+   `.venv/Scripts/python.exe skill/scripts/collect_synthex.py --dir results/<이름>`
+   `names_missing`에 나온 화합물은 `names.json`에 이름을 넣는다. 이름을 지어내지 않는다.
+9. **그림**
+   `.venv/Scripts/python.exe skill/scripts/make_figures.py --dir results/<이름> --out results/<이름>/report/figures`
+10. **보고서 작성** Solar Pro 4로만 쓴다.
+    `.venv/Scripts/python.exe skill/scripts/generate_report.py --dir results/<이름> --out results/<이름>/report`
+11. **점검과 변환**
+    `.venv/Scripts/python.exe skill/scripts/check_numbers.py --report results/<이름>/report/report.md --dir results/<이름>`
+    근거를 찾지 못한 수치가 0이 될 때까지 10번을 다시 한다. 그 뒤
+    `.venv/Scripts/python.exe skill/scripts/md_to_docx.py results/<이름>/report/report.md results/<이름>/report/report.docx`
+    쪽수가 20 이하인지 확인한다.
+
+# 사용하는 모델
+
+| 역할 | 모델 | 저장소 |
+|---|---|---|
+| 합성 경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder |
+| 합성 경로 | SynthEx | https://github.com/schwallergroup/synthex/tree/submission |
+| 합성 조건 | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender |
+| 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot |
+| 산출율(수율) | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
+| 산출율(수율) | DRFP | https://github.com/reymond-group/drfp |
+
+보고서 8절 표에는 여섯 모델을 모두 쓰고, 실행하지 않은 모델은 "실행하지 않음"과 이유를 쓴다.
+
+# 모델별 해석 주의
+
+## AiZynthFinder
+
+- **입력** 목표 SMILES와 `config.yml`(확장 정책 `uspto`, 재고 `zinc`)
+- **출력** 탐색 통계, 경로 트리, 정방향 단계 목록
+- **주의** 경로 점수와 정책 확률은 수율이 아니다. 템플릿 라벨이 `0.0 Unrecognized`로 나오는 일이
+  흔하며, 그때 반응 유형은 모델이 알려준 것이 아니다. 재고 등재는 구매 가능을 뜻하지 않는다.
+  설정에 시드 항목이 없으므로 `random.seed()`와 `numpy.random.seed()`를 직접 맞춰야 재현된다.
+
+## SynthEx
+
+- **입력** 목표 SMILES와 매뉴스크립트 프로필 설정
+- **출력** 전략 목록, 경로(RouteJSON), 비평, 분석(실행 가능성·비대칭 촉매·수렴성)
+- **주의** LLM 호출이 필요하다. `google-genai` SDK가 `GOOGLE_GEMINI_BASE_URL`을 읽으므로 SynthEx
+  소스를 고치지 않고 게이트웨이를 경유할 수 있다. 보완 단계를 끄면 경로가 재고로 완결되지 않는다.
+  경로는 LLM이 제안한 것이며 템플릿 근거가 없으므로 AiZynthFinder 경로와 같은 성격으로 다루지 않는다.
+- **Windows** 체크포인트 digest를 LF 기준으로 계산하면서 텍스트 모드로 저장해 CRLF가 되면
+  `checkpoint digest mismatch`가 난다. `artifacts.py`의 읽기·쓰기에 `encoding`과 `newline`을
+  명시한다. 설정 파일을 읽을 때 cp949로 열리므로 `PYTHONUTF8=1`을 준다.
+
+## ASKCOS context_recommender
+
+- **입력** `{"smiles": "<반응 SMILES>", "reagents": [], "n_conditions": 3}`
+- **출력** 후보마다 `agents`(성분), `temperature`(켈빈), `score`
+- **주의** 온도는 켈빈이다(°C = K − 273.15). `amt`는 단위가 정의되지 않아 쓰지 않는다. 반응물만
+  `role`이 `REACTANT`다. `score`는 시약 점수의 곱이며 수율이 아니다. 한 후보 안의 성분끼리
+  반응하는지 확인한다(수소화물과 물 등).
+- **Windows** 포트 9901이 예약 구간(9812–9911)에 들어가면 바인딩되지 않는다.
+  `netsh interface ipv4 show excludedportrange protocol=tcp`로 확인하고 다른 포트를 쓴다.
+
+## Parrot
+
+- **입력** 반응 SMILES를 한 줄씩 적은 텍스트 파일
+- **출력** CSV(`rxn_smiles, top-k, catalyst1, solvent1, solvent2, reagent1, reagent2, scores`)
+- **주의** 공개 USPTO 설정은 온도를 예측하지 않는다. 빈 칸은 빈 슬롯이다. `scores`는 빔 서치
+  순위 점수이며 수율이 아니다. ASKCOS와 표기가 다를 수 있으므로(`O[Na]` 대 `[Na+].[OH-]`)
+  이름으로 맞춰 비교한다.
+- **Windows** `pandarallel`이 spawn 환경에서 함수를 넘기지 못해 `parallel_apply`가 실패한다.
+  `apply`로 바꾼다. pandas 2.x에서 `DataFrame.append`가 없으므로 `pd.concat`으로 바꾼다.
+
+## Yield-BERT
+
+- **입력** 성분을 모두 넣은 반응 SMILES(반응물, 촉매, 리간드, 염기, 첨가제 >> 생성물)
+- **출력** 반응마다 예측 수율 한 개
+- **주의** Buchwald–Hartwig 커플링으로 학습했다. 범위 밖 반응에도 숫자는 나온다. 학습 구간의
+  평균·표준편차로 역변환하고 0–100으로 자른다. 학습 범위 안 대조군을 함께 돌려 오차를 보고한다.
+- **Windows** simpletransformers가 멀티프로세싱으로 토큰화하므로 `__main__` 가드와
+  `use_multiprocessing: False`가 둘 다 있어야 교착되지 않는다.
+
+## DRFP + 회귀 모델
+
+- **입력** 반응 SMILES(반응물, 용매, 염기 >> 생성물)
+- **출력** 예측 수율, 나무 간 표준편차, 시험 MAE와 R²
+- **주의** DRFP는 지문이며 수율은 회귀 모델이 낸다. 회귀 모델을 직접 학습해야 수치가 나온다.
+  학습 반응과의 최근접 유사도와 나무 간 표준편차를 함께 기록하면 분포 밖 여부를 수치로 보일 수 있다.
+
+# 수율 적용 판정
+
+단계마다 두 모델에 대해 다음 둘을 확인하고 `applicable_as_yield_prediction`과 이유를 기록한다.
+
+1. 반응 유형이 모델의 학습 범위 안에 있는가
+2. 입력 구성(조건 성분 포함 여부)이 학습 입력과 같은가
+
+둘 다 "예"일 때만 수율로 보고한다. 하나라도 "아니오"이면 원시 수치는 표에 진단값으로만 두고
+보고 수율은 "예측하지 못함"으로 쓴다. **단계 수율을 곱한 전체 수율을 만들지 않는다. 수율로
+경로 순위를 매기지 않는다.**
+
+# 보고서 구성
+
+20쪽 이하로 쓴다. 표와 그림을 먼저 두고 문장은 해석만 쓴다.
+
+| 절 | 내용 | 표·그림 |
+|---|---|---|
+| 요약 | 경로, 조건, 수율, 경로 모델 비교를 한 문장씩 | |
+| 1. 선택한 물질과 이유 | 탐색 결과로 설명되는 선정 이유 | |
+| 2. 합성 경로 | 단계별 반응과 반응 유형, 템플릿 라벨의 한계 | 그림 1, 표 1 |
+| 3. 두 번째 경로 모델과의 비교 | SynthEx 경로와 차이의 원인, 비대칭 촉매 가능성 | 표 2 |
+| 4. 합성 조건 | 두 모델의 상위 3개 후보와 공통 성분, 검토 필요 조합 | 표 3, 그림 2 |
+| 5. 산출율(수율) | 원시 출력, 적용 판정, 분포 밖 진단값 | 표 4 |
+| 6. 합성 실험에 대한 결론 | 정해진 것과 정해지지 않은 것 | 표 5 |
+| 7. 모델의 성능과 한계 | 대조군 성능, 실행 중 막힌 일 | 표 6, 그림 3 |
+| 8. 사용한 모델과 설정 | 여섯 모델의 버전·설정·실행 여부, 재현 사항 | 표 7 |
+
+추가 분석을 했다면 9절에 쓰고 수치는 `results/<이름>/extra/`에 저장해 `check_numbers.py`가
+확인하게 한다. 하지 않은 분석은 쓰지 않는다.
+
+# 문체와 근거
+
+보고서 문장 규칙은 `templates/report_prompt.md`에 있다. 이 파일이 Solar Pro 4에게 주는
+시스템 지시이며, 문체를 바꾸려면 이 파일을 고친다.
+
+핵심은 세 가지다. 근거 자료에 있는 사실만 쓴다. 표에 있는 수치를 문장으로 다시 나열하지 않는다.
+작성 지시문을 보고서 본문에 옮겨 쓰지 않는다.
+
+# 실패했을 때
+
+한 단계가 실패하면 중단한 단계와 오류 메시지를 `results/<이름>/failures.md`에 쓰고 보고서 7절에
+같은 내용을 쓴다. 대체 값을 만들지 않는다. 모델이 숫자를 냈더라도 적용 판정이 "아니오"이면
+실패 사례로 7절에 넣는다. 제3자 저장소를 고쳐야 했다면 원본을 `*.orig`로 보존하고 수정 내용과
+사유를 `model_versions.json`에 적는다.
+
+# 재현과 개선
+
+같은 입력으로 다시 돌리면 채택 경로, 조건 후보, 수율 판정, 결론이 같아야 한다.
+
+**`report.md`를 직접 고치지 않는다.** 다음 실행이 덮어써서 편집이 사라지고, 보고서가 근거와
+어긋나게 된다. 문체나 구성이 마음에 들지 않으면 `templates/report_prompt.md`의 규칙이나
+`scripts/generate_report.py`의 절별 지시를 고치고 다시 생성한다.
+
+표가 좁아 값이 끊기면 `generate_report.py`의 `drop_columns`로 보고서에 싣는 열을 줄인다.
+전체 열은 `tables/`의 CSV에 그대로 남는다.
+
+# 완료 점검
+
+최종 답변에 다음을 쓴다.
+
+- 필수 내용 세 가지(물질 선택 이유, 경로·조건·수율 결과, 모델 성능과 한계)가 각각 몇 절에 있는지
+- 실행하지 않은 모델과 이유
+- `check_numbers.py` 결과(확인한 수치 수, 근거를 찾지 못한 수치 수)
+- 쪽수가 20 이하인지

@@ -1,0 +1,126 @@
+{
+  "type": "mol",
+  "hide": false,
+  "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+  "is_chemical": true,
+  "in_stock": false,
+  "children": [
+    {
+      "type": "reaction",
+      "hide": false,
+      "smiles": "[C:1]([CH3:2])([cH3:3])[C:4](=[O:5])[OH:6]>>CCOC(=O)[C:1]([CH3:2])([cH3:3])[C:4](=[O:5])[OH:6]",
+      "is_reaction": true,
+      "metadata": {
+        "template_hash": "ef05895ffedc2787641f48d4b51206a2d51088102674cb61525e737cd818c0a9",
+        "classification": "0.0 Unrecognized",
+        "library_occurence": 7,
+        "policy_probability": 0.0008999999845400453,
+        "policy_probability_rank": 49,
+        "policy_name": "uspto",
+        "template_code": 39702,
+        "template": "[C;D1;H3:2]-[CH;D3;+0:1](-[c:3])-[C:4](=[O;D1;H0:5])-[O;D1;H1:6]>>C-C-O-C(=O)-[C;H0;D4;+0:1](-[C;D1;H3:2])(-[c:3])-[C:4](=[O;D1;H0:5])-[O;D1;H1:6]",
+        "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:9]([CH3:10])[C:11](=[O:12])[OH:13])[cH:14][cH:15]1>>[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([C:9]([CH3:10])([C:11](=[O:12])[OH:13])[C:16]([O:17][CH2:18][CH3:19])=[O:20])[cH:14][cH:15]1"
+      },
+      "children": [
+        {
+          "type": "mol",
+          "hide": false,
+          "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+          "is_chemical": true,
+          "in_stock": false,
+          "children": [
+            {
+              "type": "reaction",
+              "hide": false,
+              "smiles": "[C:1]([CH3:2])[cH3:3]>>O=[C:1]([CH3:2])[cH3:3]",
+              "is_reaction": true,
+              "metadata": {
+                "template_hash": "f9f6afd267348094a915848e6453ddec2ffd4b5fb71b3c86e11002d9d08eff4a",
+                "classification": "0.0 Unrecognized",
+                "library_occurence": 1272,
+                "policy_probability": 0.032499998807907104,
+                "policy_probability_rank": 4,
+                "policy_name": "uspto",
+                "template_code": 41562,
+                "template": "[C:2]-[CH2;D2;+0:1]-[c:3]>>O=[C;H0;D3;+0:1](-[C:2])-[c:3]",
+                "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([C:9]([CH3:10])([C:11](=[O:12])[OH:13])[C:16]([O:17][CH2:18][CH3:19])=[O:20])[cH:14][cH:15]1>>[CH3:1][CH:2]([CH3:3])[C:4]([c:5]1[cH:6][cH:7][c:8]([C:9]([CH3:10])([C:11](=[O:12])[OH:13])[C:16]([O:17][CH2:18][CH3:19])=[O:20])[cH:14][cH:15]1)=[O:21]"
+              },
+              "children": [
+                {
+                  "type": "mol",
+                  "hide": false,
+                  "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+                  "is_chemical": true,
+                  "in_stock": false,
+                  "children": [
+                    {
+                      "type": "reaction",
+                      "hide": false,
+                      "smiles": "[O:1][C:2]([CH3:3])=[O:4]>>CC[O:1][C:2]([CH3:3])=[O:4]",
+                      "is_reaction": true,
+                      "metadata": {
+                        "template_hash": "6d0c1070464abadf312613f8d200b60386b42b62476555a9b48aad53e2e82868",
+                        "classification": "0.0 Unrecognized",
+                        "library_occurence": 22064,
+                        "policy_probability": 0.008999999612569809,
+                        "policy_probability_rank": 5,
+                        "policy_name": "uspto",
+                        "template_code": 18186,
+                        "template": "[C:3]-[C:2](=[O;D1;H0:4])-[OH;D1;+0:1]>>C-C-[O;H0;D2;+0:1]-[C:2](-[C:3])=[O;D1;H0:4]",
+                        "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[C:4]([c:5]1[cH:6][cH:7][c:8]([C:9]([CH3:10])([C:11](=[O:12])[OH:13])[C:16]([O:17][CH2:18][CH3:19])=[O:20])[cH:14][cH:15]1)=[O:21]>>[CH3:1][CH:2]([CH3:3])[C:4]([c:5]1[cH:6][cH:7][c:8]([C:9]([CH3:10])([C:11](=[O:12])[O:13][CH2:22][CH3:23])[C:16]([O:17][CH2:18][CH3:19])=[O:20])[cH:14][cH:15]1)=[O:21]"
+                      },
+                      "children": [
+                        {
+                          "type": "mol",
+                          "hide": false,
+                          "smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+                          "is_chemical": true,
+                          "in_stock": false,
+                          "children": [
+                            {
+                              "type": "reaction",
+                              "hide": false,
+                              "smiles": "[c:1]([cH2:2])([cH2:3])[C:9]([C:7]([O:6][CH2:5][CH3:4])=[O:8])([CH3:10])[C:11](=[O:12])[O:13][CH2:14][CH3:15]>>F[c:1]([cH2:2])[cH2:3].[CH3:4][CH2:5][O:6][C:7](=[O:8])[C:9]([CH3:10])[C:11](=[O:12])[O:13][CH2:14][CH3:15]",
+                              "is_reaction": true,
+                              "metadata": {
+                                "template_hash": "7354aad9f7cadea60e0ac8083cf4d3a2f9103ac56f0abd6bb89928e27c6d397b",
+                                "classification": "0.0 Unrecognized",
+                                "library_occurence": 45,
+                                "policy_probability": 0.04520000144839287,
+                                "policy_probability_rank": 2,
+                                "policy_name": "uspto",
+                                "template_code": 19233,
+                                "template": "[C;D1;H3:4]-[C:5]-[#8:6]-[C:7](=[O;D1;H0:8])-[C;H0;D4;+0:9](-[C;D1;H3:10])(-[C:11](=[O;D1;H0:12])-[#8:13]-[C:14]-[C;D1;H3:15])-[c;H0;D3;+0:1](:[c:2]):[c:3]>>F-[c;H0;D3;+0:1](:[c:2]):[c:3].[C;D1;H3:4]-[C:5]-[#8:6]-[C:7](=[O;D1;H0:8])-[CH;D3;+0:9](-[C;D1;H3:10])-[C:11](=[O;D1;H0:12])-[#8:13]-[C:14]-[C;D1;H3:15]",
+                                "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[C:4]([c:5]1[cH:6][cH:7][c:8]([C:9]([CH3:10])([C:11](=[O:12])[O:13][CH2:22][CH3:23])[C:16]([O:17][CH2:18][CH3:19])=[O:20])[cH:14][cH:15]1)=[O:21]>>[CH3:1][CH:2]([CH3:3])[C:4]([c:5]1[cH:6][cH:7][c:8]([F:24])[cH:14][cH:15]1)=[O:21].[CH:9]([CH3:10])([C:11](=[O:12])[O:13][CH2:22][CH3:23])[C:16]([O:17][CH2:18][CH3:19])=[O:20]"
+                              },
+                              "children": [
+                                {
+                                  "type": "mol",
+                                  "hide": false,
+                                  "smiles": "CC(C)C(=O)c1ccc(F)cc1",
+                                  "is_chemical": true,
+                                  "in_stock": true
+                                },
+                                {
+                                  "type": "mol",
+                                  "hide": false,
+                                  "smiles": "CCOC(=O)C(C)C(=O)OCC",
+                                  "is_chemical": true,
+                                  "in_stock": true
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

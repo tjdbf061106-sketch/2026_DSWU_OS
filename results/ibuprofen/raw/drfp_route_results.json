@@ -1,0 +1,153 @@
+{
+  "model": "DRFP 2048/radius-3/rings/H-explicit + random forest",
+  "model_role": "raw out-of-distribution diagnostic only for these inputs",
+  "dataset": "AstraZeneca ELN artifact bundled with reymond-group/drfp",
+  "dataset_path": "data/az/az-2048-3-true.pkl.gz",
+  "dataset_sha256": "478a89e504dabe78cc4bc862a1efddb38b47d9bc51fb2f0b5ad342ba02552e50",
+  "official_split_index": 0,
+  "encoding": {
+    "n_folded_length": 2048,
+    "radius": 3,
+    "rings": true,
+    "include_hydrogens": true
+  },
+  "random_forest": {
+    "trees": 1000,
+    "random_state": 42
+  },
+  "held_out_control": {
+    "samples": 225,
+    "mae_percentage_points": 20.814174348959785,
+    "r2": 0.23103143783271252
+  },
+  "route_step_results": [
+    {
+      "forward_step": 1,
+      "unique_step_id": "rxn-94233898",
+      "forward_reaction_smiles": "CC(C)C(=O)c1ccc(F)cc1.CCOC(=O)C(C)C(=O)OCC>>CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+      "model_input_reaction_smiles": "CC(C)C(=O)c1ccc(F)cc1.CCOC(=O)C(C)C(=O)OCC>>CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+      "model_input_variant": "structure_only_original",
+      "fingerprint_nonzero_bits": 37,
+      "raw_model_output_percent": 39.46819172016863,
+      "tree_prediction_standard_deviation_percentage_points": 31.837165344265973,
+      "nearest_training_binary_tanimoto": [
+        {
+          "similarity": 0.04132231404958678,
+          "training_reaction_smiles": "C1COCCN1.COC1=C(C=C(C(=C1)Cl)C(=O)OC)Br.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.CC1=CC=CC=C1.C(=O)([O-])[O-].[Cs+].[Cs+]>>COC1=C(C=C(C(=C1)Cl)C(=O)OC)N2CCOCC2",
+          "training_yield_percent": 54.38
+        },
+        {
+          "similarity": 0.04132231404958678,
+          "training_reaction_smiles": "C1COCCN1.COC1=C(C=C(C(=C1)Cl)C(=O)OC)Br.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.CC1=CC=CC=C1.C(=O)([O-])[O-].[Cs+].[Cs+]>>COC1=C(C=C(C(=C1)Cl)C(=O)OC)N2CCOCC2",
+          "training_yield_percent": 78.74
+        },
+        {
+          "similarity": 0.04,
+          "training_reaction_smiles": "C1CC1C(=O)NC2=NC=CC(=C2)Cl.C1OC2=C(C(=CN=C2O1)Cl)N.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.CC1=CC=CC=C1.C1CCC2=NCCCN2CC1>>C1CC1C(=O)NC2=NC=CC(=C2)NC3=C4C(=NC=C3Cl)OCO4",
+          "training_yield_percent": 32.5
+        }
+      ],
+      "conditions_present_in_route_input": false,
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "The AstraZeneca regressor was fitted on reaction SMILES that carry the reactants, the solvent and the base. This route input carries only the precursors and the product, so its numeric output is an out-of-distribution diagnostic and not a usable yield estimate."
+    },
+    {
+      "forward_step": 2,
+      "unique_step_id": "rxn-ce6ea061",
+      "forward_reaction_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+      "model_input_reaction_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+      "model_input_variant": "structure_only_original",
+      "fingerprint_nonzero_bits": 11,
+      "raw_model_output_percent": 37.4742284341214,
+      "tree_prediction_standard_deviation_percentage_points": 29.661374429111866,
+      "nearest_training_binary_tanimoto": [
+        {
+          "similarity": 0.04504504504504504,
+          "training_reaction_smiles": "C1=C2C(=CC(=C1F)F)NC(=O)C=C2Cl.C[C@H]1C[C@@H](CCN1C(=O)C2=C(N(N=C2)C)Cl)N.C(=O)(C(F)(F)F)O.C1=CC=C(C=C1)P(C2=CC=CC=C2)C3=C(C4=CC=CC=C4C=C3)C5=C(C=CC6=CC=CC=C65)P(C7=CC=CC=C7)C8=CC=CC=C8.CC1=CC=CC=C1.C(=O)([O-])[O-].[Cs+].[Cs+]>>C[C@H]1C[C@@H](CCN1C(=O)C2=C(N(N=C2)C)Cl)NC3=CC(=O)NC4=CC(=C(C=C43)F)F",
+          "training_yield_percent": 23.08
+        },
+        {
+          "similarity": 0.031496062992125984,
+          "training_reaction_smiles": "C1COCCN1.C1=CC(=NC(=C1Br)Cl)Cl.CC(C)OC1=C(C(=CC=C1)OC(C)C)C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4.CC(C)(C)O.C(=O)([O-])[O-].[Cs+].[Cs+]>>C1COCCN1C2=C(N=C(C=C2)Cl)Cl",
+          "training_yield_percent": 0.0
+        },
+        {
+          "similarity": 0.03,
+          "training_reaction_smiles": "COC1=C(C=C(C=C1)[N+](=O)[O-])N.C1=CC=C2C(=C1)C(=CN2)C3=NC(=NC=C3Cl)Cl.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>COC1=C(C=C(C=C1)[N+](=O)[O-])NC2=NC=C(C(=N2)C3=CNC4=CC=CC=C43)Cl",
+          "training_yield_percent": 0.0
+        }
+      ],
+      "conditions_present_in_route_input": false,
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "The AstraZeneca regressor was fitted on reaction SMILES that carry the reactants, the solvent and the base. This route input carries only the precursors and the product, so its numeric output is an out-of-distribution diagnostic and not a usable yield estimate."
+    },
+    {
+      "forward_step": 3,
+      "unique_step_id": "rxn-683b3dd0",
+      "forward_reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+      "model_input_reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+      "model_input_variant": "structure_only_original",
+      "fingerprint_nonzero_bits": 24,
+      "raw_model_output_percent": 41.70410335558876,
+      "tree_prediction_standard_deviation_percentage_points": 30.929751658229026,
+      "nearest_training_binary_tanimoto": [
+        {
+          "similarity": 0.04032258064516129,
+          "training_reaction_smiles": "CC(C)(C)OC(=O)N[C@@H]1CCC[C@@H](C1)C(=O)N.C1CCC2=C(C=NN2CC1)C3=CC(=NC=C3F)Cl.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC(C)(C)OC(=O)N[C@@H]1CCC[C@@H](C1)C(=O)NC2=NC=C(C(=C2)C3=C4CCCCCN4N=C3)F",
+          "training_yield_percent": 72.45
+        },
+        {
+          "similarity": 0.03076923076923077,
+          "training_reaction_smiles": "CNC(=O)CN1CCOCC1.C1COCCN1C2=CC(=O)N3C=CC=C(C3=N2)C4=CC=CC5=C4SC6=C5C=C(C=C6)OS(=O)(=O)C(F)(F)F.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CN(C1=CC2=C(C=C1)SC3=C2C=CC=C3C4=CC=CN5C4=NC(=CC5=O)N6CCOCC6)C(=O)CN7CCOCC7",
+          "training_yield_percent": 0.0
+        },
+        {
+          "similarity": 0.03007518796992481,
+          "training_reaction_smiles": "CC(C)(C)OC(=O)NC.C1COCCN1C2=CC(=O)N3C=CC=C(C3=N2)C4=CC=CC5=C4SC6=C5C=C(C=C6)OS(=O)(=O)C(F)(F)F.CC1(C2=C(C(=CC=C2)P(C3=CC=CC=C3)C4=CC=CC=C4)OC5=C1C=CC=C5P(C6=CC=CC=C6)C7=CC=CC=C7)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC(C)(C)OC(=O)N(C)C1=CC2=C(C=C1)SC3=C2C=CC=C3C4=CC=CN5C4=NC(=CC5=O)N6CCOCC6",
+          "training_yield_percent": 98.31
+        }
+      ],
+      "conditions_present_in_route_input": false,
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "The AstraZeneca regressor was fitted on reaction SMILES that carry the reactants, the solvent and the base. This route input carries only the precursors and the product, so its numeric output is an out-of-distribution diagnostic and not a usable yield estimate."
+    },
+    {
+      "forward_step": 4,
+      "unique_step_id": "rxn-b3aaebe2",
+      "forward_reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "model_input_reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "model_input_variant": "structure_only_original",
+      "fingerprint_nonzero_bits": 45,
+      "raw_model_output_percent": 28.81663316666662,
+      "tree_prediction_standard_deviation_percentage_points": 27.858163069780876,
+      "nearest_training_binary_tanimoto": [
+        {
+          "similarity": 0.08088235294117647,
+          "training_reaction_smiles": "CC(=O)NC1=C(C=CC(=C1)N)N(C)CCN(C)C.C1CC1NC2=CC(=NC3=C(C=NN23)C#N)Cl.CC(C)C1=CC(=C(C(=C1)C(C)C)C2=CC=CC=C2P(C(C)(C)C)C(C)(C)C)C(C)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC(=O)NC1=C(C=CC(=C1)NC2=NC3=C(C=NN3C(=C2)NC4CC4)C#N)N(C)CCN(C)C",
+          "training_yield_percent": 15.62
+        },
+        {
+          "similarity": 0.07092198581560284,
+          "training_reaction_smiles": "CC1=CN=C(C=C1NC(=O)C)N.C1CC1NC2=CC(=NC3=C(C=NN23)C#N)Cl.CC(C)C1=CC(=C(C(=C1)C(C)C)C2=CC=CC=C2P(C(C)(C)C)C(C)(C)C)C(C)C.CN(C)C=O.C(=O)([O-])[O-].[Cs+].[Cs+]>>CC1=CN=C(C=C1NC(=O)C)NC2=NC3=C(C=NN3C(=C2)NC4CC4)C#N",
+          "training_yield_percent": 10.6
+        },
+        {
+          "similarity": 0.06802721088435375,
+          "training_reaction_smiles": "C1CN(CCN1)CC2=CC=CC=C2.CN(C)C(=O)C1=CC2=C(O1)C(=CC=C2)Br.CC(C)C1=CC(=C(C(=C1)C(C)C)C2=CC=CC=C2P(C3CCCCC3)C4CCCCC4)C(C)C.C1COCCO1.C(=O)([O-])[O-].[Cs+].[Cs+]>>CN(C)C(=O)C1=CC2=C(O1)C(=CC=C2)N3CCN(CC3)CC4=CC=CC=C4",
+          "training_yield_percent": 52.15
+        }
+      ],
+      "conditions_present_in_route_input": false,
+      "applicable_as_yield_prediction": false,
+      "applicability_reason": "The AstraZeneca regressor was fitted on reaction SMILES that carry the reactants, the solvent and the base. This route input carries only the precursors and the product, so its numeric output is an out-of-distribution diagnostic and not a usable yield estimate."
+    }
+  ],
+  "applicable_route_step_count": 0,
+  "route_ranking_permitted": false,
+  "versions": {
+    "python": "3.10.11",
+    "drfp": "0.3.7",
+    "numpy": "2.2.6",
+    "scikit_learn": "1.7.2"
+  }
+}

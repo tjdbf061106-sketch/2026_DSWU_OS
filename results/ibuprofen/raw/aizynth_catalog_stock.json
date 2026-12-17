@@ -1,0 +1,5 @@
+{
+  "description": "탐색에 쓴 재고를 보충했을 때의 출처 기록. 보충하지 않았으면 entries 는 빈 목록이다.",
+  "supplemented": false,
+  "entries": []
+}

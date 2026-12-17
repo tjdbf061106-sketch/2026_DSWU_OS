@@ -1,0 +1,118 @@
+[
+  {
+    "strategy_prompt": "Construct the alpha-methyl carboxylic acid moiety via a palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol.",
+    "molecule": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1",
+    "reaction_smiles": "CC(C)Cc1ccc(C(C)O)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[OH:16])[cH:9][cH:10]1>>[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1",
+    "strategy": "Palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol to form the carboxylic acid.",
+    "step_rationale": "Constructs the alpha-methyl carboxylic acid moiety via a palladium-catalyzed carbonylation of 1-(4-isobutylphenyl)ethanol, following the BHC industrial process for ibuprofen.",
+    "reaction_conditions": "Transition-metal catalyst, acidic conditions, carbon monoxide atmosphere.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "remove_group",
+        "map_idx": 11,
+        "map_root_idx": 13
+      },
+      {
+        "op": "add_group",
+        "map_idx": 11,
+        "fragment_smiles": "*O",
+        "order": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "CC(C)Cc1ccc(C(C)O)cc1",
+        "in_stock": false,
+        "reaction_smiles": "CC(=O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)O)cc1",
+        "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([C:11]([CH3:12])=[O:16])[cH:9][cH:10]1>>[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[OH:16])[cH:9][cH:10]1",
+        "strategy": "Reduction of 4-isobutylacetophenone to 1-(4-isobutylphenyl)ethanol.",
+        "step_rationale": "Prepares the alcohol precursor via reduction of the corresponding ketone, a standard step in the BHC ibuprofen synthesis.",
+        "reaction_conditions": "Transition-metal catalyst, hydrogen atmosphere, or hydride reducing agent in a polar protic solvent.",
+        "kind": "supporting",
+        "ops": [
+          {
+            "op": "change_bond_order",
+            "map_a": 11,
+            "map_b": 16,
+            "delta": 1
+          },
+          {
+            "op": "set_explicit_h",
+            "map_idx": 11,
+            "n": 0
+          },
+          {
+            "op": "set_explicit_h",
+            "map_idx": 16,
+            "n": 0
+          },
+          {
+            "op": "clear_stereocenter",
+            "map_idx": 11
+          }
+        ],
+        "children": [
+          {
+            "molecule": "CC(=O)c1ccc(CC(C)C)cc1",
+            "in_stock": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "strategy_prompt": "Form the propionic acid side chain by alpha-methylation of a 4-isobutylphenylacetate derivative using a strong base and methyl iodide.",
+    "molecule": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1",
+    "reaction_smiles": "CC(C)Cc1ccc(CC(=O)O)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH2:11][C:13](=[O:14])[OH:15])[cH:9][cH:10]1>>[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1",
+    "strategy": "Alpha-methylation of 4-isobutylphenylacetic acid to form ibuprofen.",
+    "step_rationale": "Disconnecting the alpha-methyl group reveals 4-isobutylphenylacetic acid, which can be alkylated using a strong base and a methylating agent.",
+    "reaction_conditions": "Strong base, aprotic solvent, low temperature.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "remove_group",
+        "map_idx": 11,
+        "map_root_idx": 12
+      }
+    ],
+    "children": [
+      {
+        "molecule": "CC(C)Cc1ccc(CC(=O)O)cc1",
+        "in_stock": false
+      }
+    ]
+  },
+  {
+    "strategy_prompt": "Establish the stereocenter and the carboxylic acid group via asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid.",
+    "molecule": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "in_stock": false,
+    "mapped_molecule": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1",
+    "reaction_smiles": "C=C(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+    "mapped_reaction_smiles": "[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([C:11](=[CH2:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1>>[CH3:1][CH:2]([CH3:3])[CH2:4][c:5]1[cH:6][cH:7][c:8]([CH:11]([CH3:12])[C:13](=[O:14])[OH:15])[cH:9][cH:10]1",
+    "strategy": "Asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid to form ibuprofen.",
+    "step_rationale": "Establish the stereocenter and the carboxylic acid group via asymmetric hydrogenation of 2-(4-isobutylphenyl)acrylic acid.",
+    "reaction_conditions": "Transition-metal catalyzed asymmetric hydrogenation under hydrogen atmosphere in a polar protic solvent.",
+    "kind": "key",
+    "ops": [
+      {
+        "op": "change_bond_order",
+        "map_a": 11,
+        "map_b": 12,
+        "delta": 1
+      }
+    ],
+    "children": [
+      {
+        "molecule": "C=C(C(=O)O)c1ccc(CC(C)C)cc1",
+        "in_stock": false
+      }
+    ]
+  }
+]
