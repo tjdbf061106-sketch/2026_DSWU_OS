@@ -191,7 +191,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "경로, 조건, 수율, 경로 모델 비교에 대해 각각 한 문장씩 쓴다.\n"
                 "한 문장은 60자를 넘기지 않는다. 긴 목록을 한 문장에 늘어놓지 않고 핵심만 쓴다.\n"
                 "반응 유형 네 개를 모두 나열하지 않는다. 전략 세 개를 모두 나열하지 않는다.\n"
-                "SynthEx 의 평가 등급은 한국어로 옮긴다(excellent 는 '매우 높음', good 은 '높음').\n"
+                "SynthEx의 평가 등급은 한국어로 옮긴다(excellent 는 '매우 높음', good 은 '높음').\n"
                 "두 문단으로 나눠 쓴다. 표와 그림은 넣지 않는다."
             ),
             "evidence": [
@@ -246,7 +246,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "먼저 `![그림 1. AiZynthFinder가 채택한 정방향 합성 경로](figures/fig1_route.png){width=16}` 를 넣는다.\n"
                 "이어서 `표 1. 단계별 반응` 캡션과 함께 주어진 경로 표를 **그대로** 옮긴다.\n"
                 "그 다음 각 단계에서 어떤 결합이 바뀌는지를 단계 설명 자료에 있는 내용만으로 쓴다.\n"
-                "AiZynthFinder 의 템플릿 라벨이 네 단계 모두 인식되지 않았다는 사실과, 그래서 반응 유형을\n"
+                "AiZynthFinder의 템플릿 라벨이 네 단계 모두 인식되지 않았다는 사실과, 그래서 반응 유형을\n"
                 "사람이 직접 검토해 붙였다는 사실을 쓴다. 역합성 반응식이 부산물을 적지 않는다는 점도 쓴다."
             ),
             "evidence": [
@@ -265,12 +265,12 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "실행 가능성 평가도 한국어로 옮긴다(excellent 는 '매우 높음', good 은 '높음').\n"
                 "화합물은 가능하면 한국어 이름으로 쓴다.\n"
                 "그 뒤 두 경로 모델이 서로 다른 경로를 낸 사실과, 그 차이가 어디서 오는지를 쓴다.\n"
-                "SynthEx 가 제안한 비대칭 촉매 적용 가능성도 한 문단으로 쓴다.\n"
+                "SynthEx가 제안한 비대칭 촉매 적용 가능성도 한 문단으로 쓴다.\n"
                 "그림은 넣지 않는다."
             ),
             "evidence": [
                 json_block("SynthEx 실행 결과", synthex or {}),
-                json_block("AiZynthFinder 가 채택한 경로", {
+                json_block("AiZynthFinder가 채택한 경로", {
                     "step_count": len(route["steps"]),
                     "reaction_classes": [s["reaction_class_ko"] for s in route["steps"]],
                     "template_labels": [s["template_label"] for s in route["steps"]],
@@ -285,7 +285,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "이어서 `![그림 2. 단계별 1순위 조건 성분의 구조](figures/fig2_conditions.png){width=16}` 를 넣는다.\n"
                 "두 조건 모델이 어느 단계에서 같은 답을 냈는지 공통 성분 자료를 근거로 쓴다.\n"
                 "ASKCOS 후보 중 검토가 필요한 조합이 있으면 그 이유를 쓴다.\n"
-                "Parrot 이 온도를 예측하지 않는다는 점과 두 모델의 점수가 수율이 아니라는 점을 쓴다."
+                "Parrot이 온도를 예측하지 않는다는 점과 두 모델의 점수가 수율이 아니라는 점을 쓴다."
             ),
             "evidence": [
                 block("조건 표 (그대로 옮길 것)", tables["conditions_top3"]),
@@ -338,7 +338,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "`## 7. 모델의 성능과 한계` 절을 쓴다.\n"
                 "`표 6. 모델 검증 결과` 캡션과 함께 주어진 검증 표를 **그대로** 옮긴다.\n"
                 "이어서 `![그림 3. Yield-BERT의 학습 범위 안 대조군](figures/fig3_yieldbert.png){width=14}` 를 넣는다.\n"
-                "Yield-BERT 가 학습 범위 안에서는 정확하고 이 경로에서는 쓸 수 없다는 대비를 수치로 쓴다.\n"
+                "Yield-BERT가 학습 범위 안에서는 정확하고 이 경로에서는 쓸 수 없다는 대비를 수치로 쓴다.\n"
                 "DRFP 회귀가 평균 예측 기준보다 얼마나 나은지 쓴다.\n"
                 "실행 과정에서 실제로 막혔던 일들을 한 문단으로 쓴다."
             ),
@@ -428,12 +428,12 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "brief": (
                 "`## 11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태` 절을 쓴다.\n"
                 "첫 문단에서 값의 출처를 쓴다. EPI Suite 판 번호, 내려받은 프로그램이 화면 전용이라 "
-                "환경보호청이 같은 판을 제공하는 REST 서비스를 썼다는 점, 온도는 ASKCOS 가 단계마다 "
-                "1순위로 권한 값이라는 점을 적는다. Parrot 은 온도를 예측하지 않으므로 Parrot 이 권한 "
-                "용매도 ASKCOS 온도에서 보았다는 점을 반드시 적는다.\n"
+                "환경보호청이 같은 판을 제공하는 REST 서비스를 썼다는 점, 온도는 ASKCOS가 단계마다 "
+                "1순위로 권한 값이라는 점을 적는다. Parrot은 온도를 예측하지 않으므로 Parrot이 권한 "
+                "용매도 ASKCOS 온도에서 봤다는 점을 반드시 적는다.\n"
                 "이어서 `표 11. 단계 온도에서의 물질 상태` 캡션의 표를 넣는다.\n"
-                "그 뒤 가장 중요한 발견을 한 문단으로 쓴다. 4단계에서 Parrot 이 1순위로 권한 용매의 "
-                "추정 끓는점이 ASKCOS 가 1순위로 권한 온도보다 낮다는 점을 물질 이름과 두 온도를 "
+                "그 뒤 가장 중요한 발견을 한 문단으로 쓴다. 4단계에서 Parrot이 1순위로 권한 용매의 "
+                "추정 끓는점이 ASKCOS가 1순위로 권한 온도보다 낮다는 점을 물질 이름과 두 온도를 "
                 "모두 적어 쓴다. 두 모델의 1순위를 그대로 합치면 용매가 끓는다는 뜻이고, 그 조합을 "
                 "쓰려면 환류 장치를 달거나 온도를 낮춰야 한다고 적는다. 이것은 한 모델만 보아서는 "
                 "드러나지 않는 문제라는 점을 한 문장으로 덧붙인다.\n"

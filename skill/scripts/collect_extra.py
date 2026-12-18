@@ -92,7 +92,8 @@ def main() -> int:
                 species["formula"],
                 f"{species['heat_of_formation_kcal_per_mol']:.2f}",
                 f"{species['experimental_heat_kcal_per_mol']:.2f}",
-                f"{species['error_kcal_per_mol']:+.2f}",
+                # 반올림해서 0 이 되는 값에 음수 부호가 붙으면 표에서 -0.00 으로 보인다.
+                f"{species['error_kcal_per_mol'] + 0.0:+.2f}".replace("-0.00", "0.00"),
                 species["experimental_reference"],
             ]
         )
