@@ -1,74 +1,170 @@
 # AI 신약 유기합성 기말 프로젝트
 
-_기말 제출을 위한 재현 가능한 AI 유기합성 분석 파이프라인 — 대상 물질과 모델 조합은 추후 실제 실행으로 확정합니다._
+물질명과 SMILES를 입력하면 합성 경로·반응 조건·수율을 실제 모델로 예측하고, 그 근거만 읽은
+Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. 이부프로펜으로 전 과정을 실행했다.
 
----
+| | |
+|---|---|
+| 대상 물질 | 이부프로펜 `CC(C)Cc1ccc(cc1)C(C)C(=O)O` |
+| 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) · [`report/final_report.pdf`](report/final_report.pdf) |
+| 분량 | 19쪽 (제한 20쪽), 13개 절, 그림 6장, 표 12개 |
+| 보고서 작성 | Solar Pro 4 단독. 사람이 본문을 고치지 않았다 |
+| 수치 검증 | 본문 수치 231개 전부 근거 자료에서 확인, 미확인 0개 |
 
-## 📋 프로젝트 목적
+## 📋 무엇을 했는가
 
-물질명과 SMILES를 입력으로 받아 합성 경로, 단계별 반응 조건, 예상 수율을 실제 모델 결과로 수집하고, Solar Pro 4가 이를 통합한 최대 20페이지의 최종 보고서를 생성하는 재사용 가능한 Skill을 제작합니다.
+경로·조건·수율마다 서로 다른 모델을 둘씩 돌려 결과를 비교했다. 한 모델만 믿지 않기 위해서다.
 
-이 저장소의 기준은 [`docs/project_requirements.md`](docs/project_requirements.md)에 정리한 기말 프로젝트 요구사항입니다. 현재는 **기말 프로젝트 시작 전 환경과 문서 뼈대만 준비된 상태**이며, 실행하지 않은 모델의 결과나 미정인 값을 실제 결과로 기록하지 않습니다.
+| 분야 | 모델 | 결과 |
+|---|---|---|
+| 합성 경로 | **AiZynthFinder 4.4.1** (USPTO 정책, ZINC 재고) | 4단계 경로, 재고로 완결 |
+| 합성 경로 | **SynthEx 0.1.0** | 전략 우선 경로. AiZynthFinder와 비교해 3절에 기록 |
+| 반응 조건 | **ASKCOS v2** context_recommender | 단계별 시약·용매·온도 |
+| 반응 조건 | **Parrot** | 단계별 촉매·용매·시약. 온도는 예측하지 않음 |
+| 수율 | **Yield-BERT** (rxn_yields) | **적용 불가 판정** |
+| 수율 | **DRFP + RandomForest** | **적용 불가 판정** |
+| 보고서 | **Solar Pro 4** | 13개 절 전부 작성 |
 
-## 🔄 예정 파이프라인
+> **수율을 수율로 쓰지 않은 이유** — 두 모델 모두 Buchwald–Hartwig C–N 짝지음 데이터로만
+> 학습됐다. 이 경로의 반응은 거기에 속하지 않는다. 숫자는 나오지만 수율이 아니므로
+> 진단값으로만 두었고, 단계 수율을 곱해 전체 수율을 만들거나 수율로 경로를 고르지 않았다.
+> 판정 근거는 보고서 5절에 있다.
+
+## 🔄 파이프라인
 
 ```mermaid
 flowchart TB
-    accTitle: 기말 프로젝트 합성 예측 파이프라인
-    accDescr: 대상 물질 선정부터 경로, 조건, 수율 예측의 근거 보존과 Solar Pro 4 최종 보고서 생성까지의 기말 프로젝트 예정 흐름입니다.
+    accTitle: 실행한 합성 예측 파이프라인
+    accDescr: 물질명과 SMILES 입력에서 경로, 조건, 수율 예측과 추가 분석을 거쳐 Solar Pro 4가 보고서를 작성하기까지 실제로 실행한 흐름입니다.
 
-    target_input([📥 물질명과 SMILES 입력]) --> preflight[⚙️ 환경과 입력 검증]
-    preflight --> route_model[🧠 합성 경로 모델 실행]
-    route_model --> route_check{🔍 경로 생성 여부?}
-    route_check -->|생성됨| condition_model[🧠 반응 조건 예측]
-    route_check -->|생성 실패| route_failure[❌ 경로 실패 기록]
-    condition_model --> yield_model[🧠 반응 수율 예측]
-    yield_model --> evidence_store[(💾 입력과 출력 보존)]
-    route_failure --> evidence_store
-    evidence_store --> report_model[🧠 Solar Pro 4 보고서 작성]
-    report_model --> report_check{🔍 근거 자료 완전성?}
-    report_check -->|충분함| final_report([✅ PDF 또는 DOCX 출력])
-    report_check -->|누락됨| report_failure[⚠️ 누락 근거 기록]
+    target_input([📥 물질명과 SMILES]) --> preflight[⚙️ 환경과 입력 검증]
+    preflight --> route[🧠 경로: AiZynthFinder · SynthEx]
+    route --> cond[🧠 조건: ASKCOS · Parrot]
+    cond --> yield_model[🧠 수율: Yield-BERT · DRFP]
+    yield_model --> applicability{🔍 학습 범위에 맞나?}
+    applicability -->|벗어남| diagnostic[⚠️ 수율로 쓰지 않고 진단값으로 기록]
+    applicability -->|맞음| usable[✅ 수율로 사용]
+
+    diagnostic --> extra[🔬 추가 분석]
+    usable --> extra
+    extra --> mopac[⚛️ MOPAC PM7 + NIST 대조]
+    extra --> steric[🧊 3D 입체 접근성]
+    extra --> epi[🌡️ EPI Suite 물성]
+
+    mopac --> evidence[(💾 근거 자료 보존)]
+    steric --> evidence
+    epi --> evidence
+
+    evidence --> report_model[🧠 Solar Pro 4 보고서 작성]
+    report_model --> numcheck{🔍 모든 수치에 근거가 있나?}
+    numcheck -->|미확인 있음| fix[🔁 지시문을 고쳐 다시 생성]
+    fix --> report_model
+    numcheck -->|전부 확인| final([✅ DOCX · PDF 19쪽])
+    final --> harness[🔀 하네스 비교: OpenCode 재실행]
 
     classDef process fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a5f
     classDef decision fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#713f12
     classDef storage fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#3b0764
     classDef success fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#14532d
-    classDef danger fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+    classDef warn fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
 
-    class preflight,route_model,condition_model,yield_model,report_model process
-    class route_check,report_check decision
-    class evidence_store storage
-    class final_report success
-    class route_failure,report_failure danger
+    class preflight,route,cond,yield_model,report_model,mopac,steric,epi,extra,harness,fix process
+    class applicability,numcheck decision
+    class evidence storage
+    class final,usable success
+    class diagnostic warn
 ```
 
-## 📦 제출용 구조
+## 🔬 추가 분석
 
-| 경로 | 제출 역할 | 현재 상태 |
+지침서가 제시한 네 가지를 모두 넣었다.
+
+| 절 | 분석 | 핵심 결과 |
 |---|---|---|
-| [`skill/`](skill/README.md) | 경로·조건·수율 분석 및 Solar Pro 4 보고서 생성을 위한 Skill | 실행 전 뼈대 완료 |
-| [`report/`](report/README.md) | Solar Pro 4가 생성한 최종 PDF 또는 DOCX | 최종 실행 후 추가 |
-| [`inputs/`](inputs/README.md) | 대상 물질의 재현 가능한 입력 JSON | 예시만 포함 |
-| [`runs/`](runs/README.md) | 최종 모델별 원본 출력, 오류 및 구조 이미지 | 최종 실행 전 비어 있음 |
-| [`docs/`](docs/README.md) | 계획, 모델 선정 근거 및 재현 절차 | 초기 문서 완료 |
-| [`config/`](config/README.md) | 로컬 모델·자산 경로·실행 한도 설정 | 실제 값 미정 |
+| 9 | **MOPAC 23.2.6 / PM7** 양자화학 | 20종 전부 수렴. **NIST 실험값 14종과 먼저 대조**했더니 PM7이 수소 분자를 −32.01 kcal/mol로 내놓아(정의상 0) 3·4단계의 발열/흡열 부호가 뒤집혔다. 실험값으로 보정한 값을 함께 보고했다 |
+| 10 | **3차원 입체 접근성** | PM7 최적화 구조로 묻힌 부피(%V<sub>bur</sub>)와 용매 접근 넓이를 계산. 1단계 친핵체 자리는 1.00 Å²로 거의 파묻혀 있다 |
+| 11 | **EPI Suite 4.11** 물성 | 17종의 끓는점·녹는점으로 반응 온도에서의 상태를 점검. **4단계에서 Parrot의 용매(에탄올 65.1 °C)가 ASKCOS의 온도(86.4 °C)에서 끓는다** — 한 모델만 봤다면 못 봤을 충돌 |
+| 12 | **하네스 비교** | 같은 Skill을 **OpenCode 1.19.6**에서 실행. 절·그림·표가 모두 일치하고 수치 95.2% 일치. 다만 OpenCode가 쪽수를 잘못 세어 **Skill 문서의 빈 곳을 찾아냈다**(아래) |
 
-## ⚙️ 시작 순서
+### 하네스 비교가 찾아낸 것
 
-1. [`docs/project_plan.md`](docs/project_plan.md)의 미확정 사항을 결정합니다.
-2. `config/project.template.yaml`을 복사해 Git에 올리지 않는 `config/project.local.yaml`을 만듭니다.
-3. `inputs/target.example.json`을 실제 대상 물질 정보로 교체합니다.
-4. [`skill/SKILL.md`](skill/SKILL.md)를 Solar Pro 4가 읽을 수 있는 하네스에서 실행합니다.
-5. 실제 모델 출력과 오류를 새 `runs/<run-id>/`에 보존하고, Solar Pro 4가 생성한 최종 보고서를 `report/`에 저장합니다.
+OpenCode는 `SKILL.md`만 읽고 보고서 생성·그림·검증·변환을 스스로 해냈다. 한 군데에서 갈렸다.
+쪽수를 셀 때 DOCX를 PDF 읽는 도구로 열어 **39쪽**이라는 값을 얻었고, 20쪽 제한을 넘었다고 보고
+생성 스크립트를 고치려 했다. 실제 쪽수는 두 보고서 모두 18쪽이었다.
 
-> ⚠️ **보안:** API 키, 토큰, 라이선스가 필요한 모델 자산, 대용량 가중치는 저장소에 넣지 않습니다. 설치 경로·버전·받는 방법만 문서화합니다.
+원인은 하네스의 성능이 아니라 `SKILL.md`가 *쪽수를 어떻게 세는지* 적지 않은 것이었다. 지금은
+Word로 세라고 명시하고 그 지름길이 왜 틀리는지도 적어 두었다. 비교의 쓸모는 결과가 같다는
+확인보다 문서가 비워 둔 자리를 찾아낸 데 있었다.
+
+증거는 [`results/ibuprofen/harness/`](results/ibuprofen/harness/)에 있다.
+
+## 📦 저장소 구조
+
+| 경로 | 내용 |
+|---|---|
+| [`skill/`](skill/README.md) | **제출용 Skill.** `SKILL.md`(16단계 절차), `scripts/`(20개), `references/`, `templates/` |
+| [`report/`](report/README.md) | 최종 보고서 DOCX·PDF |
+| [`results/ibuprofen/`](results/ibuprofen/) | 실행 결과 전부 — 원본 모델 출력, 표, 그림, 보고서, 하네스 비교 |
+| [`inputs/`](inputs/README.md) | 재현용 입력 JSON |
+| [`docs/`](docs/README.md) | 요구사항 추적, 모델 선정 기록 |
+| [`config/`](config/README.md) | 로컬 경로·한도 설정 템플릿 |
+| [`practice/`](practice/README.md) | 수업 중 연습 산출물 (제출 범위 밖) |
+
+`results/ibuprofen/` 안에서 `raw/`는 모델이 낸 원본 출력과 오류, `tables/`는 보고서가 인용하는
+CSV, `report/`는 생성된 보고서와 생성 기록이다.
+
+## ⚙️ 재현 방법
+
+### 1. 환경
+
+모델마다 의존성이 충돌해 conda 환경을 나눴다. 전부 `conda create -c conda-forge --override-channels`로 만들었다.
+
+| 환경 | Python | 용도 |
+|---|---|---|
+| `aizynth` | 3.10 | AiZynthFinder 4.4.1 |
+| `askcos` | 3.8 | ASKCOS 서버 (tensorflow-cpu 2.7.4) |
+| `parrot` | 3.9 | Parrot (torch 1.13.1+cpu) |
+| `yieldbert` | 3.8 | Yield-BERT (torch 1.5.1+cpu, transformers 2.11.0) |
+| `synthex` | 3.12 | SynthEx 0.1.0 |
+| `mopac` | — | MOPAC 23.2.6 |
+| `.venv` | 3.10 | 후처리·그림·보고서 (rdkit, drfp, python-docx) |
+
+정확한 버전과 설치 명령, 내려받아야 하는 자산은 [`skill/SKILL.md`](skill/SKILL.md)의 환경 표와
+[`docs/model_registry.md`](docs/model_registry.md)에 있다. 모델 가중치와 재고 파일은 용량과
+라이선스 때문에 저장소에 넣지 않았고, 받는 방법·버전·놓을 경로만 적어 두었다.
+
+### 2. 실행
+
+```bash
+# 1) 입력 준비
+cp inputs/ibuprofen.json results/<이름>/input.json
+
+# 2) Skill 절차를 따른다 (16단계)
+#    Solar Pro 4를 읽을 수 있는 하네스에서 skill/SKILL.md 를 실행한다
+```
+
+보고서 생성만 다시 하려면:
+
+```bash
+export BAZE_API_KEY=...          # 키는 환경변수로만 전달한다
+.venv/Scripts/python skill/scripts/generate_report.py --dir results/ibuprofen --out results/ibuprofen/report
+.venv/Scripts/python skill/scripts/check_numbers.py   --report results/ibuprofen/report/report.md --dir results/ibuprofen
+```
+
+> **보고서 본문을 손으로 고치지 않는다.** 문장이 어색하면 `skill/templates/report_prompt.md`나
+> `generate_report.py`의 지시문을 고치고 다시 생성한다. 이 프로젝트에서 실제로 세 번 그렇게 했다.
+
+## 🔐 보안
+
+API 키·토큰은 저장소에 없다. 환경변수 이름만 적혀 있고(`BAZE_API_KEY`), 커밋 이력 전체를
+검사해도 키 형태 문자열은 0건이다. `config/project.local.yaml`과 `.env`는 `.gitignore`에 있다.
+모델 가중치·대용량 자산도 넣지 않았다.
 
 ## 🎯 제출 전 확인
 
-- [ ] 대상 물질의 이름, SMILES, 선정 이유를 기록했다
-- [ ] 경로·조건·수율 각 분야의 실제 모델 결과 또는 실패 사유를 기록했다
-- [ ] 구조식 이미지와 단계별 반응물을 보고서에 포함했다
-- [ ] 모델 버전, 입력, 설정, 원본 출력 및 오류 로그를 보존했다
-- [ ] Solar Pro 4가 Skill을 읽고 최종 PDF 또는 DOCX를 작성했다
-- [ ] 보고서가 20페이지 이하이며 AI 예측과 실험값을 명확히 구분한다
+- [x] 대상 물질의 이름, SMILES, 선정 이유를 기록했다 — [`inputs/ibuprofen.json`](inputs/ibuprofen.json), 보고서 1절
+- [x] 경로·조건·수율 각 분야의 실제 모델 결과 또는 실패 사유를 기록했다 — 분야마다 모델 둘, 수율은 적용 불가 판정과 그 근거
+- [x] 구조식 이미지와 단계별 반응물을 보고서에 포함했다 — 그림 1·2·4
+- [x] 모델 버전, 입력, 설정, 원본 출력 및 오류 로그를 보존했다 — [`results/ibuprofen/raw/`](results/ibuprofen/raw/), `model_versions.json`
+- [x] Solar Pro 4가 Skill을 읽고 최종 DOCX를 작성했다 — [`generation_log.json`](results/ibuprofen/report/generation_log.json)에 절별 호출 기록
+- [x] 보고서가 20페이지 이하이며 AI 예측과 실험값을 명확히 구분한다 — 19쪽. 실험값은 출처를 표에 병기

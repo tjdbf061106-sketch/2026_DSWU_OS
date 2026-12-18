@@ -1,6 +1,17 @@
-# Core environment for the final project scaffold.
-# Pin exact versions after choosing and validating the final model stack.
-pydantic>=2.7,<3
+# 후처리 환경(.venv, Python 3.10)의 의존성이다.
+# 표·그림 생성, 수율 모델 추론(DRFP), 보고서 변환과 검증에 쓴다.
+#   python -m venv .venv && .venv/Scripts/pip install -r requirements.txt
+#
+# 경로·조건·수율 모델은 서로 의존성이 충돌해 이 파일로 설치하지 않는다.
+# 모델별 conda 환경과 설치 명령은 skill/SKILL.md 의 환경 표와 docs/model_registry.md 에 있다.
+
+rdkit==2026.9.2
+numpy==2.2.6
+scikit-learn==1.7.2
+drfp==0.3.7
+matplotlib==3.10.9
+python-docx==1.2.0
+pymupdf==1.28.2
+lxml==6.2.1
+requests
 pyyaml>=6,<7
-rdkit>=2023.9.1
-reportlab>=4,<5
