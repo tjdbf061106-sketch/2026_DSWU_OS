@@ -1,0 +1,166 @@
+{
+  "note": "보고서 참고문헌의 원본이다. 모델이 옮겨 적다 DOI 를 훼손할 수 있으므로 generate_report.py 가 이 파일을 읽어 목록을 그대로 삽입한다. 사람이 확인한 서지정보만 넣는다. 확인하지 못한 항목은 DOI 를 비우고 저장소 주소와 커밋으로만 적는다.",
+  "verified_utc": "2026-12-18",
+  "groups": [
+    {
+      "title": "모델과 계산 방법",
+      "entries": [
+        {
+          "n": 1,
+          "text": "Genheden, S.; Thakkar, A.; Chadimová, V.; Reymond, J.-L.; Engkvist, O.; Bjerrum, E. AiZynthFinder: a fast, robust and flexible open-source software for retrosynthetic planning. J. Cheminform. 2020, 12, 70.",
+          "doi": "10.1186/s13321-020-00472-1",
+          "used_for": "합성 경로 탐색 (2절)"
+        },
+        {
+          "n": 2,
+          "text": "Saigiridharan, L.; Hassen, A. K.; Lai, H.; Torren-Peraire, P.; Engkvist, O.; Genheden, S. AiZynthFinder 4.0: developments based on learnings from 3 years of industrial application. J. Cheminform. 2024, 16, 57.",
+          "doi": "10.1186/s13321-024-00860-x",
+          "used_for": "쓴 판은 4.4.1"
+        },
+        {
+          "n": 3,
+          "text": "Gao, H.; Struble, T. J.; Coley, C. W.; Wang, Y.; Green, W. H.; Jensen, K. F. Using Machine Learning To Predict Suitable Conditions for Organic Reactions. ACS Cent. Sci. 2018, 4 (11), 1465-1476.",
+          "doi": "10.1021/acscentsci.8b00357",
+          "used_for": "ASKCOS 조건 추천 (4절)"
+        },
+        {
+          "n": 4,
+          "text": "Wang, X.; Hsieh, C.-Y.; Yin, X.; Wang, J.; Li, Y.; Deng, Y.; Jiang, D.; Wu, Z.; Du, H.; Chen, H.; Li, Y.; Liu, H.; Wang, Y.; Luo, P.; Hou, T.; Yao, X. Generic Interpretable Reaction Condition Predictions with Open Reaction Condition Datasets and Unsupervised Learning of Reaction Center. Research 2023, 6, 0231.",
+          "doi": "10.34133/research.0231",
+          "used_for": "Parrot 조건 예측 (4절)"
+        },
+        {
+          "n": 5,
+          "text": "Schwaller, P.; Vaucher, A. C.; Laino, T.; Reymond, J.-L. Prediction of chemical reaction yields using deep learning. Mach. Learn.: Sci. Technol. 2021, 2, 015016.",
+          "doi": "10.1088/2632-2153/abc81d",
+          "used_for": "Yield-BERT (5절). 적용 불가로 판정"
+        },
+        {
+          "n": 6,
+          "text": "Probst, D.; Schwaller, P.; Reymond, J.-L. Reaction classification and yield prediction using the differential reaction fingerprint DRFP. Digital Discovery 2022, 1 (2), 91-97.",
+          "doi": "10.1039/D1DD00006C",
+          "used_for": "DRFP (5절). 적용 불가로 판정"
+        },
+        {
+          "n": 7,
+          "text": "Stewart, J. J. P. Optimization of parameters for semiempirical methods VI: more modifications to the NDDO approximations and re-optimization of parameters. J. Mol. Model. 2013, 19 (1), 1-32.",
+          "doi": "10.1007/s00894-012-1667-x",
+          "used_for": "PM7 반경험적 양자화학 (9절)"
+        },
+        {
+          "n": 8,
+          "text": "Wang, S.; Witek, J.; Landrum, G. A.; Riniker, S. Improving Conformer Generation for Small Rings and Macrocycles Based on Distance Geometry and Experimental Torsional-Angle Preferences. J. Chem. Inf. Model. 2020, 60 (4), 2044-2058.",
+          "doi": "10.1021/acs.jcim.0c00025",
+          "used_for": "ETKDGv3 초기 구조 (9·10절)"
+        },
+        {
+          "n": 9,
+          "text": "Falivene, L.; Cao, Z.; Petta, A.; Serra, L.; Poater, A.; Oliva, R.; Scarano, V.; Cavallo, L. Towards the online computer-aided design of catalytic pockets. Nat. Chem. 2019, 11, 872-879.",
+          "doi": "10.1038/s41557-019-0319-5",
+          "used_for": "%Vbur 정의와 계산 관행 (10절)"
+        },
+        {
+          "n": 10,
+          "text": "Bondi, A. van der Waals Volumes and Radii. J. Phys. Chem. 1964, 68 (3), 441-451.",
+          "doi": "10.1021/j100785a001",
+          "used_for": "%Vbur 의 반데르발스 반지름 (10절)"
+        }
+      ]
+    },
+    {
+      "title": "소프트웨어와 데이터베이스",
+      "entries": [
+        {
+          "n": 11,
+          "text": "MOPAC, 23.2.6판. conda-forge 로 설치했다.",
+          "url": "https://openmopac.github.io",
+          "used_for": "PM7 계산 (9절)"
+        },
+        {
+          "n": 12,
+          "text": "RDKit: Open-source cheminformatics, 2026.09.2판.",
+          "url": "https://www.rdkit.org",
+          "used_for": "구조 처리·그림·SASA 전반"
+        },
+        {
+          "n": 13,
+          "text": "NIST Chemistry WebBook, NIST Standard Reference Database Number 69. National Institute of Standards and Technology, Gaithersburg MD.",
+          "url": "https://webbook.nist.gov/chemistry/",
+          "used_for": "PM7 을 검증한 실험 생성 엔탈피 14종 (9절, 표 8)"
+        },
+        {
+          "n": 14,
+          "text": "U.S. EPA. Estimation Programs Interface (EPI) Suite, 4.11판.",
+          "url": "https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface",
+          "used_for": "끓는점·녹는점 추정 (11절)"
+        },
+        {
+          "n": 15,
+          "text": "U.S. EPA. Chemical Transformation Simulator (CTS), EPI Suite 4.11 을 제공하는 REST 서비스.",
+          "url": "https://qed.epa.gov/cts/",
+          "used_for": "11절 물성 질의. 내려받은 EPI Suite 가 화면 전용이라 이쪽을 썼다"
+        },
+        {
+          "n": 16,
+          "text": "Upstage. Solar Pro 4 (solar-pro4-260806). BAZE API Gateway 경유.",
+          "url": null,
+          "used_for": "보고서 본문 전체 작성"
+        }
+      ]
+    },
+    {
+      "title": "코드 저장소",
+      "entries": [
+        {
+          "n": 17,
+          "text": "AiZynthFinder 4.4.1",
+          "url": "https://github.com/MolecularAI/aizynthfinder",
+          "used_for": null
+        },
+        {
+          "n": 18,
+          "text": "SynthEx (submission 분기, 커밋 e4ff392)",
+          "url": "https://github.com/schwallergroup/synthex",
+          "used_for": "3절 경로 비교. 논문 서지정보는 확인하지 못해 저장소로만 적는다"
+        },
+        {
+          "n": 19,
+          "text": "ASKCOS v2 context_recommender (커밋 d3422bf)",
+          "url": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+          "used_for": null
+        },
+        {
+          "n": 20,
+          "text": "Parrot (커밋 0fb2325)",
+          "url": "https://github.com/wangxr0526/Parrot",
+          "used_for": null
+        },
+        {
+          "n": 21,
+          "text": "rxn_yields / Yield-BERT (커밋 d9e6b87)",
+          "url": "https://github.com/rxn4chemistry/rxn_yields",
+          "used_for": null
+        },
+        {
+          "n": 22,
+          "text": "DRFP 0.3.7 (커밋 f3b7134)",
+          "url": "https://github.com/reymond-group/drfp",
+          "used_for": null
+        }
+      ]
+    }
+  ],
+  "nist_primary_sources": {
+    "note": "표 8 의 '실험값 출처' 열에 적은 이름들이다. NIST Chemistry WebBook 이 각 값에 붙여 둔 1차 출처이며, 물질별 WebBook 주소는 skill/references/nist_heats_of_formation.json 에 있다. '정의'는 홑원소 물질의 생성 엔탈피가 정의상 0 이라는 뜻이다.",
+    "labels": [
+      "Chase, 1998",
+      "Cox, Wagman, et al., 1984",
+      "Manion, 2002",
+      "Pittam and Pilcher, 1972",
+      "Rossini, 1932",
+      "Roux, Temprado, et al., 2008",
+      "Weltner W., 1955",
+      "Wiberg, Crocker, et al., 1991"
+    ]
+  }
+}

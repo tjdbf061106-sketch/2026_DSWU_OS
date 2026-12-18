@@ -2,19 +2,19 @@
 
 ## 요약
 
-AiZynthFinder는 이부프로펜을 4단계로 합성하는 경로 하나를 풀었고, 출발 물질에 목표 물질이 없어 127개 경로를 생성했다. 각 단계 조건은 수소화나트륨, 수산화칼륨과 에탄올, 에탄올과 팔라듐, 수산화나트륨을 공통으로 사용한다.
+AiZynthFinder가 생성한 127개 경로 중 4단계 경로 1개만 해결되었다. 이 경로는 말로네이트 음이온의 방향족 치환, 선택적 단일 가수분해, 아릴 케톤의 메틸렌 환원, 탈카르복실화 및 잔여 에스터 제거로 구성된다. 조건 모델 상위 1순위 성분의 공통 부분은 1단계 수소화나트륨, 2단계 수산화칼륨과 에탄올, 3단계 에탄올과 팔라듐, 4단계 수산화나트륨이다. 수율 적용 판정은 적용 가능 단계 0개로 전체 4단계 중 수율로 쓸 수 있는 단계가 없어 수율 기반 순위를 매기지 못했다.
 
-수율 적용 판정은 해당 단계가 없어 수율로 쓸 수 있는 값이 없으며, 이에 따라 경로 순위 매기기는 허용되지 않는다. SynthEx는 세 전략을 실행했고, 평가 등급은 매우 높음 2건과 높음 1건으로 나뉘며 단계 수는 각각 2단계와 1단계다.
+SynthEx는 세 전략을 검토했고, 실행 결과 2단계 경로는 매우 높음, 1단계 경로는 높음, 또 다른 1단계 경로는 매우 높음으로 평가되었다.
 
 ## 1. 선택한 물질과 이유
 
-목표 물질은 이부프로펜이다. SMILES는 `CC(C)Cc1ccc(cc1)C(C)C(=O)O`이다.
+목표 물질은 이부프로펜이다. SMILES는 `CC(C)Cc1ccc(cc1)C(C)C(=O)O`이며, 근거 자료에서 한국어 이름은 이부프로펜으로 제시되어 있다.
 
-AiZynthFinder 기본 설정에서 재고로 완결되는 4단계 경로가 최상위로 탐색되었다. 목표 분자는 ZINC 재고에 없어 재고 보충이나 탐색 설정 변경 없이 다단계 경로를 얻을 수 있었다.
+이 물질을 선택한 이유는 AiZynthFinder 기본 설정 탐색 결과에 근거한다. 기본 설정에서 재고로 완결되는 4단계 경로가 최상위로 탐색되었고, 목표 분자는 ZINC 재고에 없어 재고 보충이나 탐색 설정 변경 없이 다단계 경로를 얻을 수 있었다.
 
-탐색 설정에서 정책은 uspto, 재고는 zinc를 사용했고 반복 횟수는 100, 시간 제한은 120초였다. 이 조건에서 생성된 경로는 127개였고 그중 해결된 경로는 1개였다. 재고로 해결된 다단계 경로는 1개였으며, 최상위 경로의 점수는 0.975였고 단계 수는 4였다.
+기본 설정 탐색에서는 `uspto` 정책과 `zinc` 재고를 사용했으며, 반복 횟수는 100, 시간 제한은 120초였다. 최상위 경로의 점수는 0.975였고 단계 수는 4였다. 이 최상위 경로를 구성하는 전구체는 4'-플루오로이소뷰티로페논과 다이에틸 메틸말로네이트였다.
 
-최상위 경로의 전구체는 4'-플루오로이소뷰티로페논과 다이에틸 메틸말로네이트였다. 이부프로펜은 원래 재고에 없으므로, 재고 보충 없이 다단계 경로를 얻을 수 있다는 점이 선정 이유가 되었다.
+채택한 탐색 결과에서는 AiZynthFinder 4.4.1을 사용했고, 정책은 `uspto`, 반복 횟수는 100, 시간 제한은 120초, 최대 변환 수는 6, 시드는 20261217이었다. 생성된 경로는 127개, 해결된 경로는 1개, 내보낸 경로는 10개였으며, 재고로 해결된 다단계 경로는 1개였다. 재고 출처는 `zinc` 하나였고, 카탈로그 등재 항목은 0이었다. 목표 물질은 원래 재고에 등재되어 있지 않았다.
 
 ## 2. 합성 경로
 
@@ -29,31 +29,31 @@ AiZynthFinder 기본 설정에서 재고로 완결되는 4단계 경로가 최�
 | 3 | 아릴 케톤의 메틸렌으로의 환원(탈산소) | 3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산 | 3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산 | 0.0325 | 3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산: 앞 단계 생성물 |
 | 4 | 탈카르복실화 및 잔여 에스터 제거 | 3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산 | 이부프로펜 | 0.0009 | 3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산: 앞 단계 생성물 |
 
-1단계는 다이에틸 메틸말로네이트의 두 에스터 사이 탄소에서 산성이 있는 수소가 염기로 제거되어 음이온이 만들어지고, 이 음이온이 4'-플루오로이소뷰티로페논의 플루오린이 붙은 파라 탄소를 공격한다. 형식적으로 C-F 결합이 끊어지고 C-C 결합이 생기며, 플루오린화수소가 염기에 붙잡혀 빠진다. 파라 위치의 케톤이 음전하를 안정화하므로 이 자리가 공격받는다.
+1단계에서는 다이에틸 메틸말로네이트의 두 에스터 사이 탄소에서 만들어진 음이온이 4'-플루오로이소뷰티로페논의 플루오린이 붙은 탄소를 공격하고 플루오린이 떨어져 나간다. 형식적으로 C-F 결합이 끊어지고 C-C 결합이 생기며, 파라 위치의 케톤이 음전하를 안정화해 이 자리가 공격받는다. 플루오린화수소가 염기에 붙잡혀 빠지면서 플루오린 하나와 수소 하나가 줄어든다.
 
-2단계는 두 개의 에틸 에스터 중 하나만 가수분해되어 카르복실산이 된다. 에틸기 하나가 빠지고 그 자리에 수소가 들어오므로 형식적으로 C2H4가 줄어든다. 남은 에스터는 다음 단계까지 유지된다.
+2단계에서는 두 개의 에틸 에스터 중 하나만 가수분해되어 카르복실산이 된다. 에틸기 하나가 빠지고 그 자리에 수소가 들어오므로 형식적으로 C2H4가 줄어든다. 남은 에스터는 다음 단계까지 유지된다.
 
-3단계는 아릴 케톤의 C=O가 CH2로 바뀌어 이소뷰틸기가 완성된다. 산소 하나가 빠지고 수소 둘이 더해진다. 벤질 위치의 케톤이라 수소화 분해가 잘 일어나는 자리다.
+3단계에서는 아릴 케톤의 C=O가 CH2로 바뀌어 이소뷰틸기가 완성된다. 산소 하나가 빠지고 수소 둘이 더해지며, 벤질 위치의 케톤이라 수소화 분해가 잘 일어나는 자리다.
 
-4단계는 남아 있던 에틸 에스터가 가수분해되고 생성된 이중 카르복실산에서 이산화탄소 하나가 빠지면서 이부프로펜이 된다. 형식적으로 CO2와 C2H4가 함께 줄어든다.
+4단계에서는 남아 있던 에틸 에스터가 가수분해되고 생성된 이중 카르복실산에서 이산화탄소 하나가 빠지면서 이부프로펜이 된다. 형식적으로 CO2와 C2H4가 함께 줄어든다.
 
-AiZynthFinder가 적용한 템플릿의 라벨은 네 단계 모두 `0.0 Unrecognized`였다. 즉 모델은 경로를 제시했지만 반응 유형은 알려주지 않았다. 위 반응 유형은 각 단계의 구조 변화를 사람이 검토해 붙인 해석이며, 모델이 출력한 값이 아니다. 해석의 근거가 되는 원자 수지는 RDKit으로 확인했다. 실제 재고·구매 가능성·실험 성공 여부는 확인하지 않았다.
+AiZynthFinder가 적용한 템플릿의 라벨은 네 단계 모두 `0.0 Unrecognized`였다. 즉 모델은 경로를 제시했지만 반응 유형은 알려주지 않았다. 위 반응 유형 분류는 각 단계의 구조 변화를 사람이 검토해 붙인 해석이며, 모델이 출력한 값이 아니다. 해석의 근거가 되는 원자 수지는 RDKit으로 확인했다.
 
-역합성 반응 SMILES는 부산물을 기록하지 않으므로, 기록된 원자 수지 자체는 맞지 않는 것이 정상이다. 대신 줄어든 원자가 해당 반응 유형이 내놓을 부산물과 일치하는지를 확인했다.
+역합성 반응 SMILES는 부산물을 기록하지 않으므로, 기록된 원자 수지 자체는 맞지 않는 것이 정상이다. 줄어든 원자가 해당 반응 유형이 내놓을 부산물과 일치하는지를 대신 확인했다.
 
 ## 3. 두 번째 경로 모델과의 비교
 
-표 2. SynthEx가 제안한 경로
+### 표 2. SynthEx가 제안한 경로
 
 | 경로 | 전략 | 단계 수 | 실행 가능성 평가 | 가장 큰 위험 요소 |
 |------|------|--------|------------------|-------------------|
-| 경로 1 | 1-(4-이소부틸페닐)에탄올의 팔라듐 촉매 카르보닐화로 알파-메틸 카복실산 부분을 구성 | 2 | 매우 높음 | 고압 일산화탄소 취급에 특수 오토클레이브 장비가 필요함 |
-| 경로 2 | 4-이소부틸페닐아세트산 유도체의 알파-메틸화로 프로피온산 곁사슬을 형성 | 1 | 높음 | O-알킬화로 메틸 에스터가 생성될 수 있음 |
-| 경로 3 | 2-(4-이소부틸페닐)아크릴산의 비대칭 수소화로 입체중심과 카복실산기를 형성 | 1 | 매우 높음 | 수소화 중 전환율 부족 또는 낮은 거울상 이성질체 과잉률 |
+| 1 | 1-(4-이소부틸페닐)에탄올의 팔라듐 촉매 카르보닐화로 알파-메틸 카르복실산 부분을 구축 | 2 | 매우 높음 | 고압 일산화탄소 취급에 특수 오토클레이브 장비가 필요함 |
+| 2 | 4-이소부틸페닐아세트산 유도체의 알파-메틸화로 프로피온산 곁사슬을 형성 | 1 | 높음 | O-알킬화로 메틸 에스터가 생성될 수 있음 |
+| 3 | 2-(4-이소부틸페닐)아크릴산의 비대칭 수소화로 입체중심과 카르복실산기를 형성 | 1 | 매우 높음 | 수소화 중 전환율 부족 또는 낮은 거울상 이성질체 과잉률 |
 
-SynthEx는 세 경로를 제안했고, AiZynFinder는 말로네이트 음이온의 방향족 치환, 말로네이트 다이에스터의 선택적 단일 가수분해, 아릴 케톤의 메틸렌으로의 환원, 탈카르복실화 및 잔여 에스터 제거의 네 단계로 이루어진 경로를 채택했다. 두 모델이 제시한 경로는 서로 다르다. 이 차이는 SynthEx가 팔라듐 촉매 카르보닐화, 알파-메틸화, 비대칭 수소화라는 세 가지 전략을 각각 독립된 경로로 탐색한 반면, AiZynFinder는 말로네이트 기반 아릴화와 가수분해, 환원, 탈카르복실화를 순차적으로 연결한 경로를 구성했기 때문이다.
+SynthEx는 세 경로를 제안했고, AiZynFinder는 네 단계로 이루어진 다른 경로를 채택했다. 두 모델이 제시한 경로는 서로 다르다. 이 차이는 각 모델이 사용한 역합성 전략과 반응 템플릿의 차이에서 비롯된다. SynthEx는 카르보닐화, 알파-메틸화, 비대칭 수소화라는 세 가지 전략을 각각 독립된 경로로 구성했고, AiZynFinder는 말로네이트 음이온의 방향족 치환, 선택적 단일 가수분해, 아릴 케톤의 환원, 탈카르복실화 및 잔여 에스터 제거로 이어지는 네 단계 경로를 선택했다.
 
-SynthEx의 경로 3은 비대칭 수소화를 사용하여 입체중심을 직접 형성한다. 경로 1과 경로 2는 비대칭 촉매를 사용하지 않지만, 경로 1의 경우 1단계에서 케톤을 키랄 알코올로 비대칭 환원하면 이후 카르보닐화에서 입체화학이 유지되어 덱시부프로펜을 얻을 수 있다고 제시되어 있다. 경로 2에서는 에반스 키랄 보조제 또는 Ru-BINAP를 이용한 비대칭 수소화가 대안으로 언급되었다. 따라서 SynthEx가 제안한 경로들은 비대칭 촉매 적용 가능성을 경로별로 다르게 내포하고 있다.
+SynthEx가 제안한 세 번째 경로는 비대칭 촉매 적용 가능성을 이미 포함하고 있다. 이 경로는 2-(4-이소부틸페닐)아크릴산의 비대칭 수소화로 입체중심을 직접 형성하며, 비대칭 촉매가 사용되었다고 표시되어 있다. 반면 첫 번째와 두 번째 경로는 비대칭 촉매를 사용하지 않았고, 라세미 이부프로펜을 생성한다. 첫 번째 경로에서는 케톤 환원 단계에 노요리 비대칭 수소화를 적용하면 덱시부프로펜을 얻을 수 있고, 두 번째 경로에서는 에반스 키랄 보조체를 이용한 알파-메틸화나 아크릴산 전구체의 비대칭 수소화로 입체중심을 설정할 수 있다고 제시되어 있다.
 
 ## 4. 합성 조건
 
@@ -88,11 +88,11 @@ SynthEx의 경로 3은 비대칭 수소화를 사용하여 입체중심을 직�
 
 ![그림 2. 단계별 1순위 조건 성분의 구조](figures/fig2_conditions.png){width=16}
 
-두 조건 모델은 1단계에서 수소화나트륨을 공통으로 제시했다. 2단계에서는 수산화칼륨과 에탄올을 공통으로 제시했다. 3단계에서는 에탄올과 팔라듐을 공통으로 제시했다. 4단계에서는 수산화나트륨을 공통으로 제시했다.
+두 조건 모델은 각 단계의 1순위에서 공통 성분을 내놓았다. 1단계에서는 수소화나트륨, 2단계에서는 수산화칼륨과 에탄올, 3단계에서는 에탄올과 팔라듐, 4단계에서는 수산화나트륨이 공통으로 나타났다.
 
-ASKCOS 1단계 2순위와 3순위는 수소화물과 물이 한 후보에 함께 들어 있다. 수소화물이 물과 반응해 H2를 내며 소모되므로 검토가 필요하다.
+ASKCOS의 1단계 2순위와 3순위는 검토가 필요하다. 두 후보 모두 수소화물과 물이 함께 들어 있어 수소화물이 물과 반응해 H2를 내며 소모된다.
 
-Parrot은 온도를 예측하지 않는다. ASKCOS 점수와 Parrot 점수는 모두 수율이 아니다. ASKCOS 점수는 반응물별 점수의 곱이며, Parrot 점수는 빔 서치 로그 확률 순위 점수이다.
+Parrot은 온도를 예측하지 않는다. ASKCOS 점수와 Parrot 점수는 모두 수율이 아니다. ASKCOS 점수는 반응물별 점수의 곱이고, Parrot 점수는 빔 서치 로그 확률 순위 점수이다.
 
 ## 5. 산출율(수율)
 
@@ -105,13 +105,13 @@ Parrot은 온도를 예측하지 않는다. ASKCOS 점수와 Parrot 점수는 �
 | 3 | 29.81 | 41.70 | 30.93 | 아니오 | 아니오 | 예측하지 못함 |
 | 4 | 35.97 | 28.82 | 27.86 | 아니오 | 아니오 | 예측하지 못함 |
 
-Yield-BERT는 설치된 체크포인트가 Dreher-Doyle Buchwald-Hartwig C-N 결합 스크리닝에서 학습된 회귀 머리이며, 입력에는 모델이 읽도록 학습된 리간드, 염기, 첨가제가 항상 포함된다고 판정했다. 이 경로 단계는 다른 반응 부류이고 입력에는 조건 성분이 없으므로, 수치 출력은 영역 밖 진단값이며 사용할 수 있는 산출율 추정치가 아니다.
+Yield-BERT가 모든 단계에서 수율 적용 판정을 "아니오"로 둔 이유는 설치된 체크포인트가 Dreher-Doyle Buchwald-Hartwig C-N 결합 스크리닝에서 학습된 회귀 헤드이기 때문이다. 이 모델은 리간드, 염기, 첨가제를 입력에서 읽도록 학습되었으나, 해당 경로 단계는 다른 반응 부류이고 입력에는 조건 성분이 들어 있지 않다. 따라서 Yield-BERT의 수치 출력은 영역 밖 진단값이며 사용할 수 있는 산출율 추정치가 아니다.
 
-DRFP는 AstraZeneca 회귀기가 반응물, 용매, 염기를 포함하는 반응 SMILES로 학습되었다고 판정했다. 이 경로 입력에는 전구물질과 생성물만 있으므로, 수치 출력은 분포 밖 진단값이며 사용할 수 있는 산출율 추정치가 아니다.
+DRFP가 모든 단계에서 수율 적용 판정을 "아니오"로 둔 이유는 AstraZeneca 회귀기가 반응물, 용매, 염기를 포함하는 반응 SMILES로 학습되었기 때문이다. 해당 경로 입력은 전구체와 생성물만 담고 있어, DRFP의 수치 출력은 분포 밖 진단값이며 사용할 수 있는 산출율 추정치가 아니다.
 
-DRFP 진단값은 이 판정을 뒷받침한다. 학습 반응과의 최근접 유사도는 1단계 0.0413, 2단계 0.045, 3단계 0.0403, 4단계 0.0809로 모두 낮다. 나무 간 표준편차는 1단계 31.84%p, 2단계 29.66%p, 3단계 30.93%p, 4단계 27.86%p로 커서, 예측값이 불안정하고 학습 분포에서 멀리 떨어져 있음을 보여준다.
+DRFP 진단값은 이 판정을 뒷받침한다. 학습 반응과의 최근접 유사도는 단계 1에서 0.0413, 단계 2에서 0.045, 단계 3에서 0.0403, 단계 4에서 0.0809로 모두 낮다. 나무 간 표준편차는 단계 1에서 31.84%p, 단계 2에서 29.66%p, 단계 3에서 30.93%p, 단계 4에서 27.86%p로 크다. 낮은 유사도와 큰 예측 분산은 입력이 학습 분포에서 멀리 떨어져 있음을 보여준다.
 
-전체 수율을 계산하지 않았고 수율로 경로 순위를 매기지 않았다.
+전체 수율을 계산하지 않았고 수율로 경로 순위를 매기지 않았다. 순위 산정 허용 여부는 "아니오"로 확인되었다.
 
 ## 6. 합성 실험에 대한 결론
 
@@ -119,14 +119,14 @@ DRFP 진단값은 이 판정을 뒷받침한다. 학습 반응과의 최근접 �
 
 | 단계 | 반응 유형 | 권장 조건(ASKCOS 1순위) | 온도(°C) | 수율 보고 가능 여부 |
 |---|---|---|---|---|
-| 1 | 말로네이트 음이온의 방향족 치환(아릴화) | THF + 수소화나트륨 | 19.55 | 아니오 |
-| 2 | 말로네이트 다이에스터의 선택적 단일 가수분해 | 에탄올 + 물 + 수산화칼륨 | 39.04 | 아니오 |
-| 3 | 아릴 케톤의 메틸렌으로의 환원(탈산소) | 에탄올 + 수소 기체 + 팔라듐 | 42.60 | 아니오 |
-| 4 | 탈카르복실화 및 잔여 에스터 제거 | 수산화나트륨 | 86.36 | 아니오 |
+| 1 | 말로네이트 음이온의 방향족 치환(아릴화) | THF + 수소화나트륨 | 19.55 | 예측하지 못함 |
+| 2 | 말로네이트 다이에스터의 선택적 단일 가수분해 | 에탄올 + 물 + 수산화칼륨 | 39.04 | 예측하지 못함 |
+| 3 | 아릴 케톤의 메틸렌으로의 환원(탈산소) | 에탄올 + 수소 기체 + 팔라듐 | 42.60 | 예측하지 못함 |
+| 4 | 탈카르복실화 및 잔여 에스터 제거 | 수산화나트륨 | 86.36 | 예측하지 못함 |
 
-이 경로에서 각 단계의 권장 조건과 온도는 ASKCOS 1순위 제안으로 정해졌다. 1단계는 THF와 수소화나트륨을 19.55°C에서, 2단계는 에탄올·물·수산화칼륨을 39.04°C에서, 3단계는 에탄올·수소 기체·팔라듐을 42.60°C에서, 4단계는 수산화나트륨을 86.36°C에서 사용하는 조건이 선택되었다. 그러나 이 조건들이 실제 실험에서 그대로 적용될 수 있는지는 확인되지 않았다.
+이 경로에서 각 단계의 반응 유형과 ASKCOS 1순위 권장 조건, 온도는 표 5에 정리된 값으로 정해졌다. 반면 단계별 수율은 Yield-BERT와 DRFP 모두 수율 적용 판정이 "아니오"여서 보고 수율을 예측하지 못했다. 따라서 이 경로를 실제로 시도할 때 각 단계의 반응 조건과 온도는 참고할 수 있지만, 단계별 수율과 이를 곱한 전체 수율은 이 자료에서 확보하지 못했다.
 
-수율은 보고 가능한 값이 없다. Yield-BERT와 DRFP 모두 각 단계에서 수율 적용이 "아니오"로 판정되어 보고 수율이 예측되지 못했다. 따라서 이 경로를 실제로 시도하더라도 단계별 수율을 근거로 경로의 성공 가능성이나 전체 수율을 판단할 수 없다.
+수율 적용 판정이 "아니오"인 값은 수율로 쓸 수 없으므로, 표 5의 수율 보고 가능 여부는 모두 "예측하지 못함"으로 두었다. AiZynthFinder 정책 확률, ASKCOS 점수, Parrot 빔 서치 점수는 수율이나 성공 확률이 아니며, 이 자료에서 수율로 환산된 값은 없다.
 
 ## 7. 모델의 성능과 한계
 
@@ -145,11 +145,9 @@ DRFP 진단값은 이 판정을 뒷받침한다. 학습 반응과의 최근접 �
 
 ![그림 3. Yield-BERT의 학습 범위 안 대조군](figures/fig3_yieldbert.png){width=14}
 
-Yield-BERT는 학습 범위 안 대조군에서 실측값과 예측값의 차이를 작게 유지했다. 대조 A는 실측 0.00%에 대해 예측이 4.31%로 절대 오차가 4.31%p였고, 대조 B는 실측 30.84%에 대해 예측이 29.62%로 절대 오차가 1.22%p였다. 대조 C는 실측 99.62%에 대해 예측이 93.11%로 절대 오차가 6.51%p였으며, 순위가 뒤바뀐 쌍은 없었다. 그러나 이 경로에서는 두 수율 모델 모두 네 단계 전부에서 수율로 쓸 수 없다고 판정되어, 이 경로의 산출율 예측에는 Yield-BERT를 사용할 수 없다.
+Yield-BERT는 학습 범위 안에서 대조 B에서 절대 오차 1.22%p, 대조 C에서 6.51%p를 보였고 순위가 뒤바뀐 쌍은 없었다. 그러나 이 경로의 Buchwald-Hartwig coupling 네 단계 모두 수율로 쓸 수 없다고 판정되어, 이 경로에서는 Yield-BERT의 예측값을 수율로 사용할 수 없다. DRFP 회귀는 평균 예측 기준 MAE 26.36%p보다 5.55%p 낮은 20.81%p의 MAE를 기록했다.
 
-DRFP 회귀는 시험 반응 225개에서 MAE 20.81%p, R² 0.2310을 기록했다. 평균 예측 기준 MAE가 26.36%p이므로 DRFP 회귀는 평균 예측 기준보다 5.55%p만큼 나았다.
-
-실행 과정에서 AiZynthFinder는 채택한 네 단계 모두 템플릿 라벨이 '0.0 Unrecognized'로 나와 반응 유형을 제공하지 못했다. ASKCOS는 기본 포트 9901이 이 컴퓨터의 Windows 예약 포트 구간에 속해 바인딩할 수 없었고 8901로 바꿔 실행했다. Parrot은 inference.py에서 pandarallel이 Windows spawn에서 작업자 프로세스에 함수를 전달하지 못해 NameError가 났고, models/utils.py에서는 pandas 2.x에서 제거된 DataFrame.append를 pd.concat으로 바꿔야 했다. SynthEx는 첫 실행이 전략 생성 직후 'checkpoint digest mismatch: strategies.json'으로 중단됐는데, 체크포인트의 digest는 LF 줄바꿈 문자열로 계산되지만 Windows의 텍스트 모드 쓰기가 LF를 CRLF로 바꿔 저장해 같은 내용인데도 다시 읽을 때 digest 대조가 실패했기 때문이다. artifacts.py의 읽기·쓰기 네 곳에 인코딩과 줄바꿈을 명시해 해결했고 원본은 보존했으며, 이후 전략, 경로, 검토 경로, 분석, 이어 붙인 경로의 단계를 모두 완료했다.
+실행 과정에서는 여러 모델이 실제 작동에서 막혔다. AiZynthFinder는 채택한 네 단계 모두 템플릿 라벨이 '0.0 Unrecognized'로 나와 반응 유형을 제공하지 못했다. ASKCOS는 기본 포트 9901이 이 컴퓨터의 Windows 예약 포트 구간에 속해 바인딩할 수 없었고 8901로 바꿔 실행했다. Parrot은 inference.py에서 pandarallel이 Windows spawn에서 작업자 프로세스에 함수를 전달하지 못해 NameError가 났고, models/utils.py에서는 pandas 2.x에서 제거된 DataFrame.append를 pd.concat으로 바꿔야 했다. SyntheX는 첫 실행에서 전략 생성 직후 'checkpoint digest mismatch: strategies.json'으로 중단됐으나, 체크포인트의 digest가 LF 줄바꿈 문자열로 계산되는데 Windows의 텍스트 모드 쓰기가 LF를 CRLF로 바꿔 저장해 같은 내용인데도 다시 읽을 때 digest 대조가 실패한 것이 원인이었다. artifacts.py의 읽기·쓰기 네 곳에 인코딩과 줄바꿈을 명시해 해결했고 원본은 보존했으며, 이후 전략, 경로, 검토 경로, 분석, 이어 붙인 경로의 다섯 단계를 모두 완료했다. 두 수율 모델은 네 단계 전부에서 수율로 쓸 수 없다고 판정됐다.
 
 ## 8. 사용한 모델과 설정
 
@@ -157,20 +155,20 @@ DRFP 회귀는 시험 반응 225개에서 MAE 20.81%p, R² 0.2310을 기록했�
 
 | 역할 | 모델 | 버전 또는 커밋 | 설정 | 실행 여부 |
 |---|---|---|---|---|
-| 합성 경로 | AiZynthFinder | 4.4.1 | pip install aizynthfinder==4.4.1 (conda env: aizynth, python 3.10), 확장 정책 uspto(uspto_model.onnx + uspto_templates.csv.gz), 필터 정책 uspto(uspto_filter_model.onnx), 재고 zinc(zinc_stock.hdf5) | 실행함 |
-| 합성 경로 | SynthEx | e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty | profile manuscript, config skill/references/synthex.manuscript.local.yml, llm_provider gemini, llm_model gemini-3.1-pro-preview, llm_served_by BAZE API Gateway(https://factchat-cloud.mindlogic.ai/v1/gateway/gemini), completion_stage_enabled false, run_id 4f1c0834528516d9 | 실행함 |
-| 합성 조건 | ASKCOS | d3422bf7681d6dd62abec214ac2ddbb319d6031f | model v2 FP, endpoint POST /api/v2/condition/FP, request_fields smiles/reagents/n_conditions, served_by uvicorn app.main:app --host 127.0.0.1 --port 8901, docker_used false, temperature_unit kelvin, score_meaning 반응물별 점수의 곱이며 수율이 아님 | 실행함 |
-| 합성 조건 | Parrot | 0fb2325567e21011589641544e32427c8244e2a9 | checkpoint outputs/Parrot_train_in_USPTO_Condition_enhance, config configs/config_inference_use_uspto.yaml, predicts_temperature false, score_meaning 빔 서치 로그 확률 순위 점수이며 수율이 아님 | 실행함 |
-| 수율 | Yield-BERT | d9e6b87ce1b881978490d68bfc00021e3b48127a | checkpoint trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10, training_reaction_class Buchwald-Hartwig coupling, applicable_to_route_steps false | 실행함 |
-| 수율 | DRFP | f3b713446a3c869d56d1f40ae4884e5ade796c83 (0.3.7) | regressor random forest(n_estimators=1000, random_state=42), training_data data/az/az-2048-3-true.pkl.gz 공식 분할 0번, applicable_to_route_steps false | 실행함 |
+| 합성 경로 | AiZynthFinder | 4.4.1 | 확장 정책: uspto (uspto_model.onnx + uspto_templates.csv.gz), 필터 정책: uspto (uspto_filter_model.onnx), 재고: zinc (zinc_stock.hdf5), 설치: pip install aizynthfinder==4.4.1 (conda env: aizynth, python 3.10) | 실행함 |
+| 합성 경로 | SynthEx | e4ff392ef0e9bdd58799922444901d6e76e5e6fd+dirty | 프로필: manuscript, 설정: skill/references/synthex.manuscript.local.yml, LLM 제공: gemini, LLM 모델: gemini-3.1-pro-preview, LLM 제공 경로: BAZE API Gateway (https://factchat-cloud.mindlogic.ai/v1/gateway/gemini), 완료 단계: strategies, routes, reviewed_routes, analyses, stitched_routes, AiZynthFinder 보완 단계: 끔, 로컬 패치: src/synthex/artifacts.py (4곳) | 실행함 |
+| 합성 조건 | ASKCOS | d3422bf7681d6dd62abec214ac2ddbb319d6031f | 모델: v2 FP, 엔드포인트: POST /api/v2/condition/FP, 요청 필드: smiles, reagents, n_conditions, 제공 방식: uvicorn app.main:app --host 127.0.0.1 --port 8901, Docker 사용 안 함, 온도 단위: kelvin | 실행함 |
+| 합성 조건 | Parrot | 0fb2325567e21011589641544e32427c8244e2a9 | 체크포인트: outputs/Parrot_train_in_USPTO_Condition_enhance, 설정: configs/config_inference_use_uspto.yaml, 온도 예측: 아니오, 로컬 패치: inference.py, models/utils.py | 실행함 |
+| 수율 | Yield-BERT | d9e6b87ce1b881978490d68bfc00021e3b48127a | 체크포인트: trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10, 학습 반응 클래스: Buchwald-Hartwig coupling, 경로 단계 적용 가능: 아니오 | 실행함 |
+| 수율 | DRFP | f3b713446a3c869d56d1f40ae4884e5ade796c83 (0.3.7) | 회귀 모델: random forest (n_estimators=1000, random_state=42), 학습 데이터: data/az/az-2048-3-true.pkl.gz, 공식 분할 0번, 경로 단계 적용 가능: 아니오 | 실행함 |
 
-AiZynthFinder는 conda 환경 aizynth(python 3.10)에서 pip install aizynthfinder==4.4.1로 설치했다. 확장 정책과 필터 정책은 uspto 모델을, 재고는 zinc 파일을 사용했다. SynthEx는 google-genai SDK가 읽는 GOOGLE_GEMINI_BASE_URL 환경변수만으로 BAZE API Gateway를 경유하도록 했고, API 키는 환경변수에만 두었으며 설정 파일과 산출물에는 기록하지 않았다. completion_stage_enabled는 false로 두어 AiZynthFinder 보완 단계를 껐고, 경로 탐색은 AiZynthFinder를 따로 돌려 확보했다. SynthEx는 LLM 기반 전략 수립이 어떤 경로를 내는지 비교하는 용도로 썼다. ASKCOS context recommender는 공식 Docker 이미지 대신 python 3.8.17, rdkit 2020.09.5, tensorflow-cpu 2.7.4 스택을 conda 환경으로 직접 재현해 uvicorn으로 띄웠다. 기본 포트 9901은 이 컴퓨터에서 Windows 예약 구간(9812-9911)에 속해 바인딩할 수 없어 8901을 썼다. Parrot은 inference.py의 parallel_apply를 apply로, models/utils.py의 DataFrame.append를 pd.concat으로 바꿔 Windows 호환성과 pandas 2.x 문제를 해결했으며, 두 수정 모두 예측 로직은 바꾸지 않았다. 수정 전 원본은 같은 위치에 *.orig로 보존했다.
+SynthEx는 google-genai SDK가 GOOGLE_GEMINI_BASE_URL 환경변수를 읽도록 되어 있어, LLM 호출 코드를 수정하지 않고 환경변수만으로 BAZE API Gateway를 경유시켰다. API 키는 환경변수에만 두었고 설정 파일과 산출물에는 기록하지 않았다. ASKCOS는 공식 배포가 Docker 이미지이지만, Dockerfile이 설치하는 스택(python 3.8.17 + rdkit 2020.09.5 + tensorflow-cpu 2.7.4)을 conda 환경으로 직접 재현해 uvicorn으로 띄웠다. 기본 포트 9901은 이 컴퓨터에서 Windows 예약 구간(9812-9911)에 속해 바인딩할 수 없어 8901을 사용했다. Parrot은 inference.py에서 pandarallel이 Windows spawn에서 작업자 프로세스에 함수를 전달하지 못해 NameError가 나는 문제와 models/utils.py에서 pandas 2.x에서 제거된 DataFrame.append를 pd.concat으로 바꾸는 문제를 수정했으며, 수정 전 원본은 같은 위치에 *.orig로 보존했다. AiZynthFinder 보완 단계는 껐고, 경로 탐색은 AiZynthFinder를 따로 돌려 확보했다.
 
-재현에는 각 모델의 저장소 주소와 커밋, 설치 방법, 설정 파일 경로, 포트와 환경변수 설정이 필요하다. SynthEx의 LLM 호출은 API 키를 환경변수에만 두고 게이트웨이를 경유했으므로, 같은 방식으로 재현할 때도 API 키 값은 환경변수에만 두어야 한다. ASKCOS는 Docker 대신 conda 환경으로 같은 스택을 재현했고, Parrot은 Windows 호환 패치 두 건을 적용해야 한다. 추가 분석에 쓴 도구는 9절부터 11절에서 따로 적는다.
+추가 분석에 쓴 도구는 9절부터 11절에서 따로 적는다.
 
 ## 9. 추가 분석 1 — 양자화학 계산으로 본 단계별 열역학
 
-MOPAC 23.2.6에서 PM7 방법으로 기체 상태 기준 생성 엔탈피를 계산했다. 계산한 화학종은 20종이며, 이 가운데 실험 생성 엔탈피가 있는 14종과 비교하여 계산값의 신뢰도를 확인했다.
+MOPAC 23.2.6으로 PM7 방법을 써서 기체 상태 기준으로 20개 화학종의 생성 엔탈피를 계산했다. 이 가운데 실험 생성 엔탈피가 있는 14개 화학종을 골라 PM7 계산값과 실험값을 비교했다.
 
 표 8. PM7 생성 엔탈피와 실험값 비교
 
@@ -191,9 +189,9 @@ MOPAC 23.2.6에서 PM7 방법으로 기체 상태 기준 생성 엔탈피를 계
 | 에탄올 | C2H6O | -55.87 | -55.93 | +0.06 | Rossini, 1932 |
 | 물 | H2O | -57.80 | -57.80 | 0.00 | Cox, Wagman, et al., 1984 |
 
-평균 절대 오차는 4.74 kcal/mol이다. 수소 분자에서 오차가 -32.01 kcal/mol로 유독 크게 나타났다. 수소 분자를 뺀 평균 절대 오차는 2.642 kcal/mol로, 이를 포함하면 오차가 크게 커진다.
+PM7 생성 엔탈피의 평균 절대 오차는 4.74 kcal/mol이다. 수소 기체에서 오차가 -32.01 kcal/mol로 유독 크며, 수소 기체를 뺀 평균 절대 오차는 2.642 kcal/mol로 줄어든다.
 
-오차가 큰 작은 분자는 실험값으로 바꾸어 반응 엔탈피를 다시 계산했다. 이렇게 한 이유는 PM7 계산값이 실험값과 크게 어긋나는 화학종의 생성 엔탈피를 그대로 쓰면 단계별 반응 엔탈피가 왜곡되기 때문이다.
+오차가 큰 작은 분자는 실험값으로 바꾸어 반응 엔탈피를 다시 계산했다. 이렇게 한 이유는 PM7 계산값이 실험값과 크게 어긋나는 화학종이 반응 엔탈피에 그대로 반영되면 단계별 열역학 판단이 왜곡될 수 있기 때문이다.
 
 ![그림 5. 단계별 반응 엔탈피](figures/fig5_enthalpy.png){width=15}
 
@@ -206,11 +204,11 @@ MOPAC 23.2.6에서 PM7 방법으로 기체 상태 기준 생성 엔탈피를 계
 | 3 | 아릴 케톤의 메틸렌으로의 환원(탈산소) | 32.41 | -31.61 | 발열 | 수소 기체; 물 |
 | 4 | 탈카르복실화 및 잔여 에스터 제거 | 1.24 | -8.36 | 발열 | 물; 이산화탄소; 에탄올 |
 
-보정 후 기준으로 보면 1단계, 3단계, 4단계는 발열이고 2단계는 흡열이다. 3단계와 4단계는 보정 전에는 각각 32.41 kcal/mol, 1.24 kcal/mol로 양수였으나 보정 후 -31.61 kcal/mol, -8.36 kcal/mol로 부호가 바뀌었다. 보정하지 않은 값을 그대로 썼다면 3단계와 4단계를 흡열로 판단했을 것이다. 이 판단은 보정한 값을 근거로 한다. 기체 상태 계산이라 용매 효과가 빠져 있고 자유 에너지가 아니라 엔탈피만 본 것이므로, 반응이 실제로 진행되는지는 이 값만으로 말할 수 없다.
+보정값을 기준으로 보면 1단계, 3단계, 4단계는 발열이고 2단계는 흡열이다. 3단계와 4단계는 보정 전에는 각각 32.41 kcal/mol, 1.24 kcal/mol로 흡열이었으나 실험값으로 보정한 뒤 -31.61 kcal/mol, -8.36 kcal/mol로 부호가 바뀌어 발열이 되었다. 보정하지 않은 값을 그대로 썼다면 3단계와 4단계를 흡열로 판단했을 것이므로 결론이 반대가 되었을 것이다. 이 계산은 기체 상태 기준이라 용매 효과가 빠져 있고 자유 에너지가 아니라 엔탈피만 본 것이므로, 반응이 실제로 진행되는지는 이 값만으로 말할 수 없다.
 
 ## 10. 추가 분석 2 — 3차원 구조로 본 반응 자리의 접근성
 
-앞 절에서 최적화한 같은 구조를 써서 반응 자리의 입체 접근성을 쟀다. 묻힌 부피 비율은 반응 자리에 반지름 3.5 Å 공을 씌워 그 안이 얼마나 차 있는지 센 값이며, 값이 클수록 시약이 닿기 어렵다.
+앞 절에서 최적화한 같은 구조를 사용해 반응 자리의 입체 접근성을 쟀다. 묻힌 부피 비율은 반응 자리에 반지름 3.5 Å 공을 씌워 그 안이 얼마나 차 있는지 센 값이며, 값이 클수록 시약이 닿기 어렵다.
 
 ![그림 4. 반응 자리의 3차원 공간 채움 구조](figures/fig4_cpk.png){width=16}
 
@@ -226,15 +224,15 @@ MOPAC 23.2.6에서 PM7 방법으로 기체 상태 기준 생성 엔탈피를 계
 
 ![그림 6. 반응 자리의 묻힌 부피 비율](figures/fig6_buried.png){width=15}
 
-친전자체 자리끼리 비교하면 2단계가 묻힌 부피 비율 60.78%로 가장 붐비고, 1단계가 39.88%로 가장 트여 있다. 3단계와 4단계는 각각 55.01%, 59.79%로 중간 수준이다.
+공격을 받는 친전자체 자리끼리 비교하면 2단계가 묻힌 부피 비율 60.78%로 가장 붐비고, 1단계가 39.88%로 가장 트여 있다. 3단계와 4단계는 각각 55.01%, 59.79%로 그 사이에 놓인다.
 
-1단계에서 공격하는 자리는 다이에틸 메틸말로네이트의 친핵체 자리이며, 이 자리의 용매 접근 넓이는 1.00 Å²로 유독 작다. 이 자리가 공격한 뒤에는 사차 탄소가 된다.
+1단계에서 친핵체가 공격하는 자리는 다이에틸 메틸말로네이트의 산성 탄소이며, 이 자리의 용매 접근 넓이는 1.00 Å²로 유독 작다. 이 자리가 공격한 뒤에는 사차 탄소가 된다.
 
 이 값은 바닥 상태 반응물 한 형태만 본 값이며 전이 상태나 촉매 표면, 용매는 넣지 않았으므로 반응 속도를 예측하지 않는다.
 
 ## 11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태
 
-값의 출처는 EPI Suite 판 번호 4.11이며, 내려받은 프로그램이 화면 전용이라 미국 환경보호청이 같은 판을 제공하는 CTS REST 서비스를 사용했다. 온도는 ASKCOS가 단계마다 1순위로 권한 값이다. Parrot은 온도를 예측하지 않으므로 Parrot이 권한 용매도 ASKCOS 온도에서 봤다.
+이 절의 값은 EPI Suite 4.11 판에서 얻었다. 내려받은 프로그램은 화면 전용이므로 미국 환경보호청이 같은 판을 제공하는 REST 서비스를 사용했다. 온도는 ASKCOS가 각 단계에서 1순위로 권한 값이다. Parrot은 온도를 예측하지 않으므로 Parrot이 1순위로 권한 용매도 ASKCOS 온도에서 상태를 봤다.
 
 표 11. 단계 온도에서의 물질 상태
 
@@ -261,15 +259,15 @@ MOPAC 23.2.6에서 PM7 방법으로 기체 상태 기준 생성 엔탈피를 계
 | 4 | 86.36 | 3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산 | 경로 | 138.13 | 380.95 | 고체 |
 | 4 | 86.36 | 이부프로펜 | 경로 | 94.22 | 323.11 | 고체 |
 
-가장 중요한 발견은 4단계에서 Parrot이 1순위로 권한 용매인 에탄올의 추정 끓는점 65.11 °C가 ASKCOS가 1순위로 권한 온도 86.36 °C보다 낮다는 점이다. 두 모델의 1순위를 그대로 합치면 용매가 끓는다는 뜻이고, 그 조합을 쓰려면 환류 장치를 달거나 온도를 끓는점 아래로 낮춰야 한다. 이것은 한 모델만 보아서는 드러나지 않는 문제다.
+가장 중요한 발견은 4단계에서 Parrot이 1순위로 권한 용매인 에탄올의 추정 끓는점 65.11 °C가 ASKCOS가 1순위로 권한 온도 86.36 °C보다 낮다는 점이다. 두 모델의 1순위를 그대로 합치면 용매가 끓는 상태가 된다. 이 조합을 그대로 쓰려면 환류 장치를 달거나 온도를 끓는점 아래로 낮춰야 한다. 이것은 한 모델만 보아서는 드러나지 않는 문제다.
 
-녹는점이 반응 온도보다 높은 경로 물질이 여럿이다. 다만 반응은 용매에 녹여 하므로 그것만으로 막히지는 않고 용해도를 확인해야 한다는 뜻이다.
+녹는점이 반응 온도보다 높은 경로 물질이 여럿이다. 다만 반응은 용매에 녹여 진행하므로 녹는점이 높다는 사실만으로 반응이 막힌다고 볼 수는 없고, 용해도를 확인해야 한다는 뜻으로 읽어야 한다.
 
-한계는 추정값이라는 점, 녹는점 추정 오차가 끓는점보다 크다는 점, 추정값이 나오지 않은 물질이 있다는 점이다. 추정값이 나오지 않은 물질은 물, 수산화나트륨, 수산화칼륨, 수소 기체, 수소화나트륨, 팔라듐이며, 이 물질들에 대해서는 상태를 판정하지 않았다.
+이 분석의 한계는 모든 값이 추정값이라는 점이다. 녹는점 추정 오차는 끓는점 추정 오차보다 크다. 추정값이 나오지 않은 물질도 있다. 물, 수산화나트륨, 수산화칼륨, 수소 기체, 수소화나트륨, 팔라듐, 플루오린화수소는 추정값이 없어 상태를 판정하지 않았다.
 
 ## 12. 추가 분석 4 — 같은 Skill을 다른 하네스에서 돌린 결과
 
-같은 SKILL.md, 같은 근거 자료, 같은 모델을 주고 하네스만 바꾸어 보고서를 생성했다. 두 하네스는 Claude Code와 OpenCode이며, 두 하네스 모두 Solar Pro 4를 썼다. 절 구성과 수치와 결론이 같으면 재현된 것으로 본다.
+같은 SKILL.md, 같은 근거 자료, 같은 모델(Solar Pro 4)을 주고 하네스만 바꾸어 보고서를 다시 만들었다. 두 하네스는 Claude Code와 OpenCode다. 문장이 글자까지 같을 필요는 없고, 절 구성과 수치와 결론이 같으면 재현된 것으로 본다.
 
 표 12. 두 하네스가 만든 보고서 비교
 
@@ -282,8 +280,49 @@ MOPAC 23.2.6에서 PM7 방법으로 기체 상태 기준 생성 엔탈피를 계
 | 본문에 나온 수치 | 164개 | 160개 | 95.2% 일치 |
 | 한쪽에만 나온 수치 | 6개 | 2개 | 모순 없음 |
 
-절 제목, 넣은 그림, 표 캡션, 표의 줄 수는 두 하네스가 같았다. 본문에 나온 수치는 95.2% 일치했고, 한쪽에만 나온 수치는 서로 어긋나는 값이 아니라 어느 보조 수치를 문장에 넣었는지가 달랐을 뿐이었다.
+절 제목, 넣은 그림, 표 캡션, 표의 줄 수가 모두 같았다. 본문에 나온 수치의 일치율은 95.2%였다. 한쪽에만 나온 수치는 서로 어긋나는 값이 아니라, 어느 보조 수치를 문장에 넣었는지가 달랐을 뿐이었다.
 
-한 군데에서 갈렸다. 다른 하네스는 쪽수를 셀 때 DOCX 파일을 PDF 읽는 도구로 열어 39쪽이라는 값을 얻었고, 20쪽 제한을 넘었다고 판단해 생성 스크립트를 고치려 했다. 실제 쪽수는 두 보고서 모두 18쪽이었다. 원인은 하네스의 능력 차이가 아니라 Skill 문서가 쪽수를 어떻게 세는지 적지 않은 것이었다.
+한 군데에서 갈렸다. 다른 하네스는 쪽수를 셀 때 DOCX 파일을 PDF 읽는 도구로 열어 39쪽이라는 값을 얻었고, 20쪽 제한을 넘었다고 판단해 생성 스크립트를 고치려 했다. 실제 쪽수는 두 보고서 모두 18쪽이었다. 원인은 하네스의 능력 차이가 아니라, Skill 문서가 쪽수를 어떻게 세는지 적지 않은 것이었다.
 
 그래서 Skill 문서에 쪽수는 Word로 세고 DOCX를 PDF처럼 열어 세지 않는다는 내용을 넣었다. 이 비교의 쓸모는 두 결과가 같았다는 확인보다, 문서가 비워 둔 자리를 찾아낸 데 있었다.
+
+## 13. 참고문헌
+
+이 목록은 모델의 논문, 계산 방법의 출처, 사용한 소프트웨어와 데이터베이스, 코드 저장소로 나뉜다. 서지정보는 사람이 하나씩 찾아 확인한 것만 적었고, 확인하지 못한 것은 지어내지 않고 저장소 주소와 커밋으로만 적었다. 각 항목 끝에는 그 문헌을 이 보고서의 어느 대목에 썼는지 적어 두었다. 표 8의 실험값 출처 이름들은 NIST Chemistry WebBook이 각 값에 붙여 둔 1차 출처이며, 목록 끝에 모아 두었다.
+
+**모델과 계산 방법**
+
+- [1] Genheden, S.; Thakkar, A.; Chadimová, V.; Reymond, J.-L.; Engkvist, O.; Bjerrum, E. AiZynthFinder: a fast, robust and flexible open-source software for retrosynthetic planning. J. Cheminform. 2020, 12, 70. DOI: 10.1186/s13321-020-00472-1 — 합성 경로 탐색 (2절)
+- [2] Saigiridharan, L.; Hassen, A. K.; Lai, H.; Torren-Peraire, P.; Engkvist, O.; Genheden, S. AiZynthFinder 4.0: developments based on learnings from 3 years of industrial application. J. Cheminform. 2024, 16, 57. DOI: 10.1186/s13321-024-00860-x — 쓴 판은 4.4.1
+- [3] Gao, H.; Struble, T. J.; Coley, C. W.; Wang, Y.; Green, W. H.; Jensen, K. F. Using Machine Learning To Predict Suitable Conditions for Organic Reactions. ACS Cent. Sci. 2018, 4 (11), 1465-1476. DOI: 10.1021/acscentsci.8b00357 — ASKCOS 조건 추천 (4절)
+- [4] Wang, X.; Hsieh, C.-Y.; Yin, X.; Wang, J.; Li, Y.; Deng, Y.; Jiang, D.; Wu, Z.; Du, H.; Chen, H.; Li, Y.; Liu, H.; Wang, Y.; Luo, P.; Hou, T.; Yao, X. Generic Interpretable Reaction Condition Predictions with Open Reaction Condition Datasets and Unsupervised Learning of Reaction Center. Research 2023, 6, 0231. DOI: 10.34133/research.0231 — Parrot 조건 예측 (4절)
+- [5] Schwaller, P.; Vaucher, A. C.; Laino, T.; Reymond, J.-L. Prediction of chemical reaction yields using deep learning. Mach. Learn.: Sci. Technol. 2021, 2, 015016. DOI: 10.1088/2632-2153/abc81d — Yield-BERT (5절). 적용 불가로 판정
+- [6] Probst, D.; Schwaller, P.; Reymond, J.-L. Reaction classification and yield prediction using the differential reaction fingerprint DRFP. Digital Discovery 2022, 1 (2), 91-97. DOI: 10.1039/D1DD00006C — DRFP (5절). 적용 불가로 판정
+- [7] Stewart, J. J. P. Optimization of parameters for semiempirical methods VI: more modifications to the NDDO approximations and re-optimization of parameters. J. Mol. Model. 2013, 19 (1), 1-32. DOI: 10.1007/s00894-012-1667-x — PM7 반경험적 양자화학 (9절)
+- [8] Wang, S.; Witek, J.; Landrum, G. A.; Riniker, S. Improving Conformer Generation for Small Rings and Macrocycles Based on Distance Geometry and Experimental Torsional-Angle Preferences. J. Chem. Inf. Model. 2020, 60 (4), 2044-2058. DOI: 10.1021/acs.jcim.0c00025 — ETKDGv3 초기 구조 (9·10절)
+- [9] Falivene, L.; Cao, Z.; Petta, A.; Serra, L.; Poater, A.; Oliva, R.; Scarano, V.; Cavallo, L. Towards the online computer-aided design of catalytic pockets. Nat. Chem. 2019, 11, 872-879. DOI: 10.1038/s41557-019-0319-5 — %Vbur 정의와 계산 관행 (10절)
+- [10] Bondi, A. van der Waals Volumes and Radii. J. Phys. Chem. 1964, 68 (3), 441-451. DOI: 10.1021/j100785a001 — %Vbur 의 반데르발스 반지름 (10절)
+
+**소프트웨어와 데이터베이스**
+
+- [11] MOPAC, 23.2.6판. conda-forge 로 설치했다. https://openmopac.github.io — PM7 계산 (9절)
+- [12] RDKit: Open-source cheminformatics, 2026.09.2판. https://www.rdkit.org — 구조 처리·그림·SASA 전반
+- [13] NIST Chemistry WebBook, NIST Standard Reference Database Number 69. National Institute of Standards and Technology, Gaithersburg MD. https://webbook.nist.gov/chemistry/ — PM7 을 검증한 실험 생성 엔탈피 14종 (9절, 표 8)
+- [14] U.S. EPA. Estimation Programs Interface (EPI) Suite, 4.11판. https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface — 끓는점·녹는점 추정 (11절)
+- [15] U.S. EPA. Chemical Transformation Simulator (CTS), EPI Suite 4.11 을 제공하는 REST 서비스. https://qed.epa.gov/cts/ — 11절 물성 질의. 내려받은 EPI Suite 가 화면 전용이라 이쪽을 썼다
+- [16] Upstage. Solar Pro 4 (solar-pro4-260806). BAZE API Gateway 경유. — 보고서 본문 전체 작성
+
+**코드 저장소**
+
+- [17] AiZynthFinder 4.4.1 https://github.com/MolecularAI/aizynthfinder
+- [18] SynthEx (submission 분기, 커밋 e4ff392) https://github.com/schwallergroup/synthex — 3절 경로 비교. 논문 서지정보는 확인하지 못해 저장소로만 적는다
+- [19] ASKCOS v2 context_recommender (커밋 d3422bf) https://gitlab.com/mlpds_mit/askcosv2/context_recommender
+- [20] Parrot (커밋 0fb2325) https://github.com/wangxr0526/Parrot
+- [21] rxn_yields / Yield-BERT (커밋 d9e6b87) https://github.com/rxn4chemistry/rxn_yields
+- [22] DRFP 0.3.7 (커밋 f3b7134) https://github.com/reymond-group/drfp
+
+**표 8 의 실험값 1차 출처**
+
+표 8 의 '실험값 출처' 열에 적은 이름들이다. NIST Chemistry WebBook 이 각 값에 붙여 둔 1차 출처이며, 물질별 WebBook 주소는 skill/references/nist_heats_of_formation.json 에 있다. '정의'는 홑원소 물질의 생성 엔탈피가 정의상 0 이라는 뜻이다.
+
+Chase, 1998, Cox, Wagman, et al., 1984, Manion, 2002, Pittam and Pilcher, 1972, Rossini, 1932, Roux, Temprado, et al., 2008, Weltner W., 1955, Wiberg, Crocker, et al., 1991.

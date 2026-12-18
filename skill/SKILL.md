@@ -98,13 +98,17 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
     `.venv/Scripts/python.exe skill/scripts/make_extra_figures.py --results-dir results/<이름> --out-dir results/<이름>/report/figures`
 13. **추가 분석 취합**
     `.venv/Scripts/python.exe skill/scripts/collect_extra.py --results-dir results/<이름>`
-14. **보고서 작성** Solar Pro 4로만 쓴다.
+14. **참고문헌 준비** 쓴 모델·방법·소프트웨어의 서지정보를
+    `skill/references/bibliography.json` 에 적는다. **사람이 찾아 확인한 것만 적는다.**
+    저자·연도·DOI 를 기억으로 쓰지 않는다. 확인하지 못한 항목은 지어내지 말고 저장소 주소와
+    커밋으로만 적는다. 각 항목에 보고서의 어느 대목에 썼는지(`used_for`)를 함께 적는다.
+15. **보고서 작성** Solar Pro 4로만 쓴다.
     `.venv/Scripts/python.exe skill/scripts/generate_report.py --dir results/<이름> --out results/<이름>/report`
-15. **하네스 비교(선택)** 같은 `SKILL.md`와 같은 근거를 다른 하네스에 주고 보고서를 만들게 한 뒤
+16. **하네스 비교(선택)** 같은 `SKILL.md`와 같은 근거를 다른 하네스에 주고 보고서를 만들게 한 뒤
     `.venv/Scripts/python.exe skill/scripts/compare_harnesses.py --a <A>/report.md --a-label <이름> --b <B>/report.md --b-label <이름> --out results/<이름>/raw/harness_comparison.json`
     문장이 글자까지 같을 필요는 없다. 절 제목, 수치, 그림, 표 캡션이 같으면 재현된 것으로 본다.
     비교할 때는 결과 폴더를 복사해서 쓰고 원래 폴더를 건드리지 않는다.
-16. **점검과 변환**
+17. **점검과 변환**
     `.venv/Scripts/python.exe skill/scripts/check_numbers.py --report results/<이름>/report/report.md --dir results/<이름>`
     근거를 찾지 못한 수치가 0이 될 때까지 10번을 다시 한다. 그 뒤
     `.venv/Scripts/python.exe skill/scripts/md_to_docx.py results/<이름>/report/report.md results/<이름>/report/report.docx`
@@ -244,9 +248,16 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
 | 9. 추가 분석 1 — 양자화학 | PM7 검증을 먼저, 그 다음 단계별 반응 엔탈피 | 표 8, 표 9, 그림 5 |
 | 10. 추가 분석 2 — 입체 | 반응 자리의 묻힌 부피와 용매 접근 넓이 | 표 10, 그림 4, 그림 6 |
 | 11. 추가 분석 3 — 물성 | 단계 온도에서의 상태, 끓는 용매 조합 | 표 11 |
+| 12. 추가 분석 4 — 하네스 | 같은 Skill 을 다른 하네스에서 돌린 결과와 드러난 차이 | 표 12 |
+| 13. 참고문헌 | 안내 문단만 모델이 쓰고 목록은 프로그램이 붙인다 | |
 
-추가 분석을 했다면 9절에 쓰고 수치는 `results/<이름>/extra/`에 저장해 `check_numbers.py`가
-확인하게 한다. 하지 않은 분석은 쓰지 않는다.
+추가 분석을 했다면 9절부터 차례로 쓰고 수치는 `results/<이름>/extra_summary.json`에 저장해
+`check_numbers.py`가 확인하게 한다. 하지 않은 분석은 쓰지 않는다.
+
+참고문헌 목록은 모델에게 옮겨 적게 하지 않는다. DOI 는 한 글자만 어긋나도 다른 논문을
+가리키는데 `check_numbers.py` 는 DOI 를 수치로 보지 않아 그 오류를 잡지 못한다.
+`skill/references/bibliography.json` 에 적어 두면 `generate_report.py` 가 목록을 그대로
+붙이고, 모델은 머리글과 안내 문단만 쓴다.
 
 # 문체와 근거
 

@@ -231,8 +231,11 @@ def convert(md_path, out_path):
         if m:
             flush()
             par = doc.add_paragraph(style="List Bullet" if m.group(1) == "-" else "List Number")
-            add_runs(par, m.group(2))
-            par.paragraph_format.space_after = Pt(2)
+            # 참고문헌 항목([1] 처럼 번호로 시작하는 줄)은 작은 글씨로 넣는다.
+            # 서지 목록을 본문보다 작게 조판하는 것은 일반적인 관례이고, 쪽수도 아낀다.
+            is_reference = re.match(r"^\[\d+\]\s", m.group(2)) is not None
+            add_runs(par, m.group(2), size=9 if is_reference else None)
+            par.paragraph_format.space_after = Pt(1 if is_reference else 2)
             i += 1; continue
         buf.append(line); i += 1
     flush()

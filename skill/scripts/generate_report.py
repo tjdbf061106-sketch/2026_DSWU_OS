@@ -149,13 +149,42 @@ def block(title: str, content: str) -> str:
     return f"### {title}\n\n{content.strip()}\n"
 
 
+def render_bibliography(path: Path) -> str:
+    """참고문헌 목록을 파일에서 그대로 만든다.
+
+    모델에게 옮겨 적게 하면 DOI 가 한 글자씩 어긋날 수 있고, check_numbers.py 는
+    DOI 를 수치로 보지 않아 그런 오류를 잡지 못한다. 그래서 절의 머리글과 안내
+    문장은 모델이 쓰되 목록 자체는 이 함수가 만들어 붙인다.
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    lines: list[str] = []
+    for group in data["groups"]:
+        # 항목은 목록 줄로 낸다. 빈 줄로 나누면 문단마다 여백이 붙어 쪽수가 늘어난다.
+        lines += ["", f"**{group['title']}**", ""]
+        for entry in group["entries"]:
+            parts = [f"[{entry['n']}] {entry['text']}"]
+            if entry.get("doi"):
+                parts.append(f"DOI: {entry['doi']}")
+            if entry.get("url"):
+                parts.append(entry["url"])
+            line = " ".join(parts)
+            if entry.get("used_for"):
+                line += f" — {entry['used_for']}"
+            lines.append(f"- {line}")
+    nist = data["nist_primary_sources"]
+    lines += ["", "**표 8 의 실험값 1차 출처**", "", nist["note"], "",
+              ", ".join(nist["labels"]) + "."]
+    return "\n".join(lines).strip()
+
+
 def json_block(title: str, value) -> str:
     return block(title, "```json\n" + json.dumps(value, ensure_ascii=False, indent=2) + "\n```")
 
 
 # --- sections ---------------------------------------------------------------
 def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict, extra: dict,
-                   step_notes: str, drfp: dict) -> list[dict]:
+                   step_notes: str, drfp: dict,
+                   bibliography: str) -> list[dict]:
     target = summary["target"]
     route = summary["route"]
     yields = summary["yields"]
@@ -478,6 +507,26 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 json_block("하네스 비교 요약", extra["harness"]),
             ],
         })
+    sections.append({
+        "key": "s13",
+        "brief": (
+            "`## 13. 참고문헌` 절을 쓴다. **목록은 쓰지 않는다.** 목록은 프로그램이 이 글 뒤에 "
+            "그대로 붙인다. 번호나 저자 이름이나 DOI 를 하나도 쓰지 마라.\n"
+            "머리글 바로 아래에 짧은 문단 하나만 쓴다. 그 문단에 다음을 담는다.\n"
+            "- 목록이 모델의 논문, 계산 방법의 출처, 쓴 소프트웨어와 데이터베이스, 코드 저장소로 "
+            "나뉜다는 것\n"
+            "- 서지정보는 사람이 하나씩 찾아 확인한 것만 적었고, 확인하지 못한 것은 지어내지 않고 "
+            "저장소 주소와 커밋으로만 적었다는 것\n"
+            "- 각 항목 끝에 그 문헌을 이 보고서의 어느 대목에 썼는지 적어 두었다는 것\n"
+            "- 표 8 의 실험값 출처 이름들은 NIST Chemistry WebBook 이 각 값에 붙여 둔 1차 출처이며 "
+            "목록 끝에 모아 두었다는 것\n"
+            "문단은 네 문장을 넘지 않게 한다."
+        ),
+        "evidence": [
+            block("목록에 들어갈 항목의 묶음 이름", "모델과 계산 방법 / 소프트웨어와 데이터베이스 / 코드 저장소"),
+        ],
+        "literal": bibliography,
+    })
     return sections
 
 
@@ -560,7 +609,9 @@ def main() -> None:
     }
 
     system = Path(args.prompt).read_text(encoding="utf-8")
-    sections = build_sections(root, summary, synthex, tables, extra, step_notes, drfp)
+    bibliography = render_bibliography(Path("skill/references/bibliography.json"))
+    sections = build_sections(root, summary, synthex, tables, extra, step_notes, drfp,
+                              bibliography)
 
     name_ko = summary["target"]["name_ko"]
     pieces = [f"# {name_ko} 합성 보고서", ""]
@@ -586,6 +637,8 @@ def main() -> None:
         elapsed = round(time.time() - started, 2)
         text = clean(text)
         pieces += [text, ""]
+        if section.get("literal"):
+            pieces += [section["literal"], ""]
         log["sections"].append({
             "key": section["key"],
             "brief_sha256": hashlib.sha256(section["brief"].encode("utf-8")).hexdigest(),
