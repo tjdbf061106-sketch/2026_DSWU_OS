@@ -1,0 +1,5 @@
+﻿forward_step,reaction_class_ko,enthalpy_pm7_only_kcal,enthalpy_anchored_kcal,enthalpy_anchored_kj,thermal_character,anchored_species
+1,말로네이트 음이온의 방향족 치환(아릴화),-8.05,-11.44,-47.9,발열,플루오린화수소
+2,말로네이트 다이에스터의 선택적 단일 가수분해,5.64,5.58,23.4,흡열,물; 에탄올
+3,아릴 케톤의 메틸렌으로의 환원(탈산소),32.41,-31.61,-132.2,발열,수소 기체; 물
+4,탈카르복실화 및 잔여 에스터 제거,1.24,-8.36,-35.0,발열,물; 이산화탄소; 에탄올

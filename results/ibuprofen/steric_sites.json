@@ -1,0 +1,56 @@
+{
+  "note": "각 단계에서 공격을 받는 자리(또는 공격하는 자리)를 사람이 읽고 지정한 파일이다. 모델이 낸 출력이 아니다. 반응 유형을 step_classes.json 에서 이미 사람이 분류했으므로, 그 분류에 따라 어느 원자가 반응 중심인지도 사람이 정해 SMARTS 로 적었다. run_sterics.py 는 이 SMARTS 가 해당 분자에서 실제로 몇 군데 맞는지 확인하고, 맞은 자리마다 입체 지표를 계산한다.",
+  "radius_note": "묻힌 부피 비율은 반응 중심에서 반지름 3.5 Å 공을 그리고, 그 공 안을 나머지 원자들의 반데르발스 부피가 얼마나 차지하는지로 정의했다. 중심 원자 자신은 세지 않는다. 자기 부피를 세면 모든 자리에서 같은 값이 더해져 비교가 흐려지기 때문이다.",
+  "sites": [
+    {
+      "forward_step": 1,
+      "unique_reaction_id": "rxn-94233898",
+      "role": "친전자체",
+      "species_smiles": "CC(C)C(=O)c1ccc(F)cc1",
+      "species_name": "4'-플루오로이소뷰티로페논",
+      "smarts": "[c](F)",
+      "site_description": "플루오린이 붙은 방향족 탄소. 말로네이트 음이온이 이 자리를 공격하고 플루오린이 떨어진다.",
+      "expected_matches": 1
+    },
+    {
+      "forward_step": 1,
+      "unique_reaction_id": "rxn-94233898",
+      "role": "친핵체",
+      "species_smiles": "CCOC(=O)C(C)C(=O)OCC",
+      "species_name": "다이에틸 메틸말로네이트",
+      "smarts": "[CX4H1]([CX3]=O)[CX3]=O",
+      "site_description": "두 에스터 사이의 산성 탄소. 염기로 수소를 떼면 이 자리가 음이온이 되어 공격한다. 이미 메틸이 붙어 있어 공격 뒤에는 사차 탄소가 된다.",
+      "expected_matches": 1
+    },
+    {
+      "forward_step": 2,
+      "unique_reaction_id": "rxn-ce6ea061",
+      "role": "친전자체",
+      "species_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+      "species_name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+      "smarts": "[CX3](=O)[OX2][CX4H2]",
+      "site_description": "에틸 에스터의 카르보닐 탄소. 수산화 이온이 이 자리를 공격해 가수분해가 일어난다. 두 에스터가 같은 사차 탄소에 붙어 있어 서로 대등하므로 두 자리가 모두 맞는다.",
+      "expected_matches": 2
+    },
+    {
+      "forward_step": 3,
+      "unique_reaction_id": "rxn-683b3dd0",
+      "role": "친전자체",
+      "species_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+      "species_name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+      "smarts": "[CX3](=O)([cX3])[CX4]",
+      "site_description": "아릴 케톤의 카르보닐 탄소. 팔라듐 표면에서 수소가 이 자리에 붙어 메틸렌으로 환원된다. 촉매 표면 반응이므로 이 자리가 표면에 닿을 수 있는지가 중요하다.",
+      "expected_matches": 1
+    },
+    {
+      "forward_step": 4,
+      "unique_reaction_id": "rxn-b3aaebe2",
+      "role": "친전자체",
+      "species_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+      "species_name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+      "smarts": "[CX3](=O)[OX2][CX4H2]",
+      "site_description": "마지막으로 남은 에틸 에스터의 카르보닐 탄소. 이 자리가 가수분해된 뒤 이중 카르복실산에서 이산화탄소가 빠진다.",
+      "expected_matches": 1
+    }
+  ]
+}

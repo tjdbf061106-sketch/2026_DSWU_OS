@@ -64,6 +64,31 @@ HEADER_KO = {
     "reported_yield_percent": "보고 수율(%)",
     "check": "항목",
     "value": "값",
+    # 추가 분석에서 쓰는 열 이름.
+    "enthalpy_pm7_only_kcal": "반응 엔탈피 PM7만(kcal/mol)",
+    "enthalpy_anchored_kcal": "반응 엔탈피 보정(kcal/mol)",
+    "enthalpy_anchored_kj": "반응 엔탈피 보정(kJ/mol)",
+    "thermal_character": "발열·흡열",
+    "anchored_species": "실험값으로 바꾼 화학종",
+    "name": "물질",
+    "formula": "분자식",
+    "pm7_heat_kcal": "PM7 생성 엔탈피(kcal/mol)",
+    "experimental_heat_kcal": "실험 생성 엔탈피(kcal/mol)",
+    "error_kcal": "오차(kcal/mol)",
+    "experimental_reference": "실험값 출처",
+    "role": "역할",
+    "species_name": "물질",
+    "buried_volume_percent": "묻힌 부피 비율(%)",
+    "atom_sasa_A2": "용매 접근 넓이(Å²)",
+    "heavy_atoms_within_4A": "4 Å 안 무거운 원자",
+    "non_bonded_heavy_atoms_within_4A": "4 Å 안 비결합 무거운 원자",
+    "step_temperature_C": "단계 온도(°C)",
+    "proposed_by": "제안한 모델",
+    "kind": "구분",
+    "melting_point_C": "녹는점(°C)",
+    "boiling_point_C": "끓는점(°C)",
+    "state_at_step_temperature": "그 온도에서의 상태",
+    "degrees_below_boiling": "끓는점까지 남은 온도(°C)",
 }
 CELL_KO = {"True": "예", "False": "아니오"}
 # Parrot names its output slots in English. The slot is part of the answer (it
@@ -78,6 +103,11 @@ EMPTY_KO = {
     "보고 수율(%)": "예측하지 못함",
     "온도(°C)": "예측하지 않음",
     "검토 필요 사항": "없음",
+    "녹는점(°C)": "추정값 없음",
+    "끓는점(°C)": "추정값 없음",
+    "그 온도에서의 상태": "판정하지 않음",
+    "끓는점까지 남은 온도(°C)": "판정하지 않음",
+    "용매 접근 넓이(Å²)": "계산하지 못함",
 }
 
 
@@ -124,7 +154,7 @@ def json_block(title: str, value) -> str:
 
 
 # --- sections ---------------------------------------------------------------
-def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict,
+def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict, extra: dict,
                    step_notes: str, drfp: dict) -> list[dict]:
     target = summary["target"]
     route = summary["route"]
@@ -338,9 +368,87 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "`표 7. 사용한 모델` 캡션의 표를 만든다. 열은 역할, 모델, 버전 또는 커밋, 설정, 실행 여부로 한다.\n"
                 "여섯 모델을 모두 넣는다. 실행하지 않은 모델이 있으면 '실행하지 않음'과 이유를 쓴다.\n"
                 "그 뒤 재현에 필요한 사항을 두 문단 이내로 쓴다. API 키 값은 절대 쓰지 않는다.\n"
+                "마지막 문장으로 추가 분석에 쓴 도구는 9절부터 11절에서 따로 적는다고 한 번만 알린다.\n"
                 "그림은 넣지 않는다."
             ),
             "evidence": [json_block("모델 설정", summary["models"])],
+        },
+        {
+            "key": "s9",
+            "brief": (
+                "`## 9. 추가 분석 1 — 양자화학 계산으로 본 단계별 열역학` 절을 쓴다.\n"
+                "순서를 반드시 지킨다. 먼저 계산이 얼마나 믿을 만한지 확인한 내용을 쓰고, "
+                "그 다음에 반응 엔탈피를 쓴다. 검증을 건너뛰고 엔탈피부터 쓰면 안 된다.\n"
+                "첫 문단에서 무엇을 어떻게 계산했는지 두세 문장으로 쓴다. 프로그램 이름과 판 번호, "
+                "계산 방법 이름, 기체 상태 기준이라는 점을 적는다.\n"
+                "이어서 `표 8. PM7 생성 엔탈피와 실험값 비교` 캡션의 표를 넣는다. 오차가 큰 차례로 "
+                "이미 정렬되어 있으니 순서를 바꾸지 않는다.\n"
+                "표 바로 뒤 문단에서 평균 절대 오차와, 수소 분자에서 오차가 유독 크다는 점을 쓴다. "
+                "수소 분자를 뺀 평균 절대 오차도 함께 적어 둘을 비교한다.\n"
+                "그 다음 문단에서, 오차가 큰 작은 분자는 실험값으로 바꾸어 반응 엔탈피를 다시 "
+                "계산했다고 쓰고 왜 그렇게 했는지 한 문장으로 적는다.\n"
+                "이어서 `![그림 5. 단계별 반응 엔탈피](figures/fig5_enthalpy.png){width=15}` 를 넣는다.\n"
+                "그 다음 `표 9. 단계별 반응 엔탈피` 캡션의 표를 넣는다.\n"
+                "마지막 문단에서 어느 단계가 발열이고 어느 단계가 흡열인지 쓴다. 보정 전후로 부호가 "
+                "바뀐 단계를 반드시 짚고, 보정하지 않은 값을 그대로 썼다면 그 단계의 결론이 "
+                "반대가 되었을 것이라고 적는다. 판단의 근거로는 보정한 값을 쓴다.\n"
+                "기체 상태 계산이라 용매 효과가 빠져 있고 자유 에너지가 아니라 엔탈피만 본 것이므로 "
+                "반응이 실제로 진행되는지는 이 값만으로 말할 수 없다고 한 번 적는다."
+            ),
+            "evidence": [
+                tables["pm7_validation"],
+                tables["thermo_steps"],
+                json_block("양자화학 계산 요약", extra["mopac"]),
+            ],
+        },
+        {
+            "key": "s10",
+            "brief": (
+                "`## 10. 추가 분석 2 — 3차원 구조로 본 반응 자리의 접근성` 절을 쓴다.\n"
+                "첫 문단에서 무엇을 쟀는지 쓴다. 앞 절에서 최적화한 같은 구조를 썼다는 점, 묻힌 부피 "
+                "비율은 반응 자리에 반지름 3.5 Å 공을 씌워 그 안이 얼마나 차 있는지 센 값이라는 점, "
+                "값이 클수록 시약이 닿기 어렵다는 점을 적는다.\n"
+                "이어서 `![그림 4. 반응 자리의 3차원 공간 채움 구조](figures/fig4_cpk.png){width=16}` 를 넣는다.\n"
+                "그 다음 `표 10. 반응 자리의 입체 지표` 캡션의 표를 넣는다.\n"
+                "이어서 `![그림 6. 반응 자리의 묻힌 부피 비율](figures/fig6_buried.png){width=15}` 를 넣는다.\n"
+                "그 뒤 두 문단으로 읽는다. 한 문단은 공격을 받는 자리끼리 비교해 어느 단계가 가장 "
+                "붐비고 어느 단계가 가장 트여 있는지 쓴다. 다른 한 문단은 1단계에서 공격하는 자리, "
+                "곧 말로네이트의 산성 탄소를 다룬다. 이 자리의 용매 접근 넓이가 유독 작다는 점을 "
+                "값과 함께 적고, 그 자리가 공격한 뒤 사차 탄소가 된다는 사실과 이어서 읽는다.\n"
+                "마지막에 한계를 한 문장으로 쓴다. 바닥 상태 반응물 한 형태만 본 값이고 전이 상태나 "
+                "촉매 표면, 용매는 넣지 않았으므로 반응 속도를 예측하지 않는다고 적는다."
+            ),
+            "evidence": [
+                tables["sterics"],
+                json_block("입체 지표 요약", extra["sterics"]),
+            ],
+        },
+        {
+            "key": "s11",
+            "brief": (
+                "`## 11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태` 절을 쓴다.\n"
+                "첫 문단에서 값의 출처를 쓴다. EPI Suite 판 번호, 내려받은 프로그램이 화면 전용이라 "
+                "환경보호청이 같은 판을 제공하는 REST 서비스를 썼다는 점, 온도는 ASKCOS 가 단계마다 "
+                "1순위로 권한 값이라는 점을 적는다. Parrot 은 온도를 예측하지 않으므로 Parrot 이 권한 "
+                "용매도 ASKCOS 온도에서 보았다는 점을 반드시 적는다.\n"
+                "이어서 `표 11. 단계 온도에서의 물질 상태` 캡션의 표를 넣는다.\n"
+                "그 뒤 가장 중요한 발견을 한 문단으로 쓴다. 4단계에서 Parrot 이 1순위로 권한 용매의 "
+                "추정 끓는점이 ASKCOS 가 1순위로 권한 온도보다 낮다는 점을 물질 이름과 두 온도를 "
+                "모두 적어 쓴다. 두 모델의 1순위를 그대로 합치면 용매가 끓는다는 뜻이고, 그 조합을 "
+                "쓰려면 환류 장치를 달거나 온도를 낮춰야 한다고 적는다. 이것은 한 모델만 보아서는 "
+                "드러나지 않는 문제라는 점을 한 문장으로 덧붙인다.\n"
+                "다음 문단에서 녹는점이 반응 온도보다 높은 경로 물질이 여럿이라는 점을 쓴다. 다만 "
+                "반응은 용매에 녹여 하므로 그것만으로 막히지는 않고 용해도를 확인해야 한다는 뜻이라고 "
+                "분명히 적는다. 고체라서 반응이 안 된다고 쓰면 안 된다.\n"
+                "마지막 문단에서 한계를 쓴다. 추정값이라는 점, 녹는점 추정 오차가 끓는점보다 크다는 점, "
+                "추정값이 나오지 않은 물질이 있다는 점을 그 물질 이름과 함께 적는다. 값이 나오지 않은 "
+                "물질에 대해서는 상태를 판정하지 않았다고 쓴다.\n"
+                "그림은 넣지 않는다."
+            ),
+            "evidence": [
+                tables["phase_check"],
+                json_block("물성 분석 요약", extra["episuite"]),
+            ],
         },
     ]
     return sections
@@ -408,10 +516,16 @@ def main() -> None:
     drfp = json.loads((root / "raw" / "drfp_route_results.json").read_text(encoding="utf-8"))
     synthex_path = root / "synthex_summary.json"
     synthex = json.loads(synthex_path.read_text(encoding="utf-8")) if synthex_path.exists() else None
+    extra = json.loads((root / "extra_summary.json").read_text(encoding="utf-8"))
     # Columns dropped from the printed tables only; tables/*.csv keeps every column.
     drop_columns = {
         "route_steps": ("id", "aizynth_template_label"),
         "yields": ("id",),
+        # 열이 많으면 인쇄된 표에서 값이 중간에 끊긴다. 아래 열은 다른 열에서 읽어낼 수
+        # 있거나 근거 JSON 에 그대로 들어 있으므로 표에서만 뺀다. CSV 는 그대로 둔다.
+        "thermo_steps": ("enthalpy_anchored_kj",),
+        "sterics": ("non_bonded_heavy_atoms_within_4A",),
+        "phase_check": ("kind", "degrees_below_boiling"),
     }
     tables = {
         p.stem: csv_to_markdown(p, drop_columns.get(p.stem, ()))
@@ -419,7 +533,7 @@ def main() -> None:
     }
 
     system = Path(args.prompt).read_text(encoding="utf-8")
-    sections = build_sections(root, summary, synthex, tables, step_notes, drfp)
+    sections = build_sections(root, summary, synthex, tables, extra, step_notes, drfp)
 
     name_ko = summary["target"]["name_ko"]
     pieces = [f"# {name_ko} 합성 보고서", ""]

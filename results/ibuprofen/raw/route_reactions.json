@@ -25,9 +25,9 @@
       "atoms_gained": {},
       "atom_balanced_as_recorded": false,
       "expected_byproducts": [
-        "HF"
+        "F"
       ],
-      "byproduct_note": "플루오린화수소가 염기에 붙잡혀 빠진다. 잃은 F1 H1 이 여기에 해당한다."
+      "byproduct_note": "플루오린화수소(HF)가 염기에 붙잡혀 빠진다. 잃은 F1 H1 이 여기에 해당한다. SMILES 로는 F 로 적는다. 수소는 암시적으로 붙는다."
     }
   },
   {

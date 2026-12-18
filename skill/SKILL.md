@@ -43,6 +43,7 @@ results/<이름>/
 | `parrot` | 3.9 | Parrot | torch 1.13.1+cpu, transformers 4.18.0, rxnfp |
 | `yieldbert` | 3.8 | Yield-BERT | torch 1.5.1+cpu, transformers 2.11.0, simpletransformers 0.34.4 |
 | `synthex` | 3.12 | SynthEx | synthex 0.1.0, google-genai |
+| `mopac` | — | MOPAC 양자화학 계산 | mopac 23.2.6 (conda-forge) |
 | `.venv` | 3.10 | 후처리 전체 | rdkit, drfp, scikit-learn, matplotlib, python-docx, pymupdf |
 
 모델 가중치와 외부 자료는 저장소에 넣지 않는다. 받는 방법과 버전만 적는다.
@@ -80,11 +81,26 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
    `.venv/Scripts/python.exe skill/scripts/collect_results.py --dir results/<이름>`
    `.venv/Scripts/python.exe skill/scripts/collect_synthex.py --dir results/<이름>`
    `names_missing`에 나온 화합물은 `names.json`에 이름을 넣는다. 이름을 지어내지 않는다.
-9. **그림**
-   `.venv/Scripts/python.exe skill/scripts/make_figures.py --dir results/<이름> --out results/<이름>/report/figures`
-10. **보고서 작성** Solar Pro 4로만 쓴다.
+9. **추가 분석 — 양자화학** 먼저 실험값을 받아 둔다.
+   `.venv/Scripts/python.exe skill/scripts/fetch_nist_heats.py --out skill/references/nist_heats_of_formation.json`
+   `.venv/Scripts/python.exe skill/scripts/run_mopac.py --results-dir results/<이름> --mopac <mopac>/Library/bin/mopac.exe --reference skill/references/nist_heats_of_formation.json`
+   PM7 값을 실험값과 맞춰 보고, 오차가 큰 작은 분자는 실험값으로 바꾼 반응 엔탈피도 함께 낸다.
+   **PM7 값만 쓴 반응 엔탈피를 결론의 근거로 삼지 않는다.** 이부프로펜 경로에서는 그렇게 하면
+   3단계와 4단계의 발열·흡열이 반대로 나온다.
+10. **추가 분석 — 입체** `steric_sites.json`을 손으로 쓴 뒤
+    `.venv/Scripts/python.exe skill/scripts/run_sterics.py --results-dir results/<이름>`
+    SMARTS가 적어 둔 개수만큼 맞지 않으면 멈춘다. 9번이 저장한 PM7 최적화 구조를 그대로 쓴다.
+11. **추가 분석 — 물성**
+    `.venv/Scripts/python.exe skill/scripts/run_episuite.py --results-dir results/<이름>`
+    ASKCOS 온도와 두 조건 모델의 1순위 용매를 함께 보아 끓는 조합을 찾는다.
+12. **그림**
+    `.venv/Scripts/python.exe skill/scripts/make_figures.py --dir results/<이름> --out results/<이름>/report/figures`
+    `.venv/Scripts/python.exe skill/scripts/make_extra_figures.py --results-dir results/<이름> --out-dir results/<이름>/report/figures`
+13. **추가 분석 취합**
+    `.venv/Scripts/python.exe skill/scripts/collect_extra.py --results-dir results/<이름>`
+14. **보고서 작성** Solar Pro 4로만 쓴다.
     `.venv/Scripts/python.exe skill/scripts/generate_report.py --dir results/<이름> --out results/<이름>/report`
-11. **점검과 변환**
+15. **점검과 변환**
     `.venv/Scripts/python.exe skill/scripts/check_numbers.py --report results/<이름>/report/report.md --dir results/<이름>`
     근거를 찾지 못한 수치가 0이 될 때까지 10번을 다시 한다. 그 뒤
     `.venv/Scripts/python.exe skill/scripts/md_to_docx.py results/<이름>/report/report.md results/<이름>/report/report.docx`
@@ -100,6 +116,9 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
 | 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot |
 | 산출율(수율) | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
 | 산출율(수율) | DRFP | https://github.com/reymond-group/drfp |
+| 추가 분석(양자화학) | MOPAC 23.2.6 | https://github.com/openmopac/mopac |
+| 추가 분석(물성) | EPI Suite 4.11 | https://qed.epa.gov/cts/rest/epi/run |
+| 추가 분석(실험 기준값) | NIST Chemistry WebBook | https://webbook.nist.gov/chemistry/ |
 
 보고서 8절 표에는 여섯 모델을 모두 쓰고, 실행하지 않은 모델은 "실행하지 않음"과 이유를 쓴다.
 
@@ -160,6 +179,31 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
 - **주의** DRFP는 지문이며 수율은 회귀 모델이 낸다. 회귀 모델을 직접 학습해야 수치가 나온다.
   학습 반응과의 최근접 유사도와 나무 간 표준편차를 함께 기록하면 분포 밖 여부를 수치로 보일 수 있다.
 
+## MOPAC
+
+- PM7은 작은 분자에서 오차가 크다. 특히 수소 분자의 생성 엔탈피를 −32 kcal/mol로 내는데
+  홑원소 기준 물질이므로 실제로는 0이다. 이 값을 그대로 쓰면 수소가 들어가는 단계의
+  발열·흡열이 뒤집힌다. 그래서 `run_mopac.py`는 NIST 실험값과 맞춰 보고, 실험값이 있는
+  화학종은 실험값으로 바꾼 반응 엔탈피를 함께 낸다. **결론은 보정한 값으로 쓴다.**
+- 반응 엔탈피는 양변의 원자 수가 같아야 계산할 수 있다. 역합성 반응식은 부산물을 적지
+  않으므로 `annotate_steps.py`가 기록한 예상 부산물을 오른쪽에 놓고, 왼쪽에 물과 수소를
+  몇 개 더하면 맞는지 정수로 찾는다. 맞지 않는 단계는 계산하지 않는다.
+- 기체 상태 298 K 기준이고 자유 에너지가 아니라 엔탈피만 본다. 반응이 진행되는지는
+  이 값으로 판정하지 않는다.
+
+## EPI Suite
+
+- 내려받는 EPI Suite 4.11은 화면 전용 윈도우 프로그램이라 명령줄에서 돌지 않는다.
+  설치 파일은 WinZip 자동 압축 해제 형식이고 안에 MSI가 들어 있어 `msiexec /a`로 파일만
+  꺼낼 수 있지만, 꺼낸 `MPBPNT.exe`도 창을 띄우고 멈춘다.
+- 그래서 환경보호청이 같은 4.11판을 제공하는 CTS REST 서비스를 쓴다. 응답에 판 번호가
+  들어 있으므로 그대로 기록한다.
+- 물, 플루오린화수소, 수산화물, 금속처럼 무기 화학종은 추정값이 나오지 않거나 범위 밖이다.
+  값이 없으면 상태를 판정하지 않고 그렇게 적는다.
+- 같은 물질을 모델마다 다르게 적는다. ASKCOS는 수소화나트륨을 `[NaH]`, Parrot은
+  `[H-].[Na+]`로 적고 이 둘은 RDKit 표준형으로도 하나가 되지 않는다. `names.json`이 두 표기를
+  같은 이름에 이어 두었으므로 이름을 열쇠로 묶는다.
+
 # 수율 적용 판정
 
 단계마다 두 모델에 대해 다음 둘을 확인하고 `applicable_as_yield_prediction`과 이유를 기록한다.
@@ -186,6 +230,9 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
 | 6. 합성 실험에 대한 결론 | 정해진 것과 정해지지 않은 것 | 표 5 |
 | 7. 모델의 성능과 한계 | 대조군 성능, 실행 중 막힌 일 | 표 6, 그림 3 |
 | 8. 사용한 모델과 설정 | 여섯 모델의 버전·설정·실행 여부, 재현 사항 | 표 7 |
+| 9. 추가 분석 1 — 양자화학 | PM7 검증을 먼저, 그 다음 단계별 반응 엔탈피 | 표 8, 표 9, 그림 5 |
+| 10. 추가 분석 2 — 입체 | 반응 자리의 묻힌 부피와 용매 접근 넓이 | 표 10, 그림 4, 그림 6 |
+| 11. 추가 분석 3 — 물성 | 단계 온도에서의 상태, 끓는 용매 조합 | 표 11 |
 
 추가 분석을 했다면 9절에 쓰고 수치는 `results/<이름>/extra/`에 저장해 `check_numbers.py`가
 확인하게 한다. 하지 않은 분석은 쓰지 않는다.

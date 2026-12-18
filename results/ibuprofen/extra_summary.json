@@ -1,0 +1,76 @@
+{
+  "mopac": {
+    "program": "MOPAC 23.2.6",
+    "method": "PM7",
+    "species_computed": 20,
+    "species_compared_with_experiment": 14,
+    "mean_absolute_error_kcal": 4.74,
+    "mean_absolute_error_excluding_dihydrogen_kcal": 2.642,
+    "largest_error": {
+      "name": "수소 기체",
+      "smiles": "[H][H]",
+      "error_kcal_per_mol": -32.011
+    },
+    "steps_changing_sign_after_anchoring": [
+      3,
+      4
+    ]
+  },
+  "sterics": {
+    "sites_measured": 5,
+    "most_hindered_electrophile_step": 2,
+    "most_hindered_buried_volume_percent": 60.78,
+    "least_hindered_electrophile_step": 1,
+    "least_hindered_buried_volume_percent": 39.88,
+    "nucleophile_buried_volume_percent": 51.45,
+    "nucleophile_sasa_A2": 1.001,
+    "electrophile_steps_in_order": [
+      {
+        "forward_step": 1,
+        "percent": 39.88
+      },
+      {
+        "forward_step": 2,
+        "percent": 60.78
+      },
+      {
+        "forward_step": 3,
+        "percent": 55.01
+      },
+      {
+        "forward_step": 4,
+        "percent": 59.79
+      }
+    ]
+  },
+  "episuite": {
+    "source": "EPI Suite 4.11 (미국 환경보호청 CTS REST 서비스)",
+    "model_version_reported": "4.11",
+    "species_queried": 17,
+    "species_without_estimate": [
+      "물",
+      "수산화나트륨",
+      "수산화칼륨",
+      "수소 기체",
+      "수소화나트륨",
+      "팔라듐",
+      "플루오린화수소"
+    ],
+    "boiling_conflicts": [
+      {
+        "forward_step": 4,
+        "name": "에탄올",
+        "proposed_by": [
+          "Parrot"
+        ],
+        "kind": "끓음",
+        "severity": "높음",
+        "detail": "4단계 권장 온도 86.36 °C 는 에탄올 의 추정 끓는점 65.11 °C 보다 21.25 °C 높다. 이 용매는 Parrot 가 권했다. 온도는 ASKCOS 값이므로, 이 조합을 그대로 쓰려면 환류 장치를 달거나 온도를 끓는점 아래로 낮춰야 한다."
+      }
+    ],
+    "concern_counts": {
+      "끓음": 1,
+      "순물질로는 고체": 7
+    }
+  }
+}

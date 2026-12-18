@@ -1,0 +1,15 @@
+﻿name,formula,pm7_heat_kcal,experimental_heat_kcal,error_kcal,experimental_reference
+수소 기체,H2,-32.01,0.00,-32.01,정의
+이산화탄소,CO2,-84.52,-94.05,+9.54,"Cox, Wagman, et al., 1984"
+메테인,CH4,-14.40,-17.89,+3.49,"Chase, 1998"
+플루오린화수소,HF,-61.94,-65.32,+3.38,"Cox, Wagman, et al., 1984"
+아세톤,C3H6O,-55.47,-52.22,-3.25,"Wiberg, Crocker, et al., 1991"
+벤젠,C6H6,22.96,19.81,+3.14,"Roux, Temprado, et al., 2008"
+아이소뷰테인,C4H10,-28.95,-32.08,+3.13,"Pittam and Pilcher, 1972"
+에틸 아세테이트,C4H8O2,-104.42,-106.46,+2.04,"Wiberg, Crocker, et al., 1991"
+프로페인,C3H8,-23.09,-25.02,+1.94,"Pittam and Pilcher, 1972"
+에테인,C2H6,-18.20,-20.08,+1.88,"Manion, 2002"
+아세트산,C2H4O2,-102.20,-103.49,+1.29,"Weltner W., 1955"
+톨루엔,C7H8,13.20,11.97,+1.22,"Roux, Temprado, et al., 2008"
+에탄올,C2H6O,-55.87,-55.93,+0.06,"Rossini, 1932"
+물,H2O,-57.80,-57.80,-0.00,"Cox, Wagman, et al., 1984"

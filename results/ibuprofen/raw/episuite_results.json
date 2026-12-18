@@ -1,0 +1,737 @@
+{
+  "source": "EPI Suite 4.11 (미국 환경보호청 CTS REST 서비스)",
+  "endpoint": "https://qed.epa.gov/cts/rest/epi/run",
+  "model_version_reported": "4.11",
+  "why_rest": "내려받은 EPI Suite 4.11 은 화면 프로그램이라 명령줄에서 돌릴 수 없었다. 같은 4.11 판을 환경보호청이 REST 로 제공하고 있어 그쪽을 썼다.",
+  "temperature_source": "ASKCOS 가 단계마다 1순위로 권한 조건의 온도. 공개된 USPTO 설정의 Parrot 은 온도를 예측하지 않으므로, Parrot 이 권한 용매도 이 온도에서 평가했다.",
+  "near_boiling_margin_celsius": 20.0,
+  "limitations": "EPI Suite 값은 구조에서 민 추정값이고 녹는점 추정 오차가 특히 크다. 무기 화학종은 추정 범위 밖이라 상태를 판정하지 않았다. 순수한 물질 하나를 1 기압에서 본 것이라 혼합물의 끓는점 오름은 고려하지 않았다.",
+  "species": [
+    {
+      "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+      "written_as": [
+        "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1"
+      ],
+      "canonical_smiles_used_by_service": "CCOC(=O)C(C)(C(O)=O)C1=CC=C(C=C1)C(=O)C(C)C",
+      "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+      "roles": [
+        "반응물",
+        "생성물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": 152.83,
+      "boiling_point_celsius": 403.61,
+      "vapour_pressure_mmhg": 0.0,
+      "water_solubility_mg_per_l": 1320.269,
+      "log_kow": 2.796
+    },
+    {
+      "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+      "written_as": [
+        "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1"
+      ],
+      "canonical_smiles_used_by_service": "CCOC(=O)C(C)(C(O)=O)C1=CC=C(CC(C)C)C=C1",
+      "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+      "roles": [
+        "반응물",
+        "생성물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": 138.13,
+      "boiling_point_celsius": 380.95,
+      "vapour_pressure_mmhg": 2e-06,
+      "water_solubility_mg_per_l": 36.474,
+      "log_kow": 4.153
+    },
+    {
+      "smiles": "CC(C)C(=O)c1ccc(F)cc1",
+      "written_as": [
+        "CC(C)C(=O)c1ccc(F)cc1"
+      ],
+      "canonical_smiles_used_by_service": "CC(C)C(=O)C1=CC=C(F)C=C1",
+      "name": "4'-플루오로이소뷰티로페논",
+      "roles": [
+        "반응물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": 7.22,
+      "boiling_point_celsius": 212.96,
+      "vapour_pressure_mmhg": 0.187748,
+      "water_solubility_mg_per_l": 1043.87,
+      "log_kow": 2.783
+    },
+    {
+      "smiles": "CN(C)C=O",
+      "written_as": [
+        "CN(C)C=O"
+      ],
+      "canonical_smiles_used_by_service": "CN(C)C=O",
+      "name": "DMF",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": -31.98,
+      "boiling_point_celsius": 117.42,
+      "vapour_pressure_mmhg": 3.520031,
+      "water_solubility_mg_per_l": 999999.938,
+      "log_kow": -0.934
+    },
+    {
+      "smiles": "C1CCOC1",
+      "written_as": [
+        "C1CCOC1"
+      ],
+      "canonical_smiles_used_by_service": "C1CCOC1",
+      "name": "THF",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": -84.89,
+      "boiling_point_celsius": 69.36,
+      "vapour_pressure_mmhg": 173.388478,
+      "water_solubility_mg_per_l": 114407.719,
+      "log_kow": 0.937
+    },
+    {
+      "smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+      "written_as": [
+        "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1"
+      ],
+      "canonical_smiles_used_by_service": "CCOC(=O)C(C)(C(=O)OCC)C1=CC=C(C=C1)C(=O)C(C)C",
+      "name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+      "roles": [
+        "반응물",
+        "생성물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": 62.73,
+      "boiling_point_celsius": 365.39,
+      "vapour_pressure_mmhg": 2.5e-05,
+      "water_solubility_mg_per_l": 49.79,
+      "log_kow": 3.573
+    },
+    {
+      "smiles": "CCOC(=O)C(C)C(=O)OCC",
+      "written_as": [
+        "CCOC(=O)C(C)C(=O)OCC"
+      ],
+      "canonical_smiles_used_by_service": "CCOC(=O)C(C)C(=O)OCC",
+      "name": "다이에틸 메틸말로네이트",
+      "roles": [
+        "반응물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": -82.69,
+      "boiling_point_celsius": 174.44,
+      "vapour_pressure_mmhg": 0.343172,
+      "water_solubility_mg_per_l": 11895.614,
+      "log_kow": 1.313
+    },
+    {
+      "smiles": "O",
+      "written_as": [
+        "O"
+      ],
+      "canonical_smiles_used_by_service": null,
+      "name": "물",
+      "roles": [
+        "부산물",
+        "용매·시약"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null,
+      "vapour_pressure_mmhg": null,
+      "water_solubility_mg_per_l": null,
+      "log_kow": null
+    },
+    {
+      "smiles": "[OH][Na]",
+      "written_as": [
+        "[Na+].[OH-]",
+        "[OH][Na]"
+      ],
+      "name": "수산화나트륨",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": false,
+      "out_of_scope_reason": "수산화나트륨은 이온성 고체라 EPI Suite 의 추정 범위 밖이다.",
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null
+    },
+    {
+      "smiles": "[OH][K]",
+      "written_as": [
+        "[K+].[OH-]",
+        "[OH][K]"
+      ],
+      "name": "수산화칼륨",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": false,
+      "out_of_scope_reason": "수산화칼륨은 이온성 고체라 EPI Suite 의 추정 범위 밖이다.",
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null
+    },
+    {
+      "smiles": "[H][H]",
+      "written_as": [
+        "[H][H]"
+      ],
+      "name": "수소 기체",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": false,
+      "out_of_scope_reason": "수소 기체는 상온에서 이미 기체이고 EPI Suite 의 추정 범위 밖이다.",
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null
+    },
+    {
+      "smiles": "[NaH]",
+      "written_as": [
+        "[H-].[Na+]",
+        "[NaH]"
+      ],
+      "name": "수소화나트륨",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": false,
+      "out_of_scope_reason": "수소화나트륨은 이온성 수소화물이라 EPI Suite 의 유기물 추정 범위 밖이다.",
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null
+    },
+    {
+      "smiles": "CCO",
+      "written_as": [
+        "CCO"
+      ],
+      "canonical_smiles_used_by_service": "CCO",
+      "name": "에탄올",
+      "roles": [
+        "부산물",
+        "용매·시약"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": -87.84,
+      "boiling_point_celsius": 65.11,
+      "vapour_pressure_mmhg": 60.873278,
+      "water_solubility_mg_per_l": 452462.281,
+      "log_kow": -0.141
+    },
+    {
+      "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+      "written_as": [
+        "CC(C)Cc1ccc(C(C)C(=O)O)cc1"
+      ],
+      "canonical_smiles_used_by_service": "CC(C)CC1=CC=C(C=C1)C(C)C(O)=O",
+      "name": "이부프로펜",
+      "roles": [
+        "생성물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": 94.22,
+      "boiling_point_celsius": 323.11,
+      "vapour_pressure_mmhg": 0.000186,
+      "water_solubility_mg_per_l": 57.974,
+      "log_kow": 3.793
+    },
+    {
+      "smiles": "O=C=O",
+      "written_as": [
+        "O=C=O"
+      ],
+      "canonical_smiles_used_by_service": "O=C=O",
+      "name": "이산화탄소",
+      "roles": [
+        "부산물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": -105.19,
+      "boiling_point_celsius": -16.0,
+      "vapour_pressure_mmhg": 17810.889568,
+      "water_solubility_mg_per_l": 1474.921,
+      "log_kow": 0.83
+    },
+    {
+      "smiles": "[Pd]",
+      "written_as": [
+        "[Pd]"
+      ],
+      "name": "팔라듐",
+      "roles": [
+        "용매·시약"
+      ],
+      "in_scope": false,
+      "out_of_scope_reason": "팔라듐은 금속이라 EPI Suite 의 추정 범위 밖이다.",
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null
+    },
+    {
+      "smiles": "F",
+      "written_as": [
+        "F"
+      ],
+      "canonical_smiles_used_by_service": null,
+      "name": "플루오린화수소",
+      "roles": [
+        "부산물"
+      ],
+      "in_scope": true,
+      "request_error": null,
+      "melting_point_celsius": null,
+      "boiling_point_celsius": null,
+      "vapour_pressure_mmhg": null,
+      "water_solubility_mg_per_l": null,
+      "log_kow": null
+    }
+  ],
+  "steps": [
+    {
+      "forward_step": 1,
+      "unique_reaction_id": "rxn-94233898",
+      "supported_reaction_class": "malonate_arylation",
+      "askcos_top_temperature_celsius": 19.55,
+      "species": [
+        {
+          "smiles": "C1CCOC1",
+          "name": "THF",
+          "proposed_by": [
+            "ASKCOS"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": -84.89,
+          "boiling_point_celsius": 69.36,
+          "state_at_step_temperature": "액체",
+          "degrees_below_boiling": 49.81
+        },
+        {
+          "smiles": "[NaH]",
+          "name": "수소화나트륨",
+          "proposed_by": [
+            "ASKCOS",
+            "Parrot"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": false,
+          "melting_point_celsius": null,
+          "boiling_point_celsius": null,
+          "state_at_step_temperature": null,
+          "degrees_below_boiling": null
+        },
+        {
+          "smiles": "CN(C)C=O",
+          "name": "DMF",
+          "proposed_by": [
+            "Parrot"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": -31.98,
+          "boiling_point_celsius": 117.42,
+          "state_at_step_temperature": "액체",
+          "degrees_below_boiling": 97.87
+        },
+        {
+          "smiles": "CC(C)C(=O)c1ccc(F)cc1",
+          "name": "4'-플루오로이소뷰티로페논",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 7.22,
+          "boiling_point_celsius": 212.96,
+          "state_at_step_temperature": "액체",
+          "degrees_below_boiling": 193.41
+        },
+        {
+          "smiles": "CCOC(=O)C(C)C(=O)OCC",
+          "name": "다이에틸 메틸말로네이트",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": -82.69,
+          "boiling_point_celsius": 174.44,
+          "state_at_step_temperature": "액체",
+          "degrees_below_boiling": 154.89
+        },
+        {
+          "smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+          "name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물",
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 62.73,
+          "boiling_point_celsius": 365.39,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 345.84
+        }
+      ]
+    },
+    {
+      "forward_step": 2,
+      "unique_reaction_id": "rxn-ce6ea061",
+      "supported_reaction_class": "monoester_hydrolysis",
+      "askcos_top_temperature_celsius": 39.04,
+      "species": [
+        {
+          "smiles": "CCO",
+          "name": "에탄올",
+          "proposed_by": [
+            "ASKCOS",
+            "Parrot"
+          ],
+          "roles": [
+            "부산물",
+            "용매·시약"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": -87.84,
+          "boiling_point_celsius": 65.11,
+          "state_at_step_temperature": "액체",
+          "degrees_below_boiling": 26.07
+        },
+        {
+          "smiles": "O",
+          "name": "물",
+          "proposed_by": [
+            "ASKCOS"
+          ],
+          "roles": [
+            "부산물",
+            "용매·시약"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": null,
+          "boiling_point_celsius": null,
+          "state_at_step_temperature": null,
+          "degrees_below_boiling": null
+        },
+        {
+          "smiles": "[OH][K]",
+          "name": "수산화칼륨",
+          "proposed_by": [
+            "ASKCOS",
+            "Parrot"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": false,
+          "melting_point_celsius": null,
+          "boiling_point_celsius": null,
+          "state_at_step_temperature": null,
+          "degrees_below_boiling": null
+        },
+        {
+          "smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+          "name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물",
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 62.73,
+          "boiling_point_celsius": 365.39,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 326.35
+        },
+        {
+          "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+          "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물",
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 152.83,
+          "boiling_point_celsius": 403.61,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 364.57
+        }
+      ]
+    },
+    {
+      "forward_step": 3,
+      "unique_reaction_id": "rxn-683b3dd0",
+      "supported_reaction_class": "aryl_ketone_deoxygenation",
+      "askcos_top_temperature_celsius": 42.6,
+      "species": [
+        {
+          "smiles": "CCO",
+          "name": "에탄올",
+          "proposed_by": [
+            "ASKCOS",
+            "Parrot"
+          ],
+          "roles": [
+            "부산물",
+            "용매·시약"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": -87.84,
+          "boiling_point_celsius": 65.11,
+          "state_at_step_temperature": "액체",
+          "degrees_below_boiling": 22.51
+        },
+        {
+          "smiles": "[H][H]",
+          "name": "수소 기체",
+          "proposed_by": [
+            "ASKCOS"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": false,
+          "melting_point_celsius": null,
+          "boiling_point_celsius": null,
+          "state_at_step_temperature": null,
+          "degrees_below_boiling": null
+        },
+        {
+          "smiles": "[Pd]",
+          "name": "팔라듐",
+          "proposed_by": [
+            "ASKCOS",
+            "Parrot"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": false,
+          "melting_point_celsius": null,
+          "boiling_point_celsius": null,
+          "state_at_step_temperature": null,
+          "degrees_below_boiling": null
+        },
+        {
+          "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+          "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물",
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 152.83,
+          "boiling_point_celsius": 403.61,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 361.01
+        },
+        {
+          "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+          "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물",
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 138.13,
+          "boiling_point_celsius": 380.95,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 338.35
+        }
+      ]
+    },
+    {
+      "forward_step": 4,
+      "unique_reaction_id": "rxn-b3aaebe2",
+      "supported_reaction_class": "decarboxylation_deesterification",
+      "askcos_top_temperature_celsius": 86.36,
+      "species": [
+        {
+          "smiles": "[OH][Na]",
+          "name": "수산화나트륨",
+          "proposed_by": [
+            "ASKCOS",
+            "Parrot"
+          ],
+          "roles": [
+            "용매·시약"
+          ],
+          "in_scope": false,
+          "melting_point_celsius": null,
+          "boiling_point_celsius": null,
+          "state_at_step_temperature": null,
+          "degrees_below_boiling": null
+        },
+        {
+          "smiles": "CCO",
+          "name": "에탄올",
+          "proposed_by": [
+            "Parrot"
+          ],
+          "roles": [
+            "부산물",
+            "용매·시약"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": -87.84,
+          "boiling_point_celsius": 65.11,
+          "state_at_step_temperature": "기체",
+          "degrees_below_boiling": -21.25
+        },
+        {
+          "smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+          "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "반응물",
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 138.13,
+          "boiling_point_celsius": 380.95,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 294.59
+        },
+        {
+          "smiles": "CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+          "name": "이부프로펜",
+          "proposed_by": [
+            "경로"
+          ],
+          "roles": [
+            "생성물"
+          ],
+          "in_scope": true,
+          "melting_point_celsius": 94.22,
+          "boiling_point_celsius": 323.11,
+          "state_at_step_temperature": "고체",
+          "degrees_below_boiling": 236.75
+        }
+      ]
+    }
+  ],
+  "concerns": [
+    {
+      "forward_step": 1,
+      "name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트 의 추정 녹는점은 62.73 °C 로 1단계 권장 온도 19.55 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    },
+    {
+      "forward_step": 2,
+      "name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트 의 추정 녹는점은 62.73 °C 로 2단계 권장 온도 39.04 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    },
+    {
+      "forward_step": 2,
+      "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산 의 추정 녹는점은 152.83 °C 로 2단계 권장 온도 39.04 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    },
+    {
+      "forward_step": 3,
+      "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산 의 추정 녹는점은 152.83 °C 로 3단계 권장 온도 42.6 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    },
+    {
+      "forward_step": 3,
+      "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산 의 추정 녹는점은 138.13 °C 로 3단계 권장 온도 42.6 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    },
+    {
+      "forward_step": 4,
+      "name": "에탄올",
+      "proposed_by": [
+        "Parrot"
+      ],
+      "kind": "끓음",
+      "severity": "높음",
+      "detail": "4단계 권장 온도 86.36 °C 는 에탄올 의 추정 끓는점 65.11 °C 보다 21.25 °C 높다. 이 용매는 Parrot 가 권했다. 온도는 ASKCOS 값이므로, 이 조합을 그대로 쓰려면 환류 장치를 달거나 온도를 끓는점 아래로 낮춰야 한다."
+    },
+    {
+      "forward_step": 4,
+      "name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산 의 추정 녹는점은 138.13 °C 로 4단계 권장 온도 86.36 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    },
+    {
+      "forward_step": 4,
+      "name": "이부프로펜",
+      "proposed_by": [
+        "경로"
+      ],
+      "kind": "순물질로는 고체",
+      "severity": "낮음",
+      "detail": "이부프로펜 의 추정 녹는점은 94.22 °C 로 4단계 권장 온도 86.36 °C 보다 높다. 순수한 상태로는 그 온도에서 고체라는 뜻이다. 반응은 용매에 녹여 하므로 이것만으로 막히지는 않지만, 이 온도에서 녹을 만큼 용해도가 있는지 확인해야 한다."
+    }
+  ]
+}

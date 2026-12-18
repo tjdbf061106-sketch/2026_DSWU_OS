@@ -1,0 +1,198 @@
+{
+  "geometry_source": "run_mopac.py 가 PM7 로 최적화해 저장한 구조",
+  "method": {
+    "buried_volume": "반지름 3.5 Å 공, 격자 간격 0.1 Å, Bondi 반데르발스 반지름. 중심 원자 자신은 세지 않는다.",
+    "sasa": "RDKit rdFreeSASA, 탐침 반지름 1.4 Å",
+    "neighbours": "중심 원자에서 4.0 Å 안의 무거운 원자"
+  },
+  "comparison": {
+    "most_hindered_electrophile_step": 2,
+    "most_hindered_buried_volume_percent": 60.78,
+    "least_hindered_electrophile_step": 1,
+    "least_hindered_buried_volume_percent": 39.88
+  },
+  "limitations": "바닥 상태의 반응물 한 형태만 본 값이다. 전이 상태, 촉매 표면, 용매는 포함하지 않았으므로 반응 속도를 예측하지 않는다.",
+  "sites": [
+    {
+      "forward_step": 1,
+      "unique_reaction_id": "rxn-94233898",
+      "role": "친전자체",
+      "species_name": "4'-플루오로이소뷰티로페논",
+      "species_smiles": "CC(C)C(=O)c1ccc(F)cc1",
+      "smarts": "[c](F)",
+      "site_description": "플루오린이 붙은 방향족 탄소. 말로네이트 음이온이 이 자리를 공격하고 플루오린이 떨어진다.",
+      "structure_file": "raw/mopac/sp06.sdf",
+      "matches": 1,
+      "buried_volume_percent": 39.88,
+      "atom_sasa_square_angstrom": 5.901,
+      "heavy_atoms_within_4_angstrom": 6,
+      "non_bonded_heavy_atoms_within_4_angstrom": 3,
+      "per_match": [
+        {
+          "atom_index": 8,
+          "element": "C",
+          "buried_volume_percent": 39.88,
+          "grid_points_in_sphere": 179372,
+          "grid_spacing_angstrom": 0.1,
+          "sphere_radius_angstrom": 3.5,
+          "sphere_volume_cubic_angstrom": 179.59,
+          "buried_volume_cubic_angstrom": 71.63,
+          "atom_sasa_square_angstrom": 5.901,
+          "molecule_sasa_square_angstrom": 226.63,
+          "probe_radius_angstrom": 1.4,
+          "heavy_atoms_within_cutoff": 6,
+          "non_bonded_heavy_atoms_within_cutoff": 3,
+          "cutoff_angstrom": 4.0
+        }
+      ]
+    },
+    {
+      "forward_step": 1,
+      "unique_reaction_id": "rxn-94233898",
+      "role": "친핵체",
+      "species_name": "다이에틸 메틸말로네이트",
+      "species_smiles": "CCOC(=O)C(C)C(=O)OCC",
+      "smarts": "[CX4H1]([CX3]=O)[CX3]=O",
+      "site_description": "두 에스터 사이의 산성 탄소. 염기로 수소를 떼면 이 자리가 음이온이 되어 공격한다. 이미 메틸이 붙어 있어 공격 뒤에는 사차 탄소가 된다.",
+      "structure_file": "raw/mopac/sp13.sdf",
+      "matches": 1,
+      "buried_volume_percent": 51.45,
+      "atom_sasa_square_angstrom": 1.001,
+      "heavy_atoms_within_4_angstrom": 9,
+      "non_bonded_heavy_atoms_within_4_angstrom": 6,
+      "per_match": [
+        {
+          "atom_index": 5,
+          "element": "C",
+          "buried_volume_percent": 51.45,
+          "grid_points_in_sphere": 179372,
+          "grid_spacing_angstrom": 0.1,
+          "sphere_radius_angstrom": 3.5,
+          "sphere_volume_cubic_angstrom": 179.59,
+          "buried_volume_cubic_angstrom": 92.39,
+          "atom_sasa_square_angstrom": 1.001,
+          "molecule_sasa_square_angstrom": 267.43,
+          "probe_radius_angstrom": 1.4,
+          "heavy_atoms_within_cutoff": 9,
+          "non_bonded_heavy_atoms_within_cutoff": 6,
+          "cutoff_angstrom": 4.0
+        }
+      ]
+    },
+    {
+      "forward_step": 2,
+      "unique_reaction_id": "rxn-ce6ea061",
+      "role": "친전자체",
+      "species_name": "다이에틸 2-메틸-2-[4-(2-메틸프로판오일)페닐]말로네이트",
+      "species_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+      "smarts": "[CX3](=O)[OX2][CX4H2]",
+      "site_description": "에틸 에스터의 카르보닐 탄소. 수산화 이온이 이 자리를 공격해 가수분해가 일어난다. 두 에스터가 같은 사차 탄소에 붙어 있어 서로 대등하므로 두 자리가 모두 맞는다.",
+      "structure_file": "raw/mopac/sp12.sdf",
+      "matches": 2,
+      "buried_volume_percent": 60.78,
+      "atom_sasa_square_angstrom": 5.156,
+      "heavy_atoms_within_4_angstrom": 12,
+      "non_bonded_heavy_atoms_within_4_angstrom": 9,
+      "per_match": [
+        {
+          "atom_index": 3,
+          "element": "C",
+          "buried_volume_percent": 61.48,
+          "grid_points_in_sphere": 179372,
+          "grid_spacing_angstrom": 0.1,
+          "sphere_radius_angstrom": 3.5,
+          "sphere_volume_cubic_angstrom": 179.59,
+          "buried_volume_cubic_angstrom": 110.41,
+          "atom_sasa_square_angstrom": 5.014,
+          "molecule_sasa_square_angstrom": 450.43,
+          "probe_radius_angstrom": 1.4,
+          "heavy_atoms_within_cutoff": 12,
+          "non_bonded_heavy_atoms_within_cutoff": 9,
+          "cutoff_angstrom": 4.0
+        },
+        {
+          "atom_index": 7,
+          "element": "C",
+          "buried_volume_percent": 60.09,
+          "grid_points_in_sphere": 179372,
+          "grid_spacing_angstrom": 0.1,
+          "sphere_radius_angstrom": 3.5,
+          "sphere_volume_cubic_angstrom": 179.59,
+          "buried_volume_cubic_angstrom": 107.92,
+          "atom_sasa_square_angstrom": 5.298,
+          "molecule_sasa_square_angstrom": 450.43,
+          "probe_radius_angstrom": 1.4,
+          "heavy_atoms_within_cutoff": 12,
+          "non_bonded_heavy_atoms_within_cutoff": 9,
+          "cutoff_angstrom": 4.0
+        }
+      ]
+    },
+    {
+      "forward_step": 3,
+      "unique_reaction_id": "rxn-683b3dd0",
+      "role": "친전자체",
+      "species_name": "3-에톡시-2-메틸-2-[4-(2-메틸프로판오일)페닐]-3-옥소프로판산",
+      "species_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+      "smarts": "[CX3](=O)([cX3])[CX4]",
+      "site_description": "아릴 케톤의 카르보닐 탄소. 팔라듐 표면에서 수소가 이 자리에 붙어 메틸렌으로 환원된다. 촉매 표면 반응이므로 이 자리가 표면에 닿을 수 있는지가 중요하다.",
+      "structure_file": "raw/mopac/sp10.sdf",
+      "matches": 1,
+      "buried_volume_percent": 55.01,
+      "atom_sasa_square_angstrom": 5.514,
+      "heavy_atoms_within_4_angstrom": 9,
+      "non_bonded_heavy_atoms_within_4_angstrom": 6,
+      "per_match": [
+        {
+          "atom_index": 14,
+          "element": "C",
+          "buried_volume_percent": 55.01,
+          "grid_points_in_sphere": 179372,
+          "grid_spacing_angstrom": 0.1,
+          "sphere_radius_angstrom": 3.5,
+          "sphere_volume_cubic_angstrom": 179.59,
+          "buried_volume_cubic_angstrom": 98.79,
+          "atom_sasa_square_angstrom": 5.514,
+          "molecule_sasa_square_angstrom": 397.0,
+          "probe_radius_angstrom": 1.4,
+          "heavy_atoms_within_cutoff": 9,
+          "non_bonded_heavy_atoms_within_cutoff": 6,
+          "cutoff_angstrom": 4.0
+        }
+      ]
+    },
+    {
+      "forward_step": 4,
+      "unique_reaction_id": "rxn-b3aaebe2",
+      "role": "친전자체",
+      "species_name": "3-에톡시-2-메틸-2-[4-(2-메틸프로필)페닐]-3-옥소프로판산",
+      "species_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+      "smarts": "[CX3](=O)[OX2][CX4H2]",
+      "site_description": "마지막으로 남은 에틸 에스터의 카르보닐 탄소. 이 자리가 가수분해된 뒤 이중 카르복실산에서 이산화탄소가 빠진다.",
+      "structure_file": "raw/mopac/sp11.sdf",
+      "matches": 1,
+      "buried_volume_percent": 59.79,
+      "atom_sasa_square_angstrom": 5.38,
+      "heavy_atoms_within_4_angstrom": 12,
+      "non_bonded_heavy_atoms_within_4_angstrom": 9,
+      "per_match": [
+        {
+          "atom_index": 3,
+          "element": "C",
+          "buried_volume_percent": 59.79,
+          "grid_points_in_sphere": 179372,
+          "grid_spacing_angstrom": 0.1,
+          "sphere_radius_angstrom": 3.5,
+          "sphere_volume_cubic_angstrom": 179.59,
+          "buried_volume_cubic_angstrom": 107.38,
+          "atom_sasa_square_angstrom": 5.38,
+          "molecule_sasa_square_angstrom": 401.86,
+          "probe_radius_angstrom": 1.4,
+          "heavy_atoms_within_cutoff": 12,
+          "non_bonded_heavy_atoms_within_cutoff": 9,
+          "cutoff_angstrom": 4.0
+        }
+      ]
+    }
+  ]
+}
