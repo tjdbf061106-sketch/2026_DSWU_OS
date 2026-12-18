@@ -100,10 +100,21 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
     `.venv/Scripts/python.exe skill/scripts/collect_extra.py --results-dir results/<이름>`
 14. **보고서 작성** Solar Pro 4로만 쓴다.
     `.venv/Scripts/python.exe skill/scripts/generate_report.py --dir results/<이름> --out results/<이름>/report`
-15. **점검과 변환**
+15. **하네스 비교(선택)** 같은 `SKILL.md`와 같은 근거를 다른 하네스에 주고 보고서를 만들게 한 뒤
+    `.venv/Scripts/python.exe skill/scripts/compare_harnesses.py --a <A>/report.md --a-label <이름> --b <B>/report.md --b-label <이름> --out results/<이름>/raw/harness_comparison.json`
+    문장이 글자까지 같을 필요는 없다. 절 제목, 수치, 그림, 표 캡션이 같으면 재현된 것으로 본다.
+    비교할 때는 결과 폴더를 복사해서 쓰고 원래 폴더를 건드리지 않는다.
+16. **점검과 변환**
     `.venv/Scripts/python.exe skill/scripts/check_numbers.py --report results/<이름>/report/report.md --dir results/<이름>`
     근거를 찾지 못한 수치가 0이 될 때까지 10번을 다시 한다. 그 뒤
     `.venv/Scripts/python.exe skill/scripts/md_to_docx.py results/<이름>/report/report.md results/<이름>/report/report.docx`
+    쪽수는 Word 로 센다. `python -c "import pymupdf; pymupdf.open('report.docx').page_count"` 처럼
+    DOCX 를 PDF 처럼 열어 세면 안 된다. DOCX 는 쪽 나눔을 담고 있지 않아 실제와 다른 수가 나온다.
+    실제로 다른 하네스가 이 방법으로 18쪽짜리 보고서를 39쪽으로 읽고 고치려 든 적이 있다.
+    `powershell -Command "$w=New-Object -ComObject Word.Application; $w.Visible=$false;
+    $d=$w.Documents.Open('<절대경로>\report.docx',$false,$true); $d.Repaginate();
+    $d.ComputeStatistics(2); $d.Close($false); $w.Quit()"`
+    같은 호출로 쪽수를 얻고, 이어서 `$d.ExportAsFixedFormat('<절대경로>\report.pdf',17)` 로 PDF 를 만든다.
     쪽수가 20 이하인지 확인한다.
 
 # 사용하는 모델

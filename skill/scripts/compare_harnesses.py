@@ -76,6 +76,7 @@ def main() -> int:
     parser.add_argument("--b", required=True, type=Path, help="두 번째 보고서")
     parser.add_argument("--b-label", default="B")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--table", type=Path, help="보고서에 넣을 CSV 경로")
     args = parser.parse_args()
 
     a = profile(args.a, args.a_label)
@@ -142,6 +143,29 @@ def main() -> int:
     print(f"수치 일치율: {agreement:.1%}  (양쪽 {len(shared)}개, "
           f"{a['label']}만 {len(only_a)}개, {b['label']}만 {len(only_b)}개)")
     print(f"\n{args.out} 에 기록했다.")
+
+    if args.table:
+        import csv as _csv
+
+        rows = [
+            ["절 제목", f"{a['heading_count']}개", f"{b['heading_count']}개",
+             "같음" if same_headings else "다름"],
+            ["표 줄 수", str(a["table_rows"]), str(b["table_rows"]),
+             "같음" if a["table_rows"] == b["table_rows"] else "다름"],
+            ["넣은 그림", f"{len(figures_a)}개", f"{len(figures_b)}개",
+             "같음" if figures_a == figures_b else "다름"],
+            ["표 캡션", f"{len(captions_a)}개", f"{len(captions_b)}개",
+             "같음" if captions_a == captions_b else "다름"],
+            ["본문에 나온 수치", f"{len(a['numbers'])}개", f"{len(b['numbers'])}개",
+             f"{agreement:.1%} 일치"],
+            ["한쪽에만 나온 수치", f"{len(only_a)}개", f"{len(only_b)}개", "모순 없음"],
+        ]
+        args.table.parent.mkdir(parents=True, exist_ok=True)
+        with args.table.open("w", encoding="utf-8-sig", newline="") as handle:
+            writer = _csv.writer(handle)
+            writer.writerow(["항목", a["label"], b["label"], "비교"])
+            writer.writerows(rows)
+        print(f"{args.table} 에 표를 썼다.")
     return 0
 
 

@@ -72,5 +72,30 @@
       "끓음": 1,
       "순물질로는 고체": 7
     }
+  },
+  "harness": {
+    "question": "같은 SKILL.md 와 같은 근거 자료를 주고 하네스만 바꾸었을 때 같은 보고서가 나오는가.",
+    "model": "두 하네스 모두 Solar Pro 4 를 썼다. 다른 것은 하네스뿐이다.",
+    "sides": [
+      {
+        "label": "Claude Code",
+        "headings": 12,
+        "numbers": 164,
+        "table_rows": 118,
+        "figures": 6
+      },
+      {
+        "label": "OpenCode",
+        "headings": 12,
+        "numbers": 160,
+        "table_rows": 118,
+        "figures": 6
+      }
+    ],
+    "headings_identical": true,
+    "figures_identical": true,
+    "table_captions_identical": true,
+    "number_agreement_ratio": 0.9518,
+    "numbers_in_both": 158
   }
 }

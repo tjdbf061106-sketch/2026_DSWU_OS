@@ -255,6 +255,29 @@ def main() -> int:
             },
         },
     }
+    harness_path = raw / "harness_comparison.json"
+    if harness_path.exists():
+        harness = json.loads(harness_path.read_text(encoding="utf-8"))
+        digest["harness"] = {
+            "question": harness["question"],
+            "model": harness["model"],
+            "sides": [
+                {
+                    "label": side["label"],
+                    "headings": side["heading_count"],
+                    "numbers": side["number_count"],
+                    "table_rows": side["table_rows"],
+                    "figures": len(side["figures"]),
+                }
+                for side in harness["harnesses"]
+            ],
+            "headings_identical": harness["headings"]["identical"],
+            "figures_identical": harness["figures"]["identical"],
+            "table_captions_identical": harness["table_captions"]["identical"],
+            "number_agreement_ratio": harness["numbers"]["agreement_ratio"],
+            "numbers_in_both": harness["numbers"]["in_both"],
+        }
+
     digest_path = results_dir / "extra_summary.json"
     digest_path.write_text(
         json.dumps(digest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"

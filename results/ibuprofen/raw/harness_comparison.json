@@ -1,0 +1,159 @@
+{
+  "question": "같은 SKILL.md 와 같은 근거 자료를 주고 하네스만 바꾸었을 때 같은 보고서가 나오는가.",
+  "model": "두 하네스 모두 Solar Pro 4 를 썼다. 다른 것은 하네스뿐이다.",
+  "harnesses": [
+    {
+      "label": "Claude Code",
+      "path": "results/ibuprofen/report/report.md",
+      "characters": 16303,
+      "headings": [
+        "요약",
+        "1. 선택한 물질과 이유",
+        "2. 합성 경로",
+        "3. 두 번째 경로 모델과의 비교",
+        "4. 합성 조건",
+        "5. 산출율(수율)",
+        "6. 합성 실험에 대한 결론",
+        "7. 모델의 성능과 한계",
+        "8. 사용한 모델과 설정",
+        "9. 추가 분석 1 — 양자화학 계산으로 본 단계별 열역학",
+        "10. 추가 분석 2 — 3차원 구조로 본 반응 자리의 접근성",
+        "11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태"
+      ],
+      "heading_count": 12,
+      "figures": [
+        {
+          "caption": "그림 1. AiZynthFinder가 채택한 정방향 합성 경로",
+          "file": "figures/fig1_route.png"
+        },
+        {
+          "caption": "그림 2. 단계별 1순위 조건 성분의 구조",
+          "file": "figures/fig2_conditions.png"
+        },
+        {
+          "caption": "그림 3. Yield-BERT의 학습 범위 안 대조군",
+          "file": "figures/fig3_yieldbert.png"
+        },
+        {
+          "caption": "그림 5. 단계별 반응 엔탈피",
+          "file": "figures/fig5_enthalpy.png"
+        },
+        {
+          "caption": "그림 4. 반응 자리의 3차원 공간 채움 구조",
+          "file": "figures/fig4_cpk.png"
+        },
+        {
+          "caption": "그림 6. 반응 자리의 묻힌 부피 비율",
+          "file": "figures/fig6_buried.png"
+        }
+      ],
+      "table_captions": [
+        "표 1 단계별 반응",
+        "표 2 SynthEx가 제안한 경로",
+        "표 3 단계별 조건 후보 상위 3개",
+        "표 4 단계별 수율 모델 출력",
+        "표 5 단계별 권장 조건과 수율 보고 가능 여부",
+        "표 6 모델 검증 결과",
+        "표 7 사용한 모델",
+        "표 8 PM7 생성 엔탈피와 실험값 비교",
+        "표 9 단계별 반응 엔탈피",
+        "표 10 반응 자리의 입체 지표",
+        "표 11 단계 온도에서의 물질 상태"
+      ],
+      "table_rows": 118,
+      "number_count": 164
+    },
+    {
+      "label": "OpenCode",
+      "path": "C:/Users/UserK/AppData/Local/Temp/claude/s/703836296006/scratchpad/harness_opencode/results/ibuprofen/report/report.md",
+      "characters": 16210,
+      "headings": [
+        "요약",
+        "1. 선택한 물질과 이유",
+        "2. 합성 경로",
+        "3. 두 번째 경로 모델과의 비교",
+        "4. 합성 조건",
+        "5. 산출율(수율)",
+        "6. 합성 실험에 대한 결론",
+        "7. 모델의 성능과 한계",
+        "8. 사용한 모델과 설정",
+        "9. 추가 분석 1 — 양자화학 계산으로 본 단계별 열역학",
+        "10. 추가 분석 2 — 3차원 구조로 본 반응 자리의 접근성",
+        "11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태"
+      ],
+      "heading_count": 12,
+      "figures": [
+        {
+          "caption": "그림 1. AiZynthFinder가 채택한 정방향 합성 경로",
+          "file": "figures/fig1_route.png"
+        },
+        {
+          "caption": "그림 2. 단계별 1순위 조건 성분의 구조",
+          "file": "figures/fig2_conditions.png"
+        },
+        {
+          "caption": "그림 3. Yield-BERT의 학습 범위 안 대조군",
+          "file": "figures/fig3_yieldbert.png"
+        },
+        {
+          "caption": "그림 5. 단계별 반응 엔탈피",
+          "file": "figures/fig5_enthalpy.png"
+        },
+        {
+          "caption": "그림 4. 반응 자리의 3차원 공간 채움 구조",
+          "file": "figures/fig4_cpk.png"
+        },
+        {
+          "caption": "그림 6. 반응 자리의 묻힌 부피 비율",
+          "file": "figures/fig6_buried.png"
+        }
+      ],
+      "table_captions": [
+        "표 1 단계별 반응",
+        "표 2 SynthEx가 제안한 경로",
+        "표 3 단계별 조건 후보 상위 3개",
+        "표 4 단계별 수율 모델 출력",
+        "표 5 단계별 권장 조건과 수율 보고 가능 여부",
+        "표 6 모델 검증 결과",
+        "표 7 사용한 모델",
+        "표 8 PM7 생성 엔탈피와 실험값 비교",
+        "표 9 단계별 반응 엔탈피",
+        "표 10 반응 자리의 입체 지표",
+        "표 11 단계 온도에서의 물질 상태"
+      ],
+      "table_rows": 118,
+      "number_count": 160
+    }
+  ],
+  "headings": {
+    "identical": true,
+    "only_in_Claude Code": [],
+    "only_in_OpenCode": []
+  },
+  "numbers": {
+    "in_both": 158,
+    "only_in_Claude Code": [
+      "0.0403",
+      "0.0413",
+      "0.045",
+      "4.11",
+      "5.55",
+      "9812"
+    ],
+    "only_in_OpenCode": [
+      "0.0809",
+      "20261217"
+    ],
+    "agreement_ratio": 0.9518
+  },
+  "figures": {
+    "identical": true,
+    "only_in_Claude Code": [],
+    "only_in_OpenCode": []
+  },
+  "table_captions": {
+    "identical": true,
+    "only_in_Claude Code": [],
+    "only_in_OpenCode": []
+  }
+}

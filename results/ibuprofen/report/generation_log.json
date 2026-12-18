@@ -8,11 +8,11 @@
       "key": "summary",
       "brief_sha256": "05e8024950eeb10bfc6df17d82cf5c78191b7efd4428b36462e4a00aee4e23e2",
       "evidence_sha256": "47d8866af129ecb34c69e0dc9b84a040feb616fb8baf10aa402ebe1644b66d12",
-      "characters": 356,
+      "characters": 277,
       "usage": {
-        "completion_tokens": 167,
+        "completion_tokens": 120,
         "prompt_tokens": 1639,
-        "total_tokens": 1806,
+        "total_tokens": 1759,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -28,17 +28,17 @@
           "text_tokens": null
         }
       },
-      "elapsed_seconds": 2.06
+      "elapsed_seconds": 1.51
     },
     {
       "key": "s1",
       "brief_sha256": "f7d0b6c1b76feef13e88ca52e2416fd6e830e75294f3c972552334949149a150",
       "evidence_sha256": "0c64662da472d6bd1af8ed9a00a3bc0cb6b1743d1845b67a008270fc336f6cab",
-      "characters": 182,
+      "characters": 444,
       "usage": {
-        "completion_tokens": 79,
+        "completion_tokens": 202,
         "prompt_tokens": 1581,
-        "total_tokens": 1660,
+        "total_tokens": 1783,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -54,199 +54,17 @@
           "text_tokens": null
         }
       },
-      "elapsed_seconds": 0.81
+      "elapsed_seconds": 1.37
     },
     {
       "key": "s2",
       "brief_sha256": "25cf852d096f5f58b4c27203797dcf1eeffcf3b719cb6deee32dc566a8e970ca",
       "evidence_sha256": "523fc8b0513f8f7cdb31f099f25f2a376303e3e9c92c3aeb53eeb2712f77b521",
-      "characters": 1597,
+      "characters": 1610,
       "usage": {
-        "completion_tokens": 824,
+        "completion_tokens": 832,
         "prompt_tokens": 3137,
-        "total_tokens": 3961,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 3.51
-    },
-    {
-      "key": "s3",
-      "brief_sha256": "1a0554ae5b9a3eb0047e171c2d1f15f94f4af2ea4b7b6fc891e34bc14ceaa92d",
-      "evidence_sha256": "0c41e7cfa0f73abafea82f77a6b14d6d82317f325ea56dfaba1eec0e281c674f",
-      "characters": 964,
-      "usage": {
-        "completion_tokens": 437,
-        "prompt_tokens": 3534,
-        "total_tokens": 3971,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 3.18
-    },
-    {
-      "key": "s4",
-      "brief_sha256": "96b685b65797b7bfcd9e938243c8bcd3e73c0cd194bcd92e70dccfea873ae2d7",
-      "evidence_sha256": "11311e6394ace626c5372775090b520d449ffc9a5935498761945ef14506c903",
-      "characters": 2146,
-      "usage": {
-        "completion_tokens": 1141,
-        "prompt_tokens": 2901,
-        "total_tokens": 4042,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 3.59
-    },
-    {
-      "key": "s5",
-      "brief_sha256": "db1073e1c5f451bb2f968e76d52babaf3d10f24c4120dd79bc7b5fa69322851e",
-      "evidence_sha256": "e504121a7636e89f166050a4440465359664be247892bd28956a50cfb67c0835",
-      "characters": 1042,
-      "usage": {
-        "completion_tokens": 470,
-        "prompt_tokens": 1698,
-        "total_tokens": 2168,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 2.74
-    },
-    {
-      "key": "s6",
-      "brief_sha256": "961fcfe226ce1b499db171d02fe1380b688d2998f1829fa32a0f3bb33e9aad01",
-      "evidence_sha256": "f6c276948291b5eccd9fb5b870ecb6b9b636d2981cf9e9cd521fb58068549dbd",
-      "characters": 728,
-      "usage": {
-        "completion_tokens": 306,
-        "prompt_tokens": 2787,
-        "total_tokens": 3093,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 3.22
-    },
-    {
-      "key": "s7",
-      "brief_sha256": "6dcd4425ea5218325429f8ad3b1017fdd8c26e66b53b85ec40368a3db924c24d",
-      "evidence_sha256": "5a4503324800a42298d2b3d2c7b2bf5d76f6b38d46fa509f7ab817024d4072d5",
-      "characters": 1564,
-      "usage": {
-        "completion_tokens": 675,
-        "prompt_tokens": 2035,
-        "total_tokens": 2710,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 2.95
-    },
-    {
-      "key": "s8",
-      "brief_sha256": "3f8103fc03b4d8e4238ff139b3298668f3e7f7d5f1747c70e035c34d677c24b7",
-      "evidence_sha256": "5d602ea678979a022a23ecfff60c47aede248b21c4a4a31a6aec6db9a313f1fb",
-      "characters": 2253,
-      "usage": {
-        "completion_tokens": 962,
-        "prompt_tokens": 2824,
-        "total_tokens": 3786,
-        "completion_tokens_details": {
-          "accepted_prediction_tokens": 0,
-          "audio_tokens": 0,
-          "reasoning_tokens": 0,
-          "rejected_prediction_tokens": 0,
-          "text_tokens": null
-        },
-        "prompt_tokens_details": {
-          "audio_tokens": 0,
-          "cache_write_tokens": null,
-          "cached_tokens": 0,
-          "image_tokens": null,
-          "text_tokens": null
-        }
-      },
-      "elapsed_seconds": 4.84
-    },
-    {
-      "key": "s9",
-      "brief_sha256": "6959d2b3bde261814db43205d3cf5cfcfdcdf07dad8fba0bad5f66ca8287eb11",
-      "evidence_sha256": "1c5918528390bdd3ecb09d8c76c0f59abd5b1e543dfef4ce3c93fb6823f5be06",
-      "characters": 2146,
-      "usage": {
-        "completion_tokens": 1149,
-        "prompt_tokens": 2345,
-        "total_tokens": 3494,
+        "total_tokens": 3969,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -262,7 +80,189 @@
           "text_tokens": null
         }
       },
-      "elapsed_seconds": 3.44
+      "elapsed_seconds": 3.01
+    },
+    {
+      "key": "s3",
+      "brief_sha256": "1a0554ae5b9a3eb0047e171c2d1f15f94f4af2ea4b7b6fc891e34bc14ceaa92d",
+      "evidence_sha256": "0c41e7cfa0f73abafea82f77a6b14d6d82317f325ea56dfaba1eec0e281c674f",
+      "characters": 1020,
+      "usage": {
+        "completion_tokens": 448,
+        "prompt_tokens": 3534,
+        "total_tokens": 3982,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 2240,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 3.32
+    },
+    {
+      "key": "s4",
+      "brief_sha256": "96b685b65797b7bfcd9e938243c8bcd3e73c0cd194bcd92e70dccfea873ae2d7",
+      "evidence_sha256": "11311e6394ace626c5372775090b520d449ffc9a5935498761945ef14506c903",
+      "characters": 2131,
+      "usage": {
+        "completion_tokens": 1134,
+        "prompt_tokens": 2901,
+        "total_tokens": 4035,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 3.6
+    },
+    {
+      "key": "s5",
+      "brief_sha256": "db1073e1c5f451bb2f968e76d52babaf3d10f24c4120dd79bc7b5fa69322851e",
+      "evidence_sha256": "e504121a7636e89f166050a4440465359664be247892bd28956a50cfb67c0835",
+      "characters": 955,
+      "usage": {
+        "completion_tokens": 458,
+        "prompt_tokens": 1698,
+        "total_tokens": 2156,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 2.59
+    },
+    {
+      "key": "s6",
+      "brief_sha256": "961fcfe226ce1b499db171d02fe1380b688d2998f1829fa32a0f3bb33e9aad01",
+      "evidence_sha256": "f6c276948291b5eccd9fb5b870ecb6b9b636d2981cf9e9cd521fb58068549dbd",
+      "characters": 731,
+      "usage": {
+        "completion_tokens": 341,
+        "prompt_tokens": 2787,
+        "total_tokens": 3128,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1120,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 2.98
+    },
+    {
+      "key": "s7",
+      "brief_sha256": "6dcd4425ea5218325429f8ad3b1017fdd8c26e66b53b85ec40368a3db924c24d",
+      "evidence_sha256": "5a4503324800a42298d2b3d2c7b2bf5d76f6b38d46fa509f7ab817024d4072d5",
+      "characters": 1534,
+      "usage": {
+        "completion_tokens": 663,
+        "prompt_tokens": 2035,
+        "total_tokens": 2698,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 3.04
+    },
+    {
+      "key": "s8",
+      "brief_sha256": "3f8103fc03b4d8e4238ff139b3298668f3e7f7d5f1747c70e035c34d677c24b7",
+      "evidence_sha256": "5d602ea678979a022a23ecfff60c47aede248b21c4a4a31a6aec6db9a313f1fb",
+      "characters": 2731,
+      "usage": {
+        "completion_tokens": 1043,
+        "prompt_tokens": 2824,
+        "total_tokens": 3867,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 1120,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 5.17
+    },
+    {
+      "key": "s9",
+      "brief_sha256": "6959d2b3bde261814db43205d3cf5cfcfdcdf07dad8fba0bad5f66ca8287eb11",
+      "evidence_sha256": "1c5918528390bdd3ecb09d8c76c0f59abd5b1e543dfef4ce3c93fb6823f5be06",
+      "characters": 2170,
+      "usage": {
+        "completion_tokens": 1157,
+        "prompt_tokens": 2345,
+        "total_tokens": 3502,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 3.77
     },
     {
       "key": "s10",
@@ -288,17 +288,17 @@
           "text_tokens": null
         }
       },
-      "elapsed_seconds": 2.05
+      "elapsed_seconds": 2.94
     },
     {
       "key": "s11",
       "brief_sha256": "8228b90eb3fd06db44f587d2e7899070c859eb6dec84b61876cb97400cc4c5ae",
       "evidence_sha256": "9fe8a4033711709c6aceacdf86aa4608a250c40f7c85af07360d6ffb7fff1583",
-      "characters": 2315,
+      "characters": 2069,
       "usage": {
-        "completion_tokens": 1342,
+        "completion_tokens": 1164,
         "prompt_tokens": 2531,
-        "total_tokens": 3873,
+        "total_tokens": 3695,
         "completion_tokens_details": {
           "accepted_prediction_tokens": 0,
           "audio_tokens": 0,
@@ -314,7 +314,33 @@
           "text_tokens": null
         }
       },
-      "elapsed_seconds": 4.23
+      "elapsed_seconds": 3.86
+    },
+    {
+      "key": "s12",
+      "brief_sha256": "966c0dac620cf4a04067d3edd6e5d07e5a528404cd1f4d1a0746a8708696f832",
+      "evidence_sha256": "46973753b8e602f4ea9638cbfcc88e814db40dc8634f6bfa48799df270678272",
+      "characters": 849,
+      "usage": {
+        "completion_tokens": 380,
+        "prompt_tokens": 1714,
+        "total_tokens": 2094,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        }
+      },
+      "elapsed_seconds": 1.67
     }
   ]
 }
