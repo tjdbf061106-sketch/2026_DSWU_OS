@@ -1,0 +1,119 @@
+{
+  "model_family": "Yield-BERT (rxn_yields) USPTO 회귀 체크포인트",
+  "training_data": "Lowe USPTO 반응 집합에서 뽑은 수율 (저장소에 포함되지 않음)",
+  "why_this_checkpoint": "Buchwald-Hartwig 와 Suzuki 체크포인트는 특정 반응 부류로 학습되어 이 경로에 쓸 수 없다. USPTO 체크포인트는 반응 부류에 묶여 있지 않고, AiZynthFinder 가 USPTO 템플릿 정책으로 이 경로를 찾았으므로 입력이 같은 출처에서 나온다.",
+  "models": {
+    "uspto_gram_random_test_epochs_2_pretrained": {
+      "label": "USPTO gram scale, 무작위 분할",
+      "scale": "gram",
+      "checkpoint": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2",
+      "checkpoint_weights_sha256": "2931dab333037a120ec4ec4de9ea91a4cd27da5caf0173b16e8b224e1c982fbb",
+      "reported_r2": 0.11658362440393955,
+      "reported_r2_source": "체크포인트와 함께 배포된 eval_results.txt. 우리가 재현한 값이 아니다.",
+      "split": {
+        "train_batch_size": 16,
+        "optimizer_steps": 19762,
+        "epochs": 2,
+        "implied_train_rows": 158096
+      },
+      "inverse_transform": "clip(normalized * std + mean, 0, 100)",
+      "inverse_transform_mean": 73.232436,
+      "inverse_transform_std": 20.942848,
+      "inverse_transform_note": "nbs/02_uspto_data_exploration.ipynb 에 저장된 calc_yield.describe() 출력에서 읽은 전체 집합(197,619개) 통계다. 학습 split 자체의 통계가 아니다. 학습 split 은 전체의 80% 무작위 표본이므로 두 평균의 차이는 표준오차 수준이지만, 원자료가 배포되지 않아 정확한 값으로 확인하지는 못했다.",
+      "negative_control_checkpoint": "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained_randomized/checkpoint-19762-epoch-2",
+      "negative_control_r2": -0.0004296655970628116,
+      "steps": [
+        {
+          "forward_step": 1,
+          "reaction_smiles": "CC(C)C(=O)c1ccc(F)cc1.CCOC(=O)C(C)C(=O)OCC>>CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+          "normalized_output": -0.270256,
+          "predicted_yield_percent": 67.57,
+          "negative_control_percent": 73.04,
+          "difference_from_control_percentage_points": -5.47
+        },
+        {
+          "forward_step": 2,
+          "reaction_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+          "normalized_output": 0.226851,
+          "predicted_yield_percent": 77.98,
+          "negative_control_percent": 73.11,
+          "difference_from_control_percentage_points": 4.87
+        },
+        {
+          "forward_step": 3,
+          "reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+          "normalized_output": 0.138766,
+          "predicted_yield_percent": 76.14,
+          "negative_control_percent": 72.84,
+          "difference_from_control_percentage_points": 3.3
+        },
+        {
+          "forward_step": 4,
+          "reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+          "normalized_output": 0.32636,
+          "predicted_yield_percent": 80.07,
+          "negative_control_percent": 72.99,
+          "difference_from_control_percentage_points": 7.08
+        }
+      ]
+    },
+    "uspto_milligram_random_test_epochs_2_pretrained": {
+      "label": "USPTO milligram scale, 무작위 분할",
+      "scale": "milligram",
+      "checkpoint": "trained_models/uspto/uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2",
+      "checkpoint_weights_sha256": "09b0e7d29dfc6745c4b44dd818f8947dbe2ce83dd82dbf14f1bf65b2bab13f1f",
+      "reported_r2": 0.19451833224696147,
+      "reported_r2_source": "체크포인트와 함께 배포된 eval_results.txt. 우리가 재현한 값이 아니다.",
+      "split": {
+        "train_batch_size": 16,
+        "optimizer_steps": 30204,
+        "epochs": 2,
+        "implied_train_rows": 241632
+      },
+      "inverse_transform": "clip(normalized * std + mean, 0, 100)",
+      "inverse_transform_mean": 56.841559,
+      "inverse_transform_std": 26.64216,
+      "inverse_transform_note": "nbs/02_uspto_data_exploration.ipynb 에 저장된 calc_yield.describe() 출력에서 읽은 전체 집합(302,040개) 통계다. 학습 split 자체의 통계가 아니다. 학습 split 은 전체의 80% 무작위 표본이므로 두 평균의 차이는 표준오차 수준이지만, 원자료가 배포되지 않아 정확한 값으로 확인하지는 못했다.",
+      "negative_control_checkpoint": "trained_models/uspto/uspto_milligram_random_test_epochs_2_pretrained_randomized/checkpoint-30204-epoch-2",
+      "negative_control_r2": 0.0002041348917025676,
+      "steps": [
+        {
+          "forward_step": 1,
+          "reaction_smiles": "CC(C)C(=O)c1ccc(F)cc1.CCOC(=O)C(C)C(=O)OCC>>CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1",
+          "normalized_output": -0.625782,
+          "predicted_yield_percent": 40.17,
+          "negative_control_percent": 57.09,
+          "difference_from_control_percentage_points": -16.92
+        },
+        {
+          "forward_step": 2,
+          "reaction_smiles": "CCOC(=O)C(C)(C(=O)OCC)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1",
+          "normalized_output": 0.649717,
+          "predicted_yield_percent": 74.15,
+          "negative_control_percent": 57.03,
+          "difference_from_control_percentage_points": 17.12
+        },
+        {
+          "forward_step": 3,
+          "reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(C(=O)C(C)C)cc1>>CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1",
+          "normalized_output": 0.346883,
+          "predicted_yield_percent": 66.08,
+          "negative_control_percent": 57.01,
+          "difference_from_control_percentage_points": 9.07
+        },
+        {
+          "forward_step": 4,
+          "reaction_smiles": "CCOC(=O)C(C)(C(=O)O)c1ccc(CC(C)C)cc1>>CC(C)Cc1ccc(C(C)C(=O)O)cc1",
+          "normalized_output": 0.757239,
+          "predicted_yield_percent": 77.02,
+          "negative_control_percent": 57.01,
+          "difference_from_control_percentage_points": 20.01
+        }
+      ]
+    }
+  },
+  "versions": {
+    "python": "3.8.20",
+    "torch": "1.5.1+cpu"
+  }
+}

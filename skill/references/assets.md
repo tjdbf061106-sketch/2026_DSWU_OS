@@ -47,7 +47,7 @@ stock:
 
 | 경로 | 받는 방법 | 비고 |
 |---|---|---|
-| `_models/rxn_yields` | `git clone https://github.com/rxn4chemistry/rxn_yields` → 커밋 `d9e6b87` | 학습된 체크포인트가 저장소에 함께 들어 있다. 쓴 것은 `trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10` |
+| `_models/rxn_yields` | `git clone https://github.com/rxn4chemistry/rxn_yields` → 커밋 `d9e6b87` | 학습된 체크포인트가 저장소에 함께 들어 있다. **보고한 수율은 `trained_models/uspto` 에서 나온다** — `uspto_gram_random_test_epochs_2_pretrained` 와 `uspto_milligram_random_test_epochs_2_pretrained`, 그리고 음성 대조로 쓰는 두 `_randomized` 짝. `trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10` 도 함께 돌리지만 이 경로에는 적용 범위 밖이다. USPTO 수율 **원자료는 저장소에 없다**(`data/uspto/README.md` 가 Box 링크만 준다). 역변환에 쓰는 평균·표준편차는 `nbs/02_uspto_data_exploration.ipynb` 에 저장된 출력에서 읽는다 |
 | `_models/drfp` | `git clone https://github.com/reymond-group/drfp` → 커밋 `f3b7134` | 회귀기는 `data/az/az-2048-3-true.pkl.gz` 의 공식 분할 0번으로 직접 학습한다 |
 | `_models/Parrot` | `git clone https://github.com/wangxr0526/Parrot` → 커밋 `0fb2325` | 체크포인트 `outputs/Parrot_train_in_USPTO_Condition_enhance` 는 저장소 안내에 따로 받는다 |
 | `_models/context_recommender` | `git clone https://gitlab.com/mlpds_mit/askcosv2/context_recommender` → 커밋 `d3422bf` | 모델 자산은 저장소 안내를 따른다. Docker 는 쓰지 않았다 |

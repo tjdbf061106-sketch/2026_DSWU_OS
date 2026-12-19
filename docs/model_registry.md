@@ -16,6 +16,7 @@
 | 수율 | DRFP + RandomForest | 0.3.7 / `f3b7134` | ✅ | **적용 불가 판정** |
 | 양자화학 | MOPAC | 23.2.6 (PM7) | ✅ | NIST 실험값으로 검증 |
 | 물성 | EPI Suite | 4.11 (EPA CTS REST) | ✅ | 내려받은 판은 GUI 전용이라 REST 사용 |
+| 수율 | Yield-BERT USPTO | `trained_models/uspto` (gram·milligram 무작위 분할) | ✅ | 보고한 단계별 수율. 반응 부류에 묶이지 않아 이 경로에 적용 가능 |
 | 보고서 | Solar Pro 4 | `solar-pro-4-260806` | ✅ | 본문 전체를 단독 작성 |
 
 ## 경로

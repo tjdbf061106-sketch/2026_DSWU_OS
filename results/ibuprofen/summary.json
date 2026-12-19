@@ -586,9 +586,14 @@
         "drfp_tree_std_pp": 31.84,
         "applicable": {
           "yieldbert": false,
-          "drfp": false
+          "drfp": false,
+          "uspto": true
         },
-        "reported_yield_percent": null
+        "reported_yield_percent": 53.87,
+        "uspto_gram_percent": 67.57,
+        "uspto_milligram_percent": 40.17,
+        "uspto_randomized_control_percent": 57.09,
+        "reported_yield_source": "USPTO 체크포인트 gram·milligram 예측의 평균"
       },
       "rxn-ce6ea061": {
         "yieldbert_raw_percent": 32.29,
@@ -596,9 +601,14 @@
         "drfp_tree_std_pp": 29.66,
         "applicable": {
           "yieldbert": false,
-          "drfp": false
+          "drfp": false,
+          "uspto": true
         },
-        "reported_yield_percent": null
+        "reported_yield_percent": 76.06,
+        "uspto_gram_percent": 77.98,
+        "uspto_milligram_percent": 74.15,
+        "uspto_randomized_control_percent": 57.03,
+        "reported_yield_source": "USPTO 체크포인트 gram·milligram 예측의 평균"
       },
       "rxn-683b3dd0": {
         "yieldbert_raw_percent": 29.81,
@@ -606,9 +616,14 @@
         "drfp_tree_std_pp": 30.93,
         "applicable": {
           "yieldbert": false,
-          "drfp": false
+          "drfp": false,
+          "uspto": true
         },
-        "reported_yield_percent": null
+        "reported_yield_percent": 71.11,
+        "uspto_gram_percent": 76.14,
+        "uspto_milligram_percent": 66.08,
+        "uspto_randomized_control_percent": 57.01,
+        "reported_yield_source": "USPTO 체크포인트 gram·milligram 예측의 평균"
       },
       "rxn-b3aaebe2": {
         "yieldbert_raw_percent": 35.97,
@@ -616,9 +631,14 @@
         "drfp_tree_std_pp": 27.86,
         "applicable": {
           "yieldbert": false,
-          "drfp": false
+          "drfp": false,
+          "uspto": true
         },
-        "reported_yield_percent": null
+        "reported_yield_percent": 78.54,
+        "uspto_gram_percent": 80.07,
+        "uspto_milligram_percent": 77.02,
+        "uspto_randomized_control_percent": 57.01,
+        "reported_yield_source": "USPTO 체크포인트 gram·milligram 예측의 평균"
       }
     },
     "checks": {
@@ -662,7 +682,14 @@
       "yieldbert": "The installed checkpoint is a regression head trained on the Dreher-Doyle Buchwald-Hartwig C-N coupling screen, where every input carries the ligand, base and additive the model was trained to read. This route step is a different reaction class and its input carries no condition components, so the numeric output is an out-of-domain diagnostic and not a usable yield estimate.",
       "drfp": "The AstraZeneca regressor was fitted on reaction SMILES that carry the reactants, the solvent and the base. This route input carries only the precursors and the product, so its numeric output is an out-of-distribution diagnostic and not a usable yield estimate."
     },
-    "ranking_permitted": false
+    "ranking_permitted": false,
+    "overall_yield_percent": {
+      "uspto_gram": 32.12,
+      "uspto_milligram": 15.16,
+      "reported_mean_of_two": 22.88,
+      "randomized_control_milligram": 10.58
+    },
+    "reported_yield_basis": "USPTO 체크포인트는 반응 부류에 묶이지 않아 이 경로에 적용할 수 있다. Buchwald-Hartwig 체크포인트와 DRFP 회귀는 적용 범위 밖이라 원시 출력만 남긴다."
   },
   "models": {
     "aizynthfinder": {
@@ -757,7 +784,8 @@
       "checkpoint": "trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10",
       "training_reaction_class": "Buchwald-Hartwig coupling",
       "applicable_to_route_steps": false,
-      "executed": true
+      "executed": true,
+      "note": "Buchwald-Hartwig 체크포인트. 이 경로에는 적용 범위 밖이다."
     },
     "drfp": {
       "role": "수율",
@@ -767,6 +795,26 @@
       "regressor": "random forest (n_estimators=1000, random_state=42)",
       "training_data": "data/az/az-2048-3-true.pkl.gz, 공식 분할 0번",
       "applicable_to_route_steps": false,
+      "executed": true
+    },
+    "yield_bert_uspto": {
+      "role": "수율",
+      "repository": "https://github.com/rxn4chemistry/rxn_yields",
+      "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "checkpoints": [
+        "trained_models/uspto/uspto_gram_random_test_epochs_2_pretrained/checkpoint-19762-epoch-2",
+        "trained_models/uspto/uspto_milligram_random_test_epochs_2_pretrained/checkpoint-30204-epoch-2"
+      ],
+      "training_reaction_class": "USPTO (반응 부류에 묶이지 않음)",
+      "reported_r2": {
+        "gram": 0.11658362440393955,
+        "milligram": 0.19451833224696147
+      },
+      "randomized_control_r2": {
+        "gram": -0.0004296655970628116,
+        "milligram": 0.0002041348917025676
+      },
+      "applicable_to_route_steps": true,
       "executed": true
     }
   },

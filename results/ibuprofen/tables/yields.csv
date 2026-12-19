@@ -1,5 +1,5 @@
-﻿forward_step,id,yieldbert_raw_percent,drfp_raw_percent,drfp_tree_std_pp,yieldbert_applicable,drfp_applicable,reported_yield_percent
-1,rxn-94233898,23.80,39.47,31.84,False,False,
-2,rxn-ce6ea061,32.29,37.47,29.66,False,False,
-3,rxn-683b3dd0,29.81,41.70,30.93,False,False,
-4,rxn-b3aaebe2,35.97,28.82,27.86,False,False,
+forward_step,id,uspto_gram_percent,uspto_milligram_percent,uspto_control_milligram_percent,yieldbert_bh_raw_percent,drfp_raw_percent,drfp_tree_std_pp,yieldbert_bh_applicable,drfp_applicable,reported_yield_percent
+1,rxn-94233898,67.57,40.17,57.09,23.80,39.47,31.84,False,False,53.87
+2,rxn-ce6ea061,77.98,74.15,57.03,32.29,37.47,29.66,False,False,76.06
+3,rxn-683b3dd0,76.14,66.08,57.01,29.81,41.70,30.93,False,False,71.11
+4,rxn-b3aaebe2,80.07,77.02,57.01,35.97,28.82,27.86,False,False,78.54

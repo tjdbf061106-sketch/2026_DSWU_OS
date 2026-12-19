@@ -72,6 +72,10 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
    `.venv/Scripts/python.exe skill/scripts/run_parrot.py --raw-dir results/<이름>/raw --parrot-root _models/Parrot --python <parrot>/python.exe`
 5. **수율 예측**
    `<yieldbert>/python.exe skill/scripts/run_yieldbert.py --raw-dir results/<이름>/raw --repo _models/rxn_yields`
+   `<yieldbert>/python.exe skill/scripts/run_uspto_yield.py --raw-dir results/<이름>/raw --repo _models/rxn_yields`
+   **두 번째 명령을 빠뜨리지 않는다.** 첫 명령은 Buchwald–Hartwig 체크포인트만 쓰므로 그
+   반응 부류가 아닌 경로에서는 수율이 하나도 나오지 않는다. 같은 저장소의 USPTO 체크포인트는
+   반응 부류에 묶여 있지 않아 쓸 수 있다. 보고하는 수율은 두 번째 명령에서 나온다.
    `.venv/Scripts/python.exe skill/scripts/run_drfp.py --raw-dir results/<이름>/raw --repo _models/drfp`
 6. **두 번째 경로 모델**
    `PYTHONUTF8=1 GOOGLE_GEMINI_BASE_URL=<게이트웨이> GEMINI_API_KEY=$<키 변수> <synthex>/python.exe -m synthex.cli plan "<SMILES>" --config skill/references/synthex.manuscript.local.yml --output results/<이름>/synthex --target-id <이름>`
@@ -103,9 +107,14 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
     저자·연도·DOI 를 기억으로 쓰지 않는다. 확인하지 못한 항목은 지어내지 말고 저장소 주소와
     커밋으로만 적는다. 각 항목에 보고서의 어느 대목에 썼는지(`used_for`)를 함께 적는다.
 15. **보고서 작성** Solar Pro 4로만 쓴다. 호출 설정을 바꾸지 않는다.
-    `.venv/Scripts/python.exe skill/scripts/generate_report.py --dir results/<이름> --out results/<이름>/report`
+    ```
+    .venv/Scripts/python.exe skill/scripts/generate_report.py \
+        --dir results/<이름> --out results/<이름>/report \
+        --endpoint https://api.upstage.ai/v1/chat/completions --api-key-env UPSTAGE_API_KEY
+    ```
     이 명령이 쓰는 값이 곧 제출본을 만든 값이다. 아래 "Solar 호출 설정"을 읽고,
     바꿀 이유가 생기면 그 표부터 고친 뒤 보고서를 통째로 다시 만든다.
+    BAZE API Gateway 로 부르려면 두 인자를 빼면 된다(그쪽이 기본값이다).
 16. **하네스 비교(선택)** 같은 `SKILL.md`와 같은 근거를 다른 하네스에 주고 보고서를 만들게 한 뒤
     `.venv/Scripts/python.exe skill/scripts/compare_harnesses.py --a <A>/report.md --a-label <이름> --b <B>/report.md --b-label <이름> --out results/<이름>/raw/harness_comparison.json`
     문장이 글자까지 같을 필요는 없다. 절 제목, 수치, 그림, 표 캡션이 같으면 재현된 것으로 본다.
@@ -118,14 +127,24 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
     보고서 수치가 보고서에서 뽑아낸 목록과 일치하는 것만으로 통과한다.
     근거를 찾지 못한 수치가 0이 될 때까지 10번을 다시 한다. 그 뒤
     `.venv/Scripts/python.exe skill/scripts/md_to_docx.py results/<이름>/report/report.md results/<이름>/report/report.docx`
-    쪽수는 Word 로 센다. `python -c "import pymupdf; pymupdf.open('report.docx').page_count"` 처럼
-    DOCX 를 PDF 처럼 열어 세면 안 된다. DOCX 는 쪽 나눔을 담고 있지 않아 실제와 다른 수가 나온다.
-    실제로 다른 하네스가 이 방법으로 18쪽짜리 보고서를 39쪽으로 읽고 고치려 든 적이 있다.
-    `powershell -Command "$w=New-Object -ComObject Word.Application; $w.Visible=$false;
-    $d=$w.Documents.Open('<절대경로>\report.docx',$false,$true); $d.Repaginate();
-    $d.ComputeStatistics(2); $d.Close($false); $w.Quit()"`
-    같은 호출로 쪽수를 얻고, 이어서 `$d.ExportAsFixedFormat('<절대경로>\report.pdf',17)` 로 PDF 를 만든다.
-    쪽수가 20 이하인지 확인한다.
+    쪽수를 세고 PDF 를 내보내는 일은 아래 스크립트가 한 번에 한다. **직접 명령을 짜지 마라.**
+    ```
+    powershell -NoProfile -ExecutionPolicy Bypass -File skill/scripts/page_count.ps1 \
+        -Docx <절대경로>\report.docx -Pdf <절대경로>\report.pdf
+    ```
+    쪽수 한 줄만 찍는다. 그 값이 20 이하인지 확인한다. 경로는 반드시 절대경로로 준다.
+    `python -c "import pymupdf; pymupdf.open('report.docx').page_count"` 처럼 DOCX 를 PDF 처럼
+    열어 세면 안 된다. DOCX 는 쪽 나눔을 담고 있지 않아 실제와 다른 수가 나온다. 실제로 다른
+    하네스가 이 방법으로 18쪽짜리 보고서를 39쪽으로 읽고 고치려 든 적이 있다. 또 다른 실행에서는
+    같은 일을 PowerShell 한 줄로 직접 짜다 따옴표에서 거듭 막혀 쪽수를 끝내 확인하지 못했다.
+    스크립트를 쓰면 둘 다 일어나지 않는다.
+
+    **20쪽을 넘었으면** 보고서 문장을 직접 지우지 마라. 모델이 내는 분량은 실행마다 조금씩
+    달라서 같은 설정으로도 20쪽과 21쪽을 오간다. 넘쳤을 때는 다음 중 하나를 고치고 보고서를
+    처음부터 다시 생성한다. ① 길어진 절의 지시에 문단 수나 문장 수 상한을 적는다.
+    ② 표의 줄이나 열을 줄인다. 뺀 값은 본문이 근거 자료에서 읽어 쓰게 한다. CSV 는 그대로 둔다.
+    ③ 그림의 `{width=...}` 를 한 단계 줄인다. 고친 뒤에는 `check_numbers.py` 와 쪽수 검사를
+    모두 다시 한다.
 
 # 사용하는 모델
 
@@ -192,6 +211,26 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
   평균·표준편차로 역변환하고 0–100으로 자른다. 학습 범위 안 대조군을 함께 돌려 오차를 보고한다.
 - **Windows** simpletransformers가 멀티프로세싱으로 토큰화하므로 `__main__` 가드와
   `use_multiprocessing: False`가 둘 다 있어야 교착되지 않는다.
+
+## Yield-BERT USPTO 체크포인트
+
+- **입력** 정방향 반응 SMILES(전구체 >> 생성물). 조건 성분이 없어도 된다.
+- **출력** 저울(gram·milligram)마다 단계별 예측 수율, 그리고 무작위 대조 체크포인트의 예측
+- **왜 이것을 쓰나** `trained_models/uspto` 는 Lowe 의 USPTO 반응 수율로 학습해 특정 반응
+  부류에 묶여 있지 않다. AiZynthFinder 가 USPTO 템플릿 정책으로 경로를 찾으므로 입력이 같은
+  출처에서 나온다. Buchwald–Hartwig 와 Suzuki 체크포인트는 반응 부류가 맞을 때만 쓴다.
+- **역변환** 학습 때 수율을 (y − 평균) / 표준편차 로 정규화했다. USPTO 수율 원자료는 저장소에
+  없고(`data/uspto/README.md` 가 Box 링크만 준다) 대신 `nbs/02_uspto_data_exploration.ipynb`
+  에 저장된 `calc_yield.describe()` 출력에서 전체 집합 통계를 읽는다. gram 평균 73.232436 /
+  표준편차 20.942848, milligram 평균 56.841559 / 표준편차 26.642160. 학습 split 은 전체의
+  80% 무작위 표본이므로(체크포인트 스텝 수 ÷ 에포크 × 배치 크기로 확인) 차이는 표준오차
+  수준이지만, **원자료로 확인한 값이 아니라는 점을 결과에 적는다.**
+- **음성 대조** 같은 폴더의 `_randomized` 체크포인트를 같은 입력에 돌린다. 반응식을 뒤섞어
+  학습해 R² 가 0 언저리다. 진짜 모델과 출력이 비슷하면 그 예측에는 신호가 없다는 뜻이므로
+  수율로 쓰지 않는다.
+- **성능** 체크포인트마다 `eval_results.txt` 에 R² 가 들어 있다. 그대로 읽어 보고한다.
+  우리가 재현한 값이 아니다. 0.1~0.4 로 낮으므로 단일 값이 아니라 범위로 읽고, 단계를 곱한
+  전체 수율은 불확실성이 더 크다는 것을 함께 적는다.
 
 ## DRFP + 회귀 모델
 
@@ -287,6 +326,24 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
 `off` 는 "추론을 끈다"가 아니라 "필드를 보내지 않는다"는 뜻이다. 제출한 보고서의
 `generation_log.json` 을 보면 열네 절 전부 `reasoning_tokens` 가 0 이다. 이 보고서는
 추론 없이 만든 것이므로, 재현하려면 이 값을 `off` 로 두어야 한다.
+
+### 어느 엔드포인트로 부르나
+
+둘 다 같은 Solar Pro 4 를 부른다. 바뀌는 것은 경유 경로뿐이고 보고서 내용에는 영향이 없다.
+
+| 경로 | `--endpoint` | `--api-key-env` |
+| --- | --- | --- |
+| Upstage 직접 | `https://api.upstage.ai/v1/chat/completions` | `UPSTAGE_API_KEY` |
+| BAZE API Gateway | `https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions` | `BAZE_API_KEY` (기본값) |
+
+**제출한 보고서는 Upstage 직접 호출로 만들었다.** 게이트웨이로 먼저 만들었으나 이번 달
+크레딧이 소진돼(12,000 중 12,019.71 사용, 2027-01-01 갱신) 경로를 바꿨다. 게이트웨이는
+`/v1/gateway/models` 로 모델 한계를 알려 주지만 Upstage 직접 호출은 그 목록을 주지 않아
+`generation_log.json` 의 `model_limits` 가 `null` 로 남는다. 한계값은
+`results/<이름>/raw/model_settings.json` 에 적어 두었다.
+
+어느 쪽이든 **키는 환경 변수에만 둔다.** 명령줄이나 설정 파일이나 산출물에 키 값을 적지
+않는다.
 
 ### reasoning_effort 로 줄 수 있는 값
 

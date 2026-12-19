@@ -1,0 +1,36 @@
+{
+  "_note": "경로 전체 수율. 단계 예측을 단순히 곱한 값이며 불확실성은 누적된다.",
+  "steps": 4,
+  "overall_yield_percent": {
+    "uspto_gram": 32.12,
+    "uspto_milligram": 15.16,
+    "reported_mean_of_two": 22.88,
+    "randomized_control_milligram": 10.58
+  },
+  "uncertainty": {
+    "per_step_r2_gram": 0.11658362440393955,
+    "per_step_r2_milligram": 0.19451833224696147,
+    "randomized_control_r2_gram": -0.0004296655970628116,
+    "randomized_control_r2_milligram": 0.0002041348917025676,
+    "note": "단계마다 R² 가 0.12~0.20 이므로 네 단계를 곱한 값의 불확실성은 단계 하나보다 크다. 범위로 읽어야 하고 실험 수율로 받아들이면 안 된다."
+  },
+  "spread": {
+    "gram": {
+      "prediction_min": 67.57,
+      "prediction_max": 80.07,
+      "prediction_spread_pp": 12.5,
+      "control_min": 72.84,
+      "control_max": 73.11,
+      "control_spread_pp": 0.27
+    },
+    "milligram": {
+      "prediction_min": 40.17,
+      "prediction_max": 77.02,
+      "prediction_spread_pp": 36.85,
+      "control_min": 57.01,
+      "control_max": 57.09,
+      "control_spread_pp": 0.08
+    }
+  },
+  "spread_note": "무작위 대조는 입력이 달라져도 거의 같은 값을 내놓는다. 그 폭과 진짜 모델의 폭을 견주면 예측이 입력에 반응하는지 알 수 있다."
+}
