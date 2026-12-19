@@ -147,7 +147,7 @@ OpenCode는 `SKILL.md`만 읽고 보고서 생성·그림·검증·변환을 스
 |---|---|
 | [`skill/`](skill/README.md) | **제출용 Skill.** `SKILL.md`(16단계 절차), `scripts/`(20개), `references/`, `templates/` |
 | [`report/`](report/README.md) | **채점용 최종 보고서.** `final_report.docx` · `final_report.pdf` |
-| [`results/ibuprofen/`](results/ibuprofen/) | 실행 결과 전부 — 원본 모델 출력, 표, 그림, 생성 기록, 하네스 비교 |
+| [`results/ibuprofen/`](results/ibuprofen/README.md) | 실행 결과 전부 — 원본 모델 출력, 표, 그림, 생성 기록, 하네스 비교 |
 | [`inputs/`](inputs/README.md) | 재현용 입력 JSON |
 | [`docs/`](docs/README.md) | 요구사항 추적, 모델 선정 기록 |
 | [`config/`](config/README.md) | 로컬 경로·한도 설정 템플릿 |
