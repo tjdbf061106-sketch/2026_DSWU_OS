@@ -33,7 +33,7 @@
       "deprecated_at": "2026-08-18"
     },
     "solar-mini4.5": null,
-    "solar_mini_note": "이 게이트웨이가 제공하는 Upstage 모델은 solar-pro4 와 solar-pro3 둘뿐이다. solar-mini4.5 는 목록에 없어 이 경로로는 쓸 수 없다."
+    "solar_mini_note": "이 게이트웨이가 제공하는 Upstage 모델은 solar-pro4 와 solar-pro3 둘뿐이다. solar-mini4.5 는 목록에 없어 이 경로로는 쓸 수 없다. 아래 vendor_documented_limits 의 값은 Upstage 문서에서 읽은 것이지 이 게이트웨이가 확인해 준 값이 아니다."
   },
   "headroom": {
     "prompt_vs_context_limit": "3534 / 512000 = 0.7%",
@@ -41,25 +41,98 @@
     "conclusion": "문맥 길이는 이 작업에서 제약이 아니다. 가장 긴 프롬프트도 한계의 1% 미만이고, 가장 긴 출력도 요청한 상한의 3분의 1 아래다. 어느 절도 길이 때문에 잘리지 않았다."
   },
   "reasoning_level_test": {
-    "attempted_on": "2026-12-19",
-    "attempted_values": [
-      "(미지정)",
-      "none",
-      "minimal",
-      "low",
-      "medium",
-      "high",
-      "max",
-      "xhigh",
-      "reasoning={effort:high}"
-    ],
-    "result": "전부 HTTP 402 insufficient_quota. 어느 값이 받아들여지는지 확인하지 못했다.",
-    "quota": {
-      "monthly": 12000.0,
-      "used": 12019.71,
-      "remaining": 0,
-      "renewal_date": "2027-01-01T00:00:00+09:00"
+    "vendor_documentation": {
+      "checked_on": "2026-12-19",
+      "sources": [
+        "https://console.upstage.ai/api/chat",
+        "https://console.upstage.ai/docs/capabilities/generate/reasoning"
+      ],
+      "accepted_values": [
+        "null",
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "solar_pro4_default": "꺼짐. 필드를 안 보내거나 null 이면 추론하지 않는다.",
+      "keeps_reasoning_off": [
+        "(필드 없음)",
+        "null",
+        "none",
+        "minimal"
+      ],
+      "turns_reasoning_on": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "reasoning_tokens_field": "usage.completion_tokens_details.reasoning_tokens",
+      "budget_warning": "추론 토큰은 출력 예산에서 깎인다. max_tokens 가 모자라면 추론이 예산을 다 써서 content 가 null, finish_reason 이 length 로 돌아온다.",
+      "agrees_with_our_log": "문서가 말하는 기본값(꺼짐)과 제출본 로그의 reasoning_tokens=0 이 일치한다. 두 가지가 서로를 뒷받침한다."
     },
-    "conclusion": "Solar Pro 4 가 어떤 reasoning_effort 값을 받는지, 그리고 값을 바꾸면 reasoning_tokens 가 실제로 올라가는지는 확인하지 못했다. 확인하지 못한 값을 스킬에 기본값으로 박지 않았다."
+    "live_test_through_this_gateway": {
+      "attempted_on": "2026-12-19",
+      "attempted_values": [
+        "(미지정)",
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "max",
+        "xhigh",
+        "reasoning={effort:high}"
+      ],
+      "result": "전부 HTTP 402 insufficient_quota.",
+      "quota": {
+        "monthly": 12000.0,
+        "used": 12019.71,
+        "remaining": 0,
+        "renewal_date": "2027-01-01T00:00:00+09:00"
+      },
+      "what_remains_unverified": "BAZE 게이트웨이가 reasoning_effort 를 Upstage 로 그대로 넘기는지. 게이트웨이는 Upstage 가 아니라 중간 프록시이므로 문서만으로는 알 수 없고, 실행으로 확인하지 못했다.",
+      "how_to_check_later": "한도가 돌아온 뒤 --reasoning-effort low 이상으로 돌리고 generation_log.json 의 reasoning_honoured 를 본다. false 면 게이트웨이가 필드를 흘린 것이다."
+    }
+  },
+  "vendor_documented_limits": {
+    "_note": "게이트웨이가 알려 주지 않는 모델의 값. console.upstage.ai 문서에서 읽었다. 실행으로 확인한 값이 아니다.",
+    "checked_on": "2026-12-19",
+    "sources": [
+      "https://console.upstage.ai/docs/models/solar-mini-4-5",
+      "https://console.upstage.ai/api/chat",
+      "https://console.upstage.ai/docs/capabilities/generate/reasoning"
+    ],
+    "solar-mini4.5": {
+      "documented_name": "solar-mini-4-5",
+      "context_length": "512K",
+      "max_output_tokens": "128K",
+      "reasoning_default": "꺼짐. solar-pro4 와 같은 규칙을 따른다.",
+      "keeps_reasoning_off": [
+        "(필드 없음)",
+        "null",
+        "none",
+        "minimal"
+      ],
+      "turns_reasoning_on": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_on_this_gateway": false,
+      "used_in_this_project": false,
+      "why_not": "BAZE 게이트웨이 모델 목록에 없다. 쓰려면 Upstage 콘솔 키로 별도 엔드포인트를 불러야 하는데, 과제는 Solar Pro 4 로 쓰라고 했다."
+    },
+    "solar-pro4": {
+      "documented_name": "solar-pro-4",
+      "context_length": "문서에 숫자가 없다. 게이트웨이가 알려 준 512,000 을 쓴다.",
+      "temperature_default": "1.0 (우리는 0.2 로 낮춰 쓴다)"
+    }
   }
 }

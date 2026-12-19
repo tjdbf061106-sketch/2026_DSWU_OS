@@ -37,6 +37,17 @@ DEFAULT_ENDPOINT = "https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completi
 DEFAULT_MODEL = "solar-pro4"
 # Sentinel for --reasoning-effort: send no reasoning field at all.
 REASONING_OFF = "off"
+# Values the Upstage Chat Completions API documents for reasoning_effort
+# (console.upstage.ai/api/chat, read 2026-12-19).  Sending anything else is a
+# typo, and finding that out after fourteen paid calls is too late.
+REASONING_VALUES = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
+# For Solar Pro 4 the docs say reasoning is off unless turned on: none and
+# minimal keep it off, low and above turn it on.
+REASONING_ON = ("low", "medium", "high", "xhigh", "max")
+# Reasoning tokens are spent out of the completion budget, so a ceiling that is
+# comfortable with reasoning off can be swallowed whole by the reasoning alone,
+# leaving content null.  The docs warn about this; the number is ours.
+MIN_MAX_TOKENS_WITH_REASONING = 16384
 
 
 # --- evidence helpers -------------------------------------------------------
@@ -586,7 +597,15 @@ def call_model(endpoint: str, api_key: str, model: str, system: str, user: str,
     with request.urlopen(req, timeout=timeout) as response:
         body = json.loads(response.read().decode("utf-8"))
     choice = body["choices"][0]
-    return choice["message"]["content"], body.get("usage", {}), choice.get("finish_reason")
+    content = choice["message"].get("content")
+    if content is None:
+        # Documented failure mode: with reasoning on, the reasoning can use the
+        # whole completion budget and the answer never starts.
+        raise SystemExit(
+            f"the model returned no content (finish_reason={choice.get('finish_reason')}). "
+            f"With reasoning on, reasoning tokens come out of --max-tokens "
+            f"(currently {max_tokens}); raise it and run again.")
+    return content, body.get("usage", {}), choice.get("finish_reason")
 
 
 def clean(text: str) -> str:
@@ -617,6 +636,17 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--api-key-env", default="BAZE_API_KEY")
     args = parser.parse_args()
+
+    if args.reasoning_effort != REASONING_OFF and args.reasoning_effort not in REASONING_VALUES:
+        raise SystemExit(
+            f"--reasoning-effort {args.reasoning_effort!r} is not a documented value. "
+            f"Use {REASONING_OFF} (send no field) or one of: {', '.join(REASONING_VALUES)}.")
+    if args.reasoning_effort in REASONING_ON and args.max_tokens < MIN_MAX_TOKENS_WITH_REASONING:
+        raise SystemExit(
+            f"--reasoning-effort {args.reasoning_effort} turns reasoning on, and reasoning "
+            f"tokens are spent out of --max-tokens, which is {args.max_tokens}. The reasoning "
+            f"can use the whole budget and leave no answer. Raise it to at least "
+            f"{MIN_MAX_TOKENS_WITH_REASONING} or run with --reasoning-effort {REASONING_OFF}.")
 
     api_key = os.environ.get(args.api_key_env)
     if not api_key:
@@ -712,7 +742,9 @@ def main() -> None:
         return details.get("reasoning_tokens") or 0
 
     total_reasoning = sum(reasoning_tokens(x) for x in log["sections"])
-    asked_for_reasoning = args.reasoning_effort != REASONING_OFF
+    # none and minimal are documented as keeping reasoning off, so zero
+    # reasoning tokens is the correct outcome for them, not a silent failure.
+    asked_for_reasoning = args.reasoning_effort in REASONING_ON
     log["reasoning_tokens_total"] = total_reasoning
     # False means the server accepted the request but reasoned for zero tokens,
     # i.e. the setting did nothing.  Recording the value is the point: a report

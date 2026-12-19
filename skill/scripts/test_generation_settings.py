@@ -7,12 +7,15 @@ Solar Pro 4 를 실제로 부르지 않는다. `call_model` 과 `model_limits` �
 
     python skill/scripts/test_generation_settings.py
 
-다섯 가지를 본다.
+여덟 가지를 본다.
   1. 기본값에서는 reasoning 필드를 아예 보내지 않는다 (제출본과 같은 조건).
   2. --reasoning-effort 를 주면 그 값이 그대로 전달되고 기록된다.
   3. 값을 보냈는데 서버가 무시하면 (reasoning_tokens=0) 경고하고 거짓으로 기록한다.
   4. 어느 절이든 max_tokens 에 걸려 잘리면 실행을 멈춘다.
   5. 프롬프트가 문맥 한계에 가까워지면 경고한다.
+  6. 문서에 없는 값은 한 번도 부르기 전에 거절한다.
+  7. 추론을 켜면서 max_tokens 가 낮으면 부르기 전에 거절한다.
+  8. 답이 비어 돌아오면 (추론이 예산을 다 쓴 경우) 멈춘다.
 """
 import json
 import os
@@ -27,6 +30,8 @@ sys.path.insert(0, str(ROOT / "skill" / "scripts"))
 os.environ.setdefault("BAZE_API_KEY", "not-used-by-the-stub")
 
 import generate_report as G  # noqa: E402
+
+REAL_CALL_MODEL = G.call_model          # run() 이 G.call_model 을 가짜로 덮어쓰므로 먼저 잡아 둔다
 
 LIMITS = {"context_limit": 512000, "max_output_tokens": 131072,
           "lifecycle": "current", "deprecated_at": None}
@@ -64,6 +69,33 @@ def run(extra_argv, call):
     return json.loads((Path(out) / "generation_log.json").read_text(encoding="utf-8")), None
 
 
+def null_content_stops():
+    """진짜 call_model 에 content: null 응답을 먹여 본다."""
+    import io
+    from urllib import request as urlrequest
+
+    body = json.dumps({
+        "choices": [{"message": {"content": None}, "finish_reason": "length"}],
+        "usage": {"completion_tokens": 4096, "prompt_tokens": 10, "total_tokens": 4106,
+                  "completion_tokens_details": {"reasoning_tokens": 4096}},
+    }).encode("utf-8")
+
+    class FakeResponse(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+
+    real = urlrequest.urlopen
+    urlrequest.urlopen = lambda *a, **k: FakeResponse(body)
+    try:
+        REAL_CALL_MODEL("https://example.invalid/chat/completions", "k", "solar-pro4",
+                        "sys", "user", 0.2, 4096, 10, "max")
+    except SystemExit as exc:
+        return "no content" in str(exc), str(exc)[:70]
+    finally:
+        urlrequest.urlopen = real
+    return False, "멈추지 않았다"
+
+
 def check(label, condition, detail):
     print(f"{'OK  ' if condition else 'FAIL'} {label}: {detail}")
     return condition
@@ -80,13 +112,13 @@ def main() -> None:
                     f"max_tokens={log['max_tokens']} 한계={log['model_limits']['context_limit']}"))
 
     call = stub(reasoning_tokens=800)
-    log, _ = run(["--reasoning-effort", "high"], call)
+    log, _ = run(["--reasoning-effort", "high", "--max-tokens", "32768"], call)
     ok.append(check("지정한 값이 전달되고 반영 여부가 기록된다",
                     set(call.seen) == {"high"} and log["reasoning_honoured"] is True,
                     f"전달값={set(call.seen)} reasoning_tokens 합계={log['reasoning_tokens_total']}"))
 
     call = stub(reasoning_tokens=0)
-    log, _ = run(["--reasoning-effort", "max"], call)
+    log, _ = run(["--reasoning-effort", "max", "--max-tokens", "32768"], call)
     ok.append(check("서버가 설정을 무시하면 거짓으로 기록한다",
                     log["reasoning_honoured"] is False,
                     f"reasoning_tokens 합계={log['reasoning_tokens_total']} "
@@ -103,6 +135,22 @@ def main() -> None:
     ok.append(check("문맥 한계에 가까우면 기록한다",
                     log["max_prompt_tokens"] == 500_000,
                     f"max_prompt_tokens={log['max_prompt_tokens']} / {LIMITS['context_limit']}"))
+
+    call = stub()
+    log, err = run(["--reasoning-effort", "maximum"], call)
+    ok.append(check("문서에 없는 값은 부르기 전에 거절한다",
+                    log is None and not call.seen and "documented" in (err or ""),
+                    f"호출 횟수={len(call.seen)} / {(err or '거절하지 않았다')[:60]}"))
+
+    call = stub()
+    log, err = run(["--reasoning-effort", "max"], call)
+    ok.append(check("추론을 켜면서 max_tokens 가 낮으면 거절한다",
+                    log is None and not call.seen and "reasoning tokens are spent" in (err or ""),
+                    f"호출 횟수={len(call.seen)} / {(err or '거절하지 않았다')[:60]}"))
+
+    # 서버가 content: null 을 돌려주는 경우. call_model 을 거치지 않고 흉내 내면
+    # 의미가 없으므로 진짜 call_model 에 가짜 응답을 먹인다.
+    ok.append(check("답이 비어 돌아오면 멈춘다", *null_content_stops()))
 
     print(f"\n{sum(ok)}/{len(ok)} 통과")
     raise SystemExit(0 if all(ok) else 1)
