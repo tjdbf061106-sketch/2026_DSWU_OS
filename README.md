@@ -12,7 +12,7 @@ Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. �
 | 호출 설정 | 모델 `solar-pro4` · `temperature 0.2` · `max_tokens 4096` · **`reasoning_effort` 미전송(추론 끔)** — 14개 절 전부 `reasoning_tokens=0`. [`model_settings.json`](results/ibuprofen/raw/model_settings.json) |
 | 재현 실행 | 위 설정을 그대로 쓴다. 추론을 켜면 본문이 비어서 돌아온다 — [재현 방법](#-재현-방법) |
 | 참고문헌 | 13절. 사람이 확인한 서지정보만, DOI 10건 |
-| 수치 검증 | 본문 수치 **268개 전부**가 모델 원자료에 있는 값. 미확인 0개 |
+| 수치 검증 | 본문 수치 **270개 전부**가 모델 원자료에 있는 값. 미확인 0개 |
 
 ## 📋 무엇을 했는가
 
@@ -157,7 +157,7 @@ OpenCode는 `SKILL.md`만 읽고 보고서 생성·그림·검증·변환을 스
 CSV, `report/`는 보고서가 만들어진 자리다.
 
 **보고서 파일은 두 곳에 있지만 같은 파일이다.** `results/ibuprofen/report/report.docx` 와
-`report/final_report.docx` 는 SHA-256 이 `cf2c9d68a9c8…` 로 같고, PDF 도 마찬가지다.
+`report/final_report.docx` 는 SHA-256 이 `c7ae95b13ebf…` 로 같고, PDF 도 마찬가지다.
 채점은 `report/` 쪽을 보면 된다. `results/` 쪽을 함께 둔 것은 그 옆에 본문 마크다운과
 생성 기록(`generation_log.json`), 그림 원본이 같이 있어야 이 보고서가 어느 근거에서
 나왔는지 확인할 수 있기 때문이다.

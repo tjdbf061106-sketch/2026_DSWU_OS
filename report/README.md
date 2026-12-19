@@ -4,11 +4,11 @@ Solar Pro 4가 Skill을 읽고 생성한 최종 제출 보고서다.
 
 | 파일 | 크기 | 비고 |
 |---|---:|---|
-| `final_report.docx` | 643 KB | 제출본 |
-| `final_report.pdf` | 1,075 KB | 같은 내용을 PDF로 내보낸 것 |
+| `final_report.docx` | 644 KB | 제출본 |
+| `final_report.pdf` | 1,081 KB | 같은 내용을 PDF로 내보낸 것 |
 
 두 파일은 `results/ibuprofen/report/` 에서 만들어 이곳으로 옮겨 놓은 사본이다.
-바이트까지 같다 — DOCX 의 SHA-256 은 양쪽 모두 `cf2c9d68a9c8…` 다.
+바이트까지 같다 — DOCX 의 SHA-256 은 양쪽 모두 `c7ae95b13ebf…` 다.
 만들어진 자리에는 본문 마크다운(`report.md`), 생성 기록(`generation_log.json`),
 그림 원본(`figures/`)이 함께 있다. 보고서를 다시 만들 때는 그쪽을 고치지 말고
 `skill/SKILL.md` 의 절차를 따른다.
@@ -43,7 +43,7 @@ Solar Pro 4가 Skill을 읽고 생성한 최종 제출 보고서다.
 어긋나도 다른 논문을 가리키는데 수치 점검은 DOI 를 보지 않기 때문이다. 확인하지 못한 항목은
 지어내지 않고 저장소 주소와 커밋으로만 적었다.
 
-보고서에 나온 수치 268개가 모두 모델 원자료에 있는 값임을 `check_numbers.py` 로 확인했다.
+보고서에 나온 수치 270개가 모두 모델 원자료에 있는 값임을 `check_numbers.py` 로 확인했다.
 근거를 찾지 못한 수치는 없다.
 
 근거를 찾을 때는 보고서 자신, `report/` · `harness/` 아래 파일, 그리고 보고서에서 읽어
