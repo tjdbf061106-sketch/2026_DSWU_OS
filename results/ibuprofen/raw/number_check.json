@@ -14,6 +14,7 @@
     "raw/drfp_route_results.json",
     "raw/episuite_results.json",
     "raw/harness_comparison.json",
+    "raw/model_settings.json",
     "raw/model_versions.json",
     "raw/mopac_results.json",
     "raw/parrot_raw.csv",

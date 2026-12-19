@@ -35,6 +35,8 @@ from urllib import error, request
 
 DEFAULT_ENDPOINT = "https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions"
 DEFAULT_MODEL = "solar-pro4"
+# Sentinel for --reasoning-effort: send no reasoning field at all.
+REASONING_OFF = "off"
 
 
 # --- evidence helpers -------------------------------------------------------
@@ -531,8 +533,37 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
 
 
 # --- model call -------------------------------------------------------------
+def model_limits(endpoint: str, api_key: str, model: str) -> dict | None:
+    """Ask the gateway for the model's context and output limits.
+
+    The listing endpoint is not metered, so this costs nothing and pins two
+    numbers that otherwise only live in a vendor web page.  Returns None if the
+    listing cannot be read; the run then goes ahead with the limits unrecorded
+    rather than failing over a bookkeeping call.
+    """
+    url = endpoint.split("/chat/completions")[0] + "/models"
+    try:
+        req = request.Request(url, headers={"Authorization": f"Bearer {api_key}"})
+        with request.urlopen(req, timeout=30) as response:
+            body = json.loads(response.read().decode("utf-8"))
+    except Exception as exc:                      # noqa: BLE001 - never fatal
+        print(f"warning: could not read {url}: {exc}", file=sys.stderr)
+        return None
+    for entry in body.get("data", []):
+        if entry.get("id") == model:
+            return {
+                "context_limit": entry.get("context_limit"),
+                "max_output_tokens": entry.get("max_output_tokens"),
+                "lifecycle": entry.get("lifecycle"),
+                "deprecated_at": entry.get("deprecated_at"),
+            }
+    print(f"warning: {model} is not in {url}", file=sys.stderr)
+    return None
+
+
 def call_model(endpoint: str, api_key: str, model: str, system: str, user: str,
-               temperature: float, max_tokens: int, timeout: float) -> tuple[str, dict]:
+               temperature: float, max_tokens: int, timeout: float,
+               reasoning_effort: str | None = None) -> tuple[str, dict, str | None]:
     payload = {
         "model": model,
         "temperature": temperature,
@@ -542,6 +573,10 @@ def call_model(endpoint: str, api_key: str, model: str, system: str, user: str,
             {"role": "user", "content": user},
         ],
     }
+    # REASONING_OFF means the field is not sent at all, which is what produced
+    # the submitted report.  Any other value is sent verbatim.
+    if reasoning_effort and reasoning_effort != REASONING_OFF:
+        payload["reasoning_effort"] = reasoning_effort
     req = request.Request(
         endpoint,
         data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
@@ -550,7 +585,8 @@ def call_model(endpoint: str, api_key: str, model: str, system: str, user: str,
     )
     with request.urlopen(req, timeout=timeout) as response:
         body = json.loads(response.read().decode("utf-8"))
-    return body["choices"][0]["message"]["content"], body.get("usage", {})
+    choice = body["choices"][0]
+    return choice["message"]["content"], body.get("usage", {}), choice.get("finish_reason")
 
 
 def clean(text: str) -> str:
@@ -572,6 +608,12 @@ def main() -> None:
     parser.add_argument("--prompt", default="skill/templates/report_prompt.md")
     parser.add_argument("--temperature", type=float, default=0.2)
     parser.add_argument("--max-tokens", type=int, default=4096)
+    parser.add_argument(
+        "--reasoning-effort", default=REASONING_OFF,
+        help=(f"'{REASONING_OFF}' (default) sends no reasoning field, which is what "
+              "produced the submitted report. Any other value is passed to the API "
+              "as reasoning_effort. Changing it changes the report, so the whole "
+              "report must be regenerated and re-verified."))
     parser.add_argument("--timeout", type=float, default=600.0)
     parser.add_argument("--api-key-env", default="BAZE_API_KEY")
     args = parser.parse_args()
@@ -619,6 +661,9 @@ def main() -> None:
         "model": args.model,
         "endpoint": args.endpoint,
         "temperature": args.temperature,
+        "max_tokens": args.max_tokens,
+        "reasoning_effort": args.reasoning_effort,
+        "model_limits": model_limits(args.endpoint, api_key, args.model),
         "prompt_template_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest(),
         "sections": [],
     }
@@ -630,8 +675,9 @@ def main() -> None:
         )
         started = time.time()
         try:
-            text, usage = call_model(args.endpoint, api_key, args.model, system, user,
-                                     args.temperature, args.max_tokens, args.timeout)
+            text, usage, finish_reason = call_model(
+                args.endpoint, api_key, args.model, system, user, args.temperature,
+                args.max_tokens, args.timeout, args.reasoning_effort)
         except (error.URLError, error.HTTPError, OSError, KeyError, ValueError) as exc:
             raise SystemExit(f"section {section['key']} failed: {type(exc).__name__}: {exc}")
         elapsed = round(time.time() - started, 2)
@@ -646,9 +692,45 @@ def main() -> None:
                 "\n".join(section["evidence"]).encode("utf-8")).hexdigest(),
             "characters": len(text),
             "usage": usage,
+            "finish_reason": finish_reason,
             "elapsed_seconds": elapsed,
         })
         print(f"{section['key']}: {len(text)} 자 / {elapsed} 초", file=sys.stderr, flush=True)
+
+    # The three things that silently invalidate a run.  None of them raise an
+    # error at the API, so they have to be looked for here.
+    truncated = [x["key"] for x in log["sections"] if x["finish_reason"] == "length"]
+    if truncated:
+        raise SystemExit(
+            "these sections hit the max_tokens ceiling and are cut off mid-text: "
+            + ", ".join(truncated)
+            + f" (--max-tokens {args.max_tokens}). Raise it and run again; "
+              "do not patch the text by hand.")
+
+    def reasoning_tokens(entry: dict) -> int:
+        details = entry["usage"].get("completion_tokens_details") or {}
+        return details.get("reasoning_tokens") or 0
+
+    total_reasoning = sum(reasoning_tokens(x) for x in log["sections"])
+    asked_for_reasoning = args.reasoning_effort != REASONING_OFF
+    log["reasoning_tokens_total"] = total_reasoning
+    # False means the server accepted the request but reasoned for zero tokens,
+    # i.e. the setting did nothing.  Recording the value is the point: a report
+    # that claims a reasoning level it never got is not reproducible.
+    log["reasoning_honoured"] = bool(total_reasoning) if asked_for_reasoning else None
+    if asked_for_reasoning and not total_reasoning:
+        print(
+            f"warning: --reasoning-effort {args.reasoning_effort} was sent but the "
+            "server reported reasoning_tokens=0 for every section. The setting was "
+            "ignored; this report is not a reasoning run.",
+            file=sys.stderr)
+
+    max_prompt = max(x["usage"].get("prompt_tokens", 0) for x in log["sections"])
+    log["max_prompt_tokens"] = max_prompt
+    limit = (log["model_limits"] or {}).get("context_limit")
+    if limit and max_prompt > 0.8 * limit:
+        print(f"warning: largest prompt is {max_prompt} tokens against a context "
+              f"limit of {limit}", file=sys.stderr)
 
     report = out_dir / "report.md"
     report.write_text("\n".join(pieces).rstrip() + "\n", encoding="utf-8")

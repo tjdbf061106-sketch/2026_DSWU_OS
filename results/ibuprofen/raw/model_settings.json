@@ -1,0 +1,65 @@
+{
+  "_note": "제출한 보고서를 만든 Solar Pro 4 호출의 설정과, 게이트웨이가 알려 준 모델 한계. 수치는 generation_log.json 과 /v1/gateway/models 응답에서 그대로 가져왔다.",
+  "run_that_produced_the_submitted_report": {
+    "model": "solar-pro4",
+    "endpoint": "https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions",
+    "temperature": 0.2,
+    "max_tokens_requested": 4096,
+    "reasoning_effort_sent": null,
+    "reasoning_effort_meaning": "요청에 reasoning 관련 필드를 넣지 않았다. 즉 서버 기본값으로 돌았다.",
+    "sections": 14,
+    "reasoning_tokens_per_section": [
+      0
+    ],
+    "reasoning_tokens_total": 0,
+    "observed": "14개 절 전부 reasoning_tokens=0. 이 보고서는 추론을 켜고 만든 것이 아니다.",
+    "max_prompt_tokens": 3534,
+    "max_completion_tokens": 1185,
+    "total_tokens": 40420
+  },
+  "gateway_declared_limits": {
+    "checked_on": "2026-12-19",
+    "source": "https://factchat-cloud.mindlogic.ai/v1/gateway/models",
+    "solar-pro4": {
+      "context_limit": 512000,
+      "max_output_tokens": 131072,
+      "lifecycle": "current",
+      "deprecated_at": null
+    },
+    "solar-pro3": {
+      "context_limit": 128000,
+      "max_output_tokens": 8192,
+      "lifecycle": "legacy",
+      "deprecated_at": "2026-08-18"
+    },
+    "solar-mini4.5": null,
+    "solar_mini_note": "이 게이트웨이가 제공하는 Upstage 모델은 solar-pro4 와 solar-pro3 둘뿐이다. solar-mini4.5 는 목록에 없어 이 경로로는 쓸 수 없다."
+  },
+  "headroom": {
+    "prompt_vs_context_limit": "3534 / 512000 = 0.7%",
+    "completion_vs_max_tokens": "1185 / 4096 = 29%",
+    "conclusion": "문맥 길이는 이 작업에서 제약이 아니다. 가장 긴 프롬프트도 한계의 1% 미만이고, 가장 긴 출력도 요청한 상한의 3분의 1 아래다. 어느 절도 길이 때문에 잘리지 않았다."
+  },
+  "reasoning_level_test": {
+    "attempted_on": "2026-12-19",
+    "attempted_values": [
+      "(미지정)",
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "max",
+      "xhigh",
+      "reasoning={effort:high}"
+    ],
+    "result": "전부 HTTP 402 insufficient_quota. 어느 값이 받아들여지는지 확인하지 못했다.",
+    "quota": {
+      "monthly": 12000.0,
+      "used": 12019.71,
+      "remaining": 0,
+      "renewal_date": "2027-01-01T00:00:00+09:00"
+    },
+    "conclusion": "Solar Pro 4 가 어떤 reasoning_effort 값을 받는지, 그리고 값을 바꾸면 reasoning_tokens 가 실제로 올라가는지는 확인하지 못했다. 확인하지 못한 값을 스킬에 기본값으로 박지 않았다."
+  }
+}

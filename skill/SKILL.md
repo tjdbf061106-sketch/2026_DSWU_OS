@@ -102,8 +102,10 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
     `skill/references/bibliography.json` 에 적는다. **사람이 찾아 확인한 것만 적는다.**
     저자·연도·DOI 를 기억으로 쓰지 않는다. 확인하지 못한 항목은 지어내지 말고 저장소 주소와
     커밋으로만 적는다. 각 항목에 보고서의 어느 대목에 썼는지(`used_for`)를 함께 적는다.
-15. **보고서 작성** Solar Pro 4로만 쓴다.
+15. **보고서 작성** Solar Pro 4로만 쓴다. 호출 설정을 바꾸지 않는다.
     `.venv/Scripts/python.exe skill/scripts/generate_report.py --dir results/<이름> --out results/<이름>/report`
+    이 명령이 쓰는 값이 곧 제출본을 만든 값이다. 아래 "Solar 호출 설정"을 읽고,
+    바꿀 이유가 생기면 그 표부터 고친 뒤 보고서를 통째로 다시 만든다.
 16. **하네스 비교(선택)** 같은 `SKILL.md`와 같은 근거를 다른 하네스에 주고 보고서를 만들게 한 뒤
     `.venv/Scripts/python.exe skill/scripts/compare_harnesses.py --a <A>/report.md --a-label <이름> --b <B>/report.md --b-label <이름> --out results/<이름>/raw/harness_comparison.json`
     문장이 글자까지 같을 필요는 없다. 절 제목, 수치, 그림, 표 캡션이 같으면 재현된 것으로 본다.
@@ -266,6 +268,60 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
 붙이고, 모델은 머리글과 안내 문단만 쓴다.
 
 # 문체와 근거
+
+## Solar 호출 설정
+
+`generate_report.py` 가 보내는 값. 절 열네 개 모두 같은 설정으로 부른다.
+
+| 항목 | 값 | 왜 이 값인가 |
+| --- | --- | --- |
+| `--model` | `solar-pro4` | 과제가 지정한 모델. 보고서를 쓰는 유일한 모델이다. |
+| `--temperature` | `0.2` | 같은 근거에서 같은 문장이 나오도록 낮게 둔다. 0 은 아니다. |
+| `--max-tokens` | `4096` | 가장 긴 절이 1,185 토큰이었다. 상한의 29% 로 여유가 있다. |
+| `--reasoning-effort` | `off` | **제출본을 만든 조건.** 요청에 reasoning 필드를 넣지 않는다. |
+
+`off` 는 "추론을 끈다"가 아니라 "필드를 보내지 않는다"는 뜻이다. 제출한 보고서의
+`generation_log.json` 을 보면 열네 절 전부 `reasoning_tokens` 가 0 이다. 이 보고서는
+추론을 켜고 만든 것이 아니므로, 재현하려면 이 값을 `off` 로 두어야 한다.
+
+`--reasoning-effort` 에 다른 값을 주면 그대로 API 에 `reasoning_effort` 로 전달된다.
+**어떤 값이 받아들여지는지는 확인하지 못했다.** 확인을 시도한 날 계정 한도가 소진되어
+모든 호출이 HTTP 402 로 돌아왔다(`results/<이름>/raw/model_settings.json`). 그래서
+확인하지 않은 값을 기본값으로 박아 두지 않았다. 값을 바꿔 돌릴 때는 `generation_log.json`
+의 `reasoning_honoured` 를 반드시 본다. 요청은 받아들여졌는데 `reasoning_tokens` 가
+0 이면 설정이 무시된 것이고, 그 보고서는 추론 실행이 아니다. 스크립트가 경고를 찍지만
+실행을 멈추지는 않으므로 사람이 로그를 봐야 한다.
+
+설정을 바꾸면 보고서 문장이 달라진다. 절 하나만 다시 만들지 말고 열네 절을 모두 다시
+만든 뒤 `check_numbers.py` 와 쪽수 검사를 처음부터 다시 한다.
+
+### 모델 한계
+
+`/v1/gateway/models` 가 알려 주는 값이다(2026-12-19 확인). 벤더 웹페이지를 옮겨 적지
+말고 이 응답을 쓴다. `generate_report.py` 가 실행할 때마다 다시 읽어
+`generation_log.json` 에 남긴다.
+
+| 모델 | 문맥 한계 | 최대 출력 | 상태 |
+| --- | --- | --- | --- |
+| `solar-pro4` | 512,000 | 131,072 | current |
+| `solar-pro3` | 128,000 | 8,192 | legacy, 2026-08-18 폐기 예정 |
+
+문맥 길이는 이 작업에서 제약이 아니다. 가장 긴 프롬프트가 3,534 토큰으로 한계의 1% 에
+못 미친다. 근거를 절별로 쪼개 주기 때문이다. 한 번에 다 넣으면 달라지겠지만 그러면
+어느 절이 어느 근거를 봤는지 알 수 없게 된다.
+
+`solar-mini4.5` 는 이 게이트웨이 목록에 없다. 이 경로로는 쓸 수 없고, 쓰려면 Upstage
+콘솔 키로 다른 엔드포인트를 불러야 한다. 이 프로젝트는 쓰지 않았다.
+
+### 설정이 어긋났는지 보는 법
+
+API 없이 도는 검사가 있다. 키도 잔액도 필요 없다.
+
+`.venv/Scripts/python.exe skill/scripts/test_generation_settings.py`
+
+기본값이 reasoning 필드를 보내지 않는지, 지정한 값이 그대로 전달되는지, 서버가 무시했을
+때 거짓으로 기록되는지, 절이 `max_tokens` 에 걸려 잘리면 실행이 멈추는지, 프롬프트가
+문맥 한계에 가까우면 기록되는지를 본다. 다섯 가지 모두 통과해야 한다.
 
 보고서 문장 규칙은 `templates/report_prompt.md`에 있다. 이 파일이 Solar Pro 4에게 주는
 시스템 지시이며, 문체를 바꾸려면 이 파일을 고친다.

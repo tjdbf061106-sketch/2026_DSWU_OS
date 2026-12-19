@@ -9,6 +9,7 @@ Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. �
 | 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) · [`report/final_report.pdf`](report/final_report.pdf) |
 | 분량 | 20쪽 (제한 20쪽), 14개 절, 그림 6장, 표 12개 |
 | 보고서 작성 | Solar Pro 4 단독. 사람이 본문을 고치지 않았다 |
+| 호출 설정 | `temperature 0.2` · `max_tokens 4096` · `reasoning_effort` 미전송 (14개 절 전부 `reasoning_tokens=0`) — [`model_settings.json`](results/ibuprofen/raw/model_settings.json) |
 | 참고문헌 | 13절. 사람이 확인한 서지정보만, DOI 10건 |
 | 수치 검증 | 본문 수치 221개가 모델 원자료에 있는 값, 미확인 0개 |
 
