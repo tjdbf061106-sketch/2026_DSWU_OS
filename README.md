@@ -11,7 +11,7 @@ Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. �
 | 보고서 작성 | Solar Pro 4 단독. 사람이 본문을 고치지 않았다 |
 | 호출 설정 | `temperature 0.2` · `max_tokens 4096` · `reasoning_effort` 미전송 (14개 절 전부 `reasoning_tokens=0`) — [`model_settings.json`](results/ibuprofen/raw/model_settings.json) |
 | 참고문헌 | 13절. 사람이 확인한 서지정보만, DOI 10건 |
-| 수치 검증 | 본문 수치 221개가 모델 원자료에 있는 값, 미확인 0개 |
+| 수치 검증 | 본문 수치 220개가 모델 원자료에 있는 값. 나머지 1개는 두 원자료 값의 뺄셈(26.36 − 20.81 = 5.55) |
 
 ## 📋 무엇을 했는가
 
@@ -61,7 +61,7 @@ flowchart TB
     report_model --> numcheck{🔍 모든 수치에 근거가 있나?}
     numcheck -->|미확인 있음| fix[🔁 지시문을 고쳐 다시 생성]
     fix --> report_model
-    numcheck -->|전부 확인| final([✅ DOCX · PDF 19쪽])
+    numcheck -->|전부 확인| final([✅ DOCX · PDF 20쪽])
     final --> harness[🔀 하네스 비교: OpenCode 재실행]
 
     classDef process fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1e3a5f
@@ -182,4 +182,4 @@ API 키·토큰은 저장소에 없다. 환경변수 이름만 적혀 있고(`BA
 - [x] 구조식 이미지와 단계별 반응물을 보고서에 포함했다 — 그림 1·2·4
 - [x] 모델 버전, 입력, 설정, 원본 출력 및 오류 로그를 보존했다 — [`results/ibuprofen/raw/`](results/ibuprofen/raw/), `model_versions.json`
 - [x] Solar Pro 4가 Skill을 읽고 최종 DOCX를 작성했다 — [`generation_log.json`](results/ibuprofen/report/generation_log.json)에 절별 호출 기록
-- [x] 보고서가 20페이지 이하이며 AI 예측과 실험값을 명확히 구분한다 — 19쪽. 실험값은 출처를 표에 병기
+- [x] 보고서가 20페이지 이하이며 AI 예측과 실험값을 명확히 구분한다 — 20쪽. 실험값은 출처를 표에 병기

@@ -28,6 +28,12 @@ URL = re.compile(r"https?://\S+")
 DOI = re.compile(r"\b10\.\d{4,9}/\S+")
 # 보고서가 만들어지는 자리와 다른 하네스의 보고서 사본. 근거로 쓰면 순환 논증이 된다.
 EXCLUDE_PREFIXES = ("report/", "harness/")
+# 보고서에서 읽어 만든 파일. 모델이 내놓은 값이 아니라 보고서의 값을 되비추므로
+# 근거가 될 수 없다. --log 를 주지 않고 돌려도 빠지도록 경로로 못박는다.
+DERIVED_FROM_REPORTS = (
+    "raw/number_check.json",        # 이 검사가 남기는 기록
+    "raw/harness_comparison.json",  # 두 보고서에서 뽑은 수치 목록을 담는다
+)
 EVIDENCE_SUFFIXES = {".json", ".csv", ".md", ".txt"}
 BIBLIOGRAPHY_HEADING = re.compile(r"^##\s*\d+\.\s*참고문헌")
 
@@ -50,6 +56,8 @@ def evidence_files(root: Path, report: Path, log: Path | None = None):
     forbidden = {report.resolve()}
     if log is not None:
         forbidden.add(log.resolve())
+    for rel_derived in DERIVED_FROM_REPORTS:
+        forbidden.add((root / rel_derived).resolve())
     for path in sorted(root.rglob("*")):
         if not path.is_file() or path.suffix.lower() not in EVIDENCE_SUFFIXES:
             continue
@@ -76,9 +84,13 @@ def main():
     ap.add_argument("--report", required=True, type=Path)
     ap.add_argument("--dir", required=True, type=Path)
     ap.add_argument("--no-integers", action="store_true", help="정수는 확인하지 않는다")
-    ap.add_argument("--log", type=Path, help="검사 기록을 JSON 으로 남길 경로")
+    ap.add_argument("--log", type=Path, default=None,
+                    help="검사 기록을 남길 경로. 기본값은 <dir>/raw/number_check.json 이다.")
     args = ap.parse_args()
 
+    # 기본으로 기록을 남긴다. 기록이 근거에 섞이는 일이 없도록 경로를 미리 정해 둔다.
+    if args.log is None:
+        args.log = args.dir / "raw" / "number_check.json"
     used, skipped = evidence_files(args.dir, args.report, args.log)
     decimals, integers = source_numbers(used)
 

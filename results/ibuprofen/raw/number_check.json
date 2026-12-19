@@ -13,7 +13,6 @@
     "raw/drfp_heldout_metrics.json",
     "raw/drfp_route_results.json",
     "raw/episuite_results.json",
-    "raw/harness_comparison.json",
     "raw/model_settings.json",
     "raw/model_versions.json",
     "raw/mopac_results.json",
@@ -50,6 +49,7 @@
     "harness/opencode_generation_log.json",
     "harness/opencode_report.md",
     "harness/README.md",
+    "raw/harness_comparison.json",
     "raw/number_check.json",
     "report/generation_log.json",
     "report/report.md"
@@ -57,5 +57,10 @@
   "exclude_rule": "보고서 자신, report/ · harness/ 아래 파일, 이 검사 기록은 근거로 쓰지 않는다",
   "bibliography_lines_skipped": 40,
   "checked": 221,
-  "unverified": []
+  "unverified": [
+    {
+      "line": 148,
+      "token": "5.55"
+    }
+  ]
 }

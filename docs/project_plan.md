@@ -12,7 +12,7 @@
 | 조건 예측 모델 조합 | ASKCOS v2 context_recommender + Parrot |
 | 수율 예측 모델과 학습 데이터 | Yield-BERT(Buchwald–Hartwig) + DRFP/RandomForest(AstraZeneca ELN). **둘 다 이 경로에 적용 불가로 판정** |
 | 외부 자산의 라이선스·다운로드 방법 | [`docs/model_registry.md`](model_registry.md)에 저장소·커밋·설치 명령을 기록. 가중치와 재고 파일은 저장소에 넣지 않음 |
-| 최종 보고서 형식 | DOCX(제출본)와 PDF를 함께 생성. 19쪽 |
+| 최종 보고서 형식 | DOCX(제출본)와 PDF를 함께 생성. 20쪽 |
 | 선택 추가 분석 | **네 가지 전부 수행** — MOPAC, 3D 입체, EPI Suite, 하네스 비교 |
 
 ## 실행 환경

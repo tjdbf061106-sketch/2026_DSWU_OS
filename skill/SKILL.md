@@ -112,6 +112,10 @@ LLM 호출을 게이트웨이로 보냈다면 경유 사실은 `model_versions.j
     비교할 때는 결과 폴더를 복사해서 쓰고 원래 폴더를 건드리지 않는다.
 17. **점검과 변환**
     `.venv/Scripts/python.exe skill/scripts/check_numbers.py --report results/<이름>/report/report.md --dir results/<이름>`
+    검사 기록은 `results/<이름>/raw/number_check.json` 에 저절로 남는다. 근거를 찾을 때는
+    보고서 자신, `report/` 와 `harness/` 아래 파일, 그리고 보고서에서 읽어 만든 파일
+    (`raw/number_check.json`, `raw/harness_comparison.json`) 을 뺀다. 이 둘을 빼지 않으면
+    보고서 수치가 보고서에서 뽑아낸 목록과 일치하는 것만으로 통과한다.
     근거를 찾지 못한 수치가 0이 될 때까지 10번을 다시 한다. 그 뒤
     `.venv/Scripts/python.exe skill/scripts/md_to_docx.py results/<이름>/report/report.md results/<이름>/report/report.docx`
     쪽수는 Word 로 센다. `python -c "import pymupdf; pymupdf.open('report.docx').page_count"` 처럼
