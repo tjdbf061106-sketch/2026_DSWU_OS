@@ -7,6 +7,7 @@ DRFP + 랜덤 포레스트,시험 반응 수,225
 DRFP + 랜덤 포레스트,MAE(%p),20.81
 DRFP + 랜덤 포레스트,R²,0.2310
 DRFP + 랜덤 포레스트,평균 예측 기준 MAE(%p),26.36
+DRFP + 랜덤 포레스트,평균 예측 기준 대비 MAE 개선(%p),5.55
 Yield-BERT USPTO gram,R² (배포된 평가 기록),0.1166
 Yield-BERT USPTO gram,무작위 대조 R²,-0.0004
 Yield-BERT USPTO milligram,R² (배포된 평가 기록),0.1945

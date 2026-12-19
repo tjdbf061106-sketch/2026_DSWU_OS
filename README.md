@@ -7,11 +7,12 @@ Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. �
 |---|---|
 | 대상 물질 | 이부프로펜 `CC(C)Cc1ccc(cc1)C(C)C(=O)O` |
 | 최종 보고서 | [`report/final_report.docx`](report/final_report.docx) · [`report/final_report.pdf`](report/final_report.pdf) |
-| 분량 | 20쪽 (제한 20쪽), 14개 절, 그림 6장, 표 12개 |
+| 분량 | 20쪽 (제한 20쪽), 14개 절, 그림 6장, 표 13개 |
 | 보고서 작성 | Solar Pro 4 단독. 사람이 본문을 고치지 않았다 |
-| 호출 설정 | `temperature 0.2` · `max_tokens 4096` · `reasoning_effort` 미전송 (14개 절 전부 `reasoning_tokens=0`) — [`model_settings.json`](results/ibuprofen/raw/model_settings.json) |
+| 호출 설정 | 모델 `solar-pro4` · `temperature 0.2` · `max_tokens 4096` · **`reasoning_effort` 미전송(추론 끔)** — 14개 절 전부 `reasoning_tokens=0`. [`model_settings.json`](results/ibuprofen/raw/model_settings.json) |
+| 재현 실행 | 위 설정을 그대로 쓴다. 추론을 켜면 본문이 비어서 돌아온다 — [재현 방법](#-재현-방법) |
 | 참고문헌 | 13절. 사람이 확인한 서지정보만, DOI 10건 |
-| 수치 검증 | 본문 수치 **263개 전부**가 모델 원자료에 있는 값. 미확인 0개 |
+| 수치 검증 | 본문 수치 **268개 전부**가 모델 원자료에 있는 값. 미확인 0개 |
 
 ## 📋 무엇을 했는가
 
@@ -26,7 +27,7 @@ Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. �
 | 수율 | **Yield-BERT USPTO 체크포인트** | **단계별 예측 수율**, 전체 수율 15~32% |
 | 수율 | Yield-BERT Buchwald–Hartwig 체크포인트 | 실행함. 반응 부류가 달라 적용 범위 밖 |
 | 수율 | DRFP + RandomForest | 실행함. 분포 밖 진단값 |
-| 보고서 | **Solar Pro 4** | 13개 절 전부 작성 |
+| 보고서 | **Solar Pro 4** (`solar-pro4`) | 14개 절 전부 작성 |
 
 ### 수율: 어느 체크포인트를 쓰느냐가 갈랐다
 
@@ -156,7 +157,7 @@ OpenCode는 `SKILL.md`만 읽고 보고서 생성·그림·검증·변환을 스
 CSV, `report/`는 보고서가 만들어진 자리다.
 
 **보고서 파일은 두 곳에 있지만 같은 파일이다.** `results/ibuprofen/report/report.docx` 와
-`report/final_report.docx` 는 SHA-256 이 `be33534b033a…` 로 같고, PDF 도 마찬가지다.
+`report/final_report.docx` 는 SHA-256 이 `cf2c9d68a9c8…` 로 같고, PDF 도 마찬가지다.
 채점은 `report/` 쪽을 보면 된다. `results/` 쪽을 함께 둔 것은 그 옆에 본문 마크다운과
 생성 기록(`generation_log.json`), 그림 원본이 같이 있어야 이 보고서가 어느 근거에서
 나왔는지 확인할 수 있기 때문이다.
@@ -183,7 +184,46 @@ CSV, `report/`는 보고서가 만들어진 자리다.
 따로 정리했다. 모델을 다시 돌리지 않고 보고서만 만드는 절차도 거기 있다. 모델 가중치와 재고 파일은 용량과
 라이선스 때문에 저장소에 넣지 않았고, 받는 방법·버전·놓을 경로만 적어 두었다.
 
-### 2. 실행
+### 2. 보고서만 다시 만들기 (가장 가벼운 재현)
+
+**모델을 다시 돌릴 필요가 없다.** 근거 자료 109개와 그림 6장이 저장소에 들어 있고,
+`generate_report.py` 와 `check_numbers.py` 는 **파이썬 표준 라이브러리만 쓴다.**
+설치할 것이 없다.
+
+```bash
+export UPSTAGE_API_KEY=...        # 키는 환경변수로만 전달한다
+python skill/scripts/generate_report.py --dir results/ibuprofen --out /tmp/out \
+    --endpoint https://api.upstage.ai/v1/chat/completions --api-key-env UPSTAGE_API_KEY
+python skill/scripts/check_numbers.py --report /tmp/out/report.md --dir results/ibuprofen
+```
+
+DOCX·PDF 까지 만들려면 `python-docx` 와 Word 가 필요하다(아래 3번).
+
+**호출 설정을 바꾸지 않는다.** 모델은 `solar-pro4`, `reasoning_effort` 는 보내지 않는다.
+이 두 가지가 제출본을 만든 조건이고, 그대로 두면 보고서 구성이 재현된다.
+
+> **추론(reasoning)을 켜려는 경우** Solar Pro 4 는 추론 토큰을 `max_tokens` 예산에서 쓴다.
+> 이 보고서의 절들은 프롬프트가 길어서 추론을 켜면 예산이 먼저 바닥나고 본문이
+> 비어서(`content: null`) 돌아온다. 실측 결과는 아래와 같다.
+>
+> | 설정 | 결과 |
+> |---|---|
+> | 추론 끔, `max_tokens` 4,096 | 14개 절 전부 정상 (**제출본**) |
+> | `reasoning_effort=max`, 4,096 | 첫 절부터 본문 없음 |
+> | `reasoning_effort=max`, 16,384 | 6개 절까지 되고 7번째에서 본문 없음 |
+> | `reasoning_effort=max`, 65,536 | 14개 절 전부 정상. 추론 69,999 토큰, 10.2분 |
+>
+> `--max-tokens` 를 따로 주지 않고 추론만 켜면 스크립트가 예산을 65,536으로 **알아서
+> 올린다.** 직접 낮은 값을 준 경우에는 말없이 바꾸지 않고 멈춘다. 본문이 비어 오면 그
+> 자리에서 멈추므로 빈 절이 조용히 들어가지 않는다.
+>
+> 추론을 켜도 **보고서 구성은 그대로 재현된다** — 절 14개, 그림 6장, 표 줄 131개가 같고
+> 수치는 97.9% 일치했다.
+>
+> `solar-mini-4-5` 로 돌리려면 `--model solar-mini-4-5` 를 쓴다
+> (`solar-mini4.5`, `solar-mini` 는 Upstage 가 받지 않는다).
+
+### 3. 전체 실행
 
 ```bash
 # 1) 입력 준비
@@ -193,17 +233,15 @@ cp inputs/ibuprofen.json results/<이름>/input.json
 #    Solar Pro 4를 읽을 수 있는 하네스에서 skill/SKILL.md 를 실행한다
 ```
 
-보고서 생성만 다시 하려면:
+2번으로 만든 `report.md` 를 DOCX·PDF 로 내보내려면:
 
 ```bash
-export UPSTAGE_API_KEY=...        # 키는 환경변수로만 전달한다
-.venv/Scripts/python skill/scripts/generate_report.py --dir results/ibuprofen --out results/ibuprofen/report \
-    --endpoint https://api.upstage.ai/v1/chat/completions --api-key-env UPSTAGE_API_KEY
-.venv/Scripts/python skill/scripts/check_numbers.py   --report results/ibuprofen/report/report.md --dir results/ibuprofen
 .venv/Scripts/python skill/scripts/md_to_docx.py results/ibuprofen/report/report.md results/ibuprofen/report/report.docx
 powershell -NoProfile -ExecutionPolicy Bypass -File skill/scripts/page_count.ps1 \
     -Docx <절대경로>\report.docx -Pdf <절대경로>\report.pdf
 ```
+
+이 두 단계는 `python-docx` 와 Word 가 필요하다. 쪽수는 `page_count.ps1` 이 찍어 준다.
 
 제출본은 Upstage 직접 호출로 만들었다. BAZE API Gateway 로도 같은 모델을 부를 수 있고
 (`--endpoint`·`--api-key-env` 를 빼면 그쪽이 기본값이다) 보고서 내용에는 차이가 없다.

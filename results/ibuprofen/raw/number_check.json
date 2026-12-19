@@ -62,6 +62,6 @@
   ],
   "exclude_rule": "보고서 자신, report/ · harness/ 아래 파일, 이 검사 기록은 근거로 쓰지 않는다",
   "bibliography_lines_skipped": 40,
-  "checked": 263,
+  "checked": 268,
   "unverified": []
 }

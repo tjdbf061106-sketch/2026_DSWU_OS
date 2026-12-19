@@ -1,7 +1,51 @@
 ---
 name: ai-drug-synthesis-report
-description: 물질 이름과 SMILES를 받아 합성 경로·반응 조건·수율 예측 모델 여섯 개를 실행하고, 그 출력만 근거로 구조 이미지가 들어간 한국어 합성 보고서(20쪽 이하)를 Solar Pro 4로 작성한다. 약물의 합성 경로 예측, 조건·수율 모델 결과 정리, 합성 보고서 작성에 사용한다.
+description: 물질 이름과 SMILES를 받아 합성 경로·반응 조건·수율 예측 모델 여섯 개를 실행하고, 그 출력만 근거로 구조 이미지가 들어간 한국어 합성 보고서(20쪽 이하)를 Solar Pro 4로 작성한다. 보고서를 쓰는 모델은 solar-pro4, reasoning_effort 는 보내지 않는다(추론 끔). 약물의 합성 경로 예측, 조건·수율 모델 결과 정리, 합성 보고서 작성에 사용한다.
 ---
+
+# 보고서를 쓰는 모델과 설정 — 바꾸지 말 것
+
+재현 실행을 하는 사람이 가장 먼저 읽어야 하는 부분이다. 아래가 제출본을 만든 설정이고,
+**이 값을 그대로 쓰면 보고서 구성이 재현된다.** 자세한 설명은 문서 끝의 "Solar 호출 설정".
+
+| 항목 | 값 |
+| --- | --- |
+| 모델 | **`solar-pro4`** (Upstage 응답은 `solar-pro4-260806` 으로 되돌려준다) |
+| 추론 | **끈다.** `reasoning_effort` 필드를 **보내지 않는다** |
+| temperature | `0.2` |
+| max_tokens | `4096` |
+
+```
+.venv/Scripts/python.exe skill/scripts/generate_report.py \
+    --dir results/<이름> --out results/<이름>/report \
+    --endpoint https://api.upstage.ai/v1/chat/completions --api-key-env UPSTAGE_API_KEY
+```
+
+`--reasoning-effort` 의 기본값은 `off` 이고, `off` 는 "추론을 끈다"가 아니라 **"필드를 아예
+보내지 않는다"** 는 뜻이다. 제출본의 `generation_log.json` 을 보면 열네 절 전부
+`reasoning_tokens` 가 0 이다.
+
+**추론을 켜서 돌리려는 경우 반드시 읽을 것.** Solar Pro 4 는 추론 토큰을 `max_tokens`
+예산에서 쓴다. 이 보고서의 절들은 프롬프트가 3,000 토큰을 넘고 답도 길어서, 추론을 켜면
+예산이 먼저 바닥나고 **본문이 비어서(`content: null`) 돌아온다.** 실제로 측정했다.
+
+| 설정 | 결과 |
+| --- | --- |
+| `reasoning_effort` 없음, `max_tokens` 4,096 | 열네 절 전부 정상 (**제출본**) |
+| `reasoning_effort=max`, `max_tokens` 4,096 | 첫 절부터 본문 없음 |
+| `reasoning_effort=max`, `max_tokens` 16,384 | 여섯 절까지 되고 일곱째에서 본문 없음 |
+| `reasoning_effort=max`, `max_tokens` 65,536 | 열네 절 전부 정상. 추론 69,999 토큰, 10.2 분 |
+
+그래서 `--reasoning-effort` 를 켜면서 `--max-tokens` 를 따로 주지 않으면
+`generate_report.py` 가 **예산을 65,536 으로 알아서 올리고** 그 사실을 알린다. 직접 낮은
+값을 준 경우에는 말없이 바꾸지 않고 멈춘다. 본문이 비어 오면 그 자리에서 멈추므로 빈 절이
+조용히 보고서에 들어가는 일은 없다.
+
+한 절의 추론만으로 9,874 토큰까지 간 적이 있다. 예산은 그 추론과 답을 **함께** 담아야 한다.
+
+**`solar-mini-4-5` 로 돌리는 경우** 모델 이름은 `--model solar-mini-4-5` 다
+(`solar-mini4.5` 나 `solar-mini` 는 Upstage 가 받지 않는다). 같은 Skill 로 돌아가지만
+제출본을 만든 모델은 `solar-pro4` 다.
 
 # 입력
 

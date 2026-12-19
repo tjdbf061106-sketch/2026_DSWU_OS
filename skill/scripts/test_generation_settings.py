@@ -14,7 +14,7 @@ Solar Pro 4 를 실제로 부르지 않는다. `call_model` 과 `model_limits` �
   4. 어느 절이든 max_tokens 에 걸려 잘리면 실행을 멈춘다.
   5. 프롬프트가 문맥 한계에 가까워지면 경고한다.
   6. 문서에 없는 값은 한 번도 부르기 전에 거절한다.
-  7. 추론을 켜면서 max_tokens 가 낮으면 부르기 전에 거절한다.
+  7. 추론을 켜면 max_tokens 를 알아서 올리고, 사람이 낮은 값을 직접 주면 거절한다.
   8. 답이 비어 돌아오면 (추론이 예산을 다 쓴 경우) 멈춘다.
 """
 import json
@@ -112,13 +112,13 @@ def main() -> None:
                     f"max_tokens={log['max_tokens']} 한계={log['model_limits']['context_limit']}"))
 
     call = stub(reasoning_tokens=800)
-    log, _ = run(["--reasoning-effort", "high", "--max-tokens", "32768"], call)
+    log, _ = run(["--reasoning-effort", "high", "--max-tokens", "65536"], call)
     ok.append(check("지정한 값이 전달되고 반영 여부가 기록된다",
                     set(call.seen) == {"high"} and log["reasoning_honoured"] is True,
                     f"전달값={set(call.seen)} reasoning_tokens 합계={log['reasoning_tokens_total']}"))
 
     call = stub(reasoning_tokens=0)
-    log, _ = run(["--reasoning-effort", "max", "--max-tokens", "32768"], call)
+    log, _ = run(["--reasoning-effort", "max", "--max-tokens", "65536"], call)
     ok.append(check("서버가 설정을 무시하면 거짓으로 기록한다",
                     log["reasoning_honoured"] is False,
                     f"reasoning_tokens 합계={log['reasoning_tokens_total']} "
@@ -142,9 +142,17 @@ def main() -> None:
                     log is None and not call.seen and "documented" in (err or ""),
                     f"호출 횟수={len(call.seen)} / {(err or '거절하지 않았다')[:60]}"))
 
-    call = stub()
+    # max_tokens 를 주지 않았으면 우리 기본값이 낮은 것이므로 올려서 돌린다.
+    call = stub(reasoning_tokens=800)
     log, err = run(["--reasoning-effort", "max"], call)
-    ok.append(check("추론을 켜면서 max_tokens 가 낮으면 거절한다",
+    ok.append(check("추론을 켜면 max_tokens 를 알아서 올린다",
+                    log is not None and log["max_tokens"] == G.MIN_MAX_TOKENS_WITH_REASONING,
+                    f"기록된 max_tokens={log['max_tokens'] if log else None} / {(err or '')[:60]}"))
+
+    # 사람이 직접 낮은 값을 골랐으면 말없이 바꾸지 않고 멈춘다.
+    call = stub()
+    log, err = run(["--reasoning-effort", "max", "--max-tokens", "4096"], call)
+    ok.append(check("낮은 max_tokens 를 직접 주면 거절한다",
                     log is None and not call.seen and "reasoning tokens are spent" in (err or ""),
                     f"호출 횟수={len(call.seen)} / {(err or '거절하지 않았다')[:60]}"))
 

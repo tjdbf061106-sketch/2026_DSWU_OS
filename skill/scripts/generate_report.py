@@ -47,7 +47,11 @@ REASONING_ON = ("low", "medium", "high", "xhigh", "max")
 # Reasoning tokens are spent out of the completion budget, so a ceiling that is
 # comfortable with reasoning off can be swallowed whole by the reasoning alone,
 # leaving content null.  The docs warn about this; the number is ours.
-MIN_MAX_TOKENS_WITH_REASONING = 16384
+# Measured, not guessed.  With reasoning on, one section's reasoning alone reached
+# 9,874 tokens, and the budget has to hold that plus the answer.  A 16,384 budget ran
+# six sections and then returned an empty body; 65,536 completed all fourteen.
+DEFAULT_MAX_TOKENS = 4096
+MIN_MAX_TOKENS_WITH_REASONING = 65536
 
 
 # --- evidence helpers -------------------------------------------------------
@@ -430,9 +434,13 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 json_block("Yield-BERT 대조군", yields["checks"]["yieldbert"]),
                 json_block("DRFP 회귀 성능", yields["checks"]["drfp_random_forest"]),
                 json_block("USPTO 예측 폭과 무작위 대조 폭(%p)", uspto_overall["spread"]),
+                # 전체 자릿수를 그대로 보여 주면 보고서가 0.19451833224696147 처럼
+                # 베껴 쓴다. 표에 적은 자릿수와 맞춰 둔다.
                 json_block("USPTO 체크포인트 성능", {
-                    name: {k: m[k] for k in ("label", "reported_r2", "reported_r2_source",
-                                             "negative_control_r2", "inverse_transform_note")}
+                    name: {**{k: m[k] for k in ("label", "reported_r2_source",
+                                                "inverse_transform_note")},
+                           "reported_r2": round(m["reported_r2"], 4),
+                           "negative_control_r2": round(m["negative_control_r2"], 4)}
                     for name, m in uspto_yield["models"].items()}),
                 json_block("실행 중 발생한 문제", {
                     "aizynthfinder": "채택한 네 단계 모두 템플릿 라벨이 '0.0 Unrecognized' 로 나와 반응 유형을 제공하지 못했다.",
@@ -684,7 +692,9 @@ def main() -> None:
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
     parser.add_argument("--prompt", default="skill/templates/report_prompt.md")
     parser.add_argument("--temperature", type=float, default=0.2)
-    parser.add_argument("--max-tokens", type=int, default=4096)
+    # default=None so an explicit low value can be told apart from the default,
+    # which is raised automatically when reasoning is on.
+    parser.add_argument("--max-tokens", type=int, default=None)
     parser.add_argument(
         "--reasoning-effort", default=REASONING_OFF,
         help=(f"'{REASONING_OFF}' (default) sends no reasoning field, which is what "
@@ -699,12 +709,26 @@ def main() -> None:
         raise SystemExit(
             f"--reasoning-effort {args.reasoning_effort!r} is not a documented value. "
             f"Use {REASONING_OFF} (send no field) or one of: {', '.join(REASONING_VALUES)}.")
+    # Reasoning tokens come out of the same budget as the answer, so a budget sized
+    # for the answer alone comes back with an empty body.  Raise our own default
+    # rather than refusing to run; only argue with a number the caller chose.
+    explicit_max_tokens = args.max_tokens is not None
+    if args.max_tokens is None:
+        args.max_tokens = DEFAULT_MAX_TOKENS
     if args.reasoning_effort in REASONING_ON and args.max_tokens < MIN_MAX_TOKENS_WITH_REASONING:
-        raise SystemExit(
-            f"--reasoning-effort {args.reasoning_effort} turns reasoning on, and reasoning "
-            f"tokens are spent out of --max-tokens, which is {args.max_tokens}. The reasoning "
-            f"can use the whole budget and leave no answer. Raise it to at least "
-            f"{MIN_MAX_TOKENS_WITH_REASONING} or run with --reasoning-effort {REASONING_OFF}.")
+        if explicit_max_tokens:
+            raise SystemExit(
+                f"--reasoning-effort {args.reasoning_effort} turns reasoning on, and reasoning "
+                f"tokens are spent out of --max-tokens, which you set to {args.max_tokens}. "
+                f"One section's reasoning alone has reached 9,874 tokens, so the answer never "
+                f"starts and the body comes back empty. Pass at least "
+                f"{MIN_MAX_TOKENS_WITH_REASONING}, or run with --reasoning-effort "
+                f"{REASONING_OFF}, which is what produced the submitted report.")
+        print(f"note: --reasoning-effort {args.reasoning_effort} turns reasoning on, so "
+              f"--max-tokens is raised from {DEFAULT_MAX_TOKENS} to "
+              f"{MIN_MAX_TOKENS_WITH_REASONING} for this run. Reasoning is spent out of that "
+              f"budget and {DEFAULT_MAX_TOKENS} leaves no room for the answer.", file=sys.stderr)
+        args.max_tokens = MIN_MAX_TOKENS_WITH_REASONING
 
     api_key = os.environ.get(args.api_key_env)
     if not api_key:

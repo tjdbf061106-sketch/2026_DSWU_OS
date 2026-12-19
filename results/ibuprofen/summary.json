@@ -675,7 +675,9 @@
         "random_forest_trees": 1000,
         "mae_pp": 20.81,
         "r2": 0.231,
-        "mean_baseline_mae_pp": 26.36
+        "mean_baseline_mae_pp": 26.36,
+        "improvement_over_mean_baseline_pp": 5.55,
+        "improvement_note": "26.36 - 20.81 = 5.55. 이 파일의 두 값에서 뺀 값이며 모델이 따로 내놓은 수치가 아니다."
       }
     },
     "reasons": {
