@@ -4,8 +4,8 @@
   "harnesses": [
     {
       "label": "Claude Code",
-      "path": "results/ibuprofen/report/report.md",
-      "characters": 16303,
+      "path": "results/ibuprofen/harness/claude_code_report_run2.md",
+      "characters": 22829,
       "headings": [
         "요약",
         "1. 선택한 물질과 이유",
@@ -18,9 +18,11 @@
         "8. 사용한 모델과 설정",
         "9. 추가 분석 1 — 양자화학 계산으로 본 단계별 열역학",
         "10. 추가 분석 2 — 3차원 구조로 본 반응 자리의 접근성",
-        "11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태"
+        "11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태",
+        "12. 추가 분석 4 — 같은 Skill을 다른 하네스에서 돌린 결과",
+        "13. 참고문헌"
       ],
-      "heading_count": 12,
+      "heading_count": 14,
       "figures": [
         {
           "caption": "그림 1. AiZynthFinder가 채택한 정방향 합성 경로",
@@ -51,22 +53,23 @@
         "표 1 단계별 반응",
         "표 2 SynthEx가 제안한 경로",
         "표 3 단계별 조건 후보 상위 3개",
-        "표 4 단계별 수율 모델 출력",
-        "표 5 단계별 권장 조건과 수율 보고 가능 여부",
+        "표 4 단계별 수율 예측",
+        "표 5 단계별 권장 조건과 예측 수율",
         "표 6 모델 검증 결과",
         "표 7 사용한 모델",
         "표 8 PM7 생성 엔탈피와 실험값 비교",
         "표 9 단계별 반응 엔탈피",
         "표 10 반응 자리의 입체 지표",
-        "표 11 단계 온도에서의 물질 상태"
+        "표 11 단계 온도에서의 물질 상태",
+        "표 12 두 하네스가 만든 보고서 비교"
       ],
-      "table_rows": 118,
-      "number_count": 164
+      "table_rows": 131,
+      "number_count": 226
     },
     {
       "label": "OpenCode",
-      "path": "C:/Users/UserK/AppData/Local/Temp/claude/s/703836296006/scratchpad/harness_opencode/results/ibuprofen/report/report.md",
-      "characters": 16210,
+      "path": "results/ibuprofen/harness/opencode_report_run2.md",
+      "characters": 22248,
       "headings": [
         "요약",
         "1. 선택한 물질과 이유",
@@ -79,9 +82,11 @@
         "8. 사용한 모델과 설정",
         "9. 추가 분석 1 — 양자화학 계산으로 본 단계별 열역학",
         "10. 추가 분석 2 — 3차원 구조로 본 반응 자리의 접근성",
-        "11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태"
+        "11. 추가 분석 3 — 끓는점과 녹는점으로 본 반응 중 상태",
+        "12. 추가 분석 4 — 같은 Skill을 다른 하네스에서 돌린 결과",
+        "13. 참고문헌"
       ],
-      "heading_count": 12,
+      "heading_count": 14,
       "figures": [
         {
           "caption": "그림 1. AiZynthFinder가 채택한 정방향 합성 경로",
@@ -112,17 +117,17 @@
         "표 1 단계별 반응",
         "표 2 SynthEx가 제안한 경로",
         "표 3 단계별 조건 후보 상위 3개",
-        "표 4 단계별 수율 모델 출력",
-        "표 5 단계별 권장 조건과 수율 보고 가능 여부",
+        "표 4 단계별 수율 예측",
         "표 6 모델 검증 결과",
         "표 7 사용한 모델",
         "표 8 PM7 생성 엔탈피와 실험값 비교",
         "표 9 단계별 반응 엔탈피",
         "표 10 반응 자리의 입체 지표",
-        "표 11 단계 온도에서의 물질 상태"
+        "표 11 단계 온도에서의 물질 상태",
+        "표 12 두 하네스가 만든 보고서 비교"
       ],
-      "table_rows": 118,
-      "number_count": 160
+      "table_rows": 131,
+      "number_count": 223
     }
   ],
   "headings": {
@@ -131,20 +136,19 @@
     "only_in_OpenCode": []
   },
   "numbers": {
-    "in_both": 158,
+    "in_both": 221,
     "only_in_Claude Code": [
-      "0.0403",
-      "0.0413",
-      "0.045",
-      "4.11",
-      "5.55",
-      "9812"
+      "72.84",
+      "73.11",
+      "98.7",
+      "131",
+      "8901"
     ],
     "only_in_OpenCode": [
-      "0.0809",
-      "20261217"
+      "95.2",
+      "118"
     ],
-    "agreement_ratio": 0.9518
+    "agreement_ratio": 0.9693
   },
   "figures": {
     "identical": true,
@@ -152,8 +156,10 @@
     "only_in_OpenCode": []
   },
   "table_captions": {
-    "identical": true,
-    "only_in_Claude Code": [],
+    "identical": false,
+    "only_in_Claude Code": [
+      "표 5 단계별 권장 조건과 예측 수율"
+    ],
     "only_in_OpenCode": []
   }
 }
