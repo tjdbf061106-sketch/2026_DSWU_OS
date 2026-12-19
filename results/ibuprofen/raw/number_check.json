@@ -20,6 +20,8 @@
     "raw/parrot_stdout.txt",
     "raw/route_reactions.json",
     "raw/sterics_results.json",
+    "raw/uspto_overall_yield.json",
+    "raw/uspto_yield_results.json",
     "raw/yieldbert_route_results.json",
     "step_classes.json",
     "step_notes.md",
@@ -45,9 +47,13 @@
     "tables/yields.csv"
   ],
   "excluded_from_evidence": [
+    "harness/claude_code_report_run2.md",
     "harness/opencode.json",
     "harness/opencode_generation_log.json",
+    "harness/opencode_generation_log_run2.json",
     "harness/opencode_report.md",
+    "harness/opencode_report_run2.md",
+    "harness/opencode_run2.json",
     "harness/README.md",
     "raw/harness_comparison.json",
     "raw/number_check.json",
@@ -56,11 +62,6 @@
   ],
   "exclude_rule": "보고서 자신, report/ · harness/ 아래 파일, 이 검사 기록은 근거로 쓰지 않는다",
   "bibliography_lines_skipped": 40,
-  "checked": 221,
-  "unverified": [
-    {
-      "line": 148,
-      "token": "5.55"
-    }
-  ]
+  "checked": 263,
+  "unverified": []
 }

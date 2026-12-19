@@ -69,6 +69,11 @@ HEADER_KO = {
     "temperature_C": "온도(°C)",
     "score": "점수",
     "review_flags": "검토 필요 사항",
+    "uspto_gram_percent": "USPTO gram(%)",
+    "uspto_milligram_percent": "USPTO mg(%)",
+    "uspto_control_milligram_percent": "무작위 대조(%)",
+    "yieldbert_bh_raw_percent": "B-H 원시(%)",
+    "yieldbert_bh_applicable": "B-H 수율 적용",
     "yieldbert_raw_percent": "Yield-BERT 원시 출력(%)",
     "drfp_raw_percent": "DRFP 원시 출력(%)",
     "drfp_tree_std_pp": "DRFP 나무 간 표준편차(%p)",
@@ -196,11 +201,19 @@ def json_block(title: str, value) -> str:
 
 # --- sections ---------------------------------------------------------------
 def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict, extra: dict,
-                   step_notes: str, drfp: dict,
+                   step_notes: str, drfp: dict, uspto_yield: dict, uspto_overall: dict,
                    bibliography: str) -> list[dict]:
     target = summary["target"]
     route = summary["route"]
     yields = summary["yields"]
+    # 근거 JSON 의 키가 그대로 본문 문장에 실리는 일이 있어 한국어 이름으로 바꿔 넘긴다.
+    _ov = uspto_overall["overall_yield_percent"]
+    overall_ko = {
+        "USPTO gram 모델": _ov["uspto_gram"],
+        "USPTO milligram 모델": _ov["uspto_milligram"],
+        "두 모델 평균": _ov["reported_mean_of_two"],
+        "무작위 대조": _ov["randomized_control_milligram"],
+    }
 
     drfp_diagnostics = [
         {
@@ -285,7 +298,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "key": "s2",
             "brief": (
                 "`## 2. 합성 경로` 절을 쓴다.\n"
-                "먼저 `![그림 1. AiZynthFinder가 채택한 정방향 합성 경로](figures/fig1_route.png){width=16}` 를 넣는다.\n"
+                "먼저 `![그림 1. AiZynthFinder가 채택한 정방향 합성 경로](figures/fig1_route.png){width=15}` 를 넣는다.\n"
                 "이어서 `표 1. 단계별 반응` 캡션과 함께 주어진 경로 표를 **그대로** 옮긴다.\n"
                 "그 다음 각 단계에서 어떤 결합이 바뀌는지를 단계 설명 자료에 있는 내용만으로 쓴다.\n"
                 "AiZynthFinder의 템플릿 라벨이 네 단계 모두 인식되지 않았다는 사실과, 그래서 반응 유형을\n"
@@ -324,7 +337,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "brief": (
                 "`## 4. 합성 조건` 절을 쓴다.\n"
                 "먼저 `표 3. 단계별 조건 후보 상위 3개` 캡션과 함께 주어진 조건 표를 **그대로** 옮긴다.\n"
-                "이어서 `![그림 2. 단계별 1순위 조건 성분의 구조](figures/fig2_conditions.png){width=16}` 를 넣는다.\n"
+                "이어서 `![그림 2. 단계별 1순위 조건 성분의 구조](figures/fig2_conditions.png){width=15}` 를 넣는다.\n"
                 "두 조건 모델이 어느 단계에서 같은 답을 냈는지 공통 성분 자료를 근거로 쓴다.\n"
                 "ASKCOS 후보 중 검토가 필요한 조합이 있으면 그 이유를 쓴다.\n"
                 "Parrot이 온도를 예측하지 않는다는 점과 두 모델의 점수가 수율이 아니라는 점을 쓴다."
@@ -343,14 +356,29 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "key": "s5",
             "brief": (
                 "`## 5. 산출율(수율)` 절을 쓴다.\n"
-                "`표 4. 단계별 수율 모델 출력` 캡션과 함께 주어진 수율 표를 **그대로** 옮긴다.\n"
-                "두 모델이 모든 단계에서 수율로 쓸 수 없다고 판정된 이유를 각각 한 문단으로 쓴다.\n"
-                "DRFP 진단값(학습 반응과의 최근접 유사도, 나무 간 표준편차)이 그 판정을 어떻게 뒷받침하는지 쓴다.\n"
-                "전체 수율을 계산하지 않았고 수율로 경로 순위를 매기지 않았다는 점을 쓴다.\n"
+                "`표 4. 단계별 수율 예측` 캡션과 함께 주어진 수율 표를 **그대로** 옮긴다.\n"
+                "첫 문단: 보고한 수율이 USPTO 체크포인트에서 나왔다는 것과, 왜 이 체크포인트는 쓸 수 "
+                "있는지를 쓴다. 반응 부류에 묶여 있지 않고 AiZynthFinder 가 경로를 찾은 USPTO 와 같은 "
+                "출처라는 점이다. gram 과 milligram 두 저울 모델을 따로 돌렸고 보고 수율은 둘의 "
+                "평균이라는 것도 쓴다.\n"
+                "둘째 문단: 무작위 대조 열이 무엇인지 쓴다. 반응식을 뒤섞어 학습해 R² 가 0 언저리인 "
+                "체크포인트이고, 입력이 달라져도 거의 같은 값을 내놓는다. 진짜 모델은 단계마다 크게 "
+                "달라진다. 두 폭을 숫자로 비교해 신호가 있다는 근거로 삼는다.\n"
+                "셋째 문단: 전체 수율을 쓴다. 단계 예측을 곱한 값이고 두 저울 모델이 서로 다른 값을 "
+                "주므로 범위로 읽어야 한다. 단계마다 R² 가 낮아 곱하면 불확실성이 커진다는 점과, "
+                "무작위 대조를 곱한 값도 함께 적어 비교할 수 있게 한다.\n"
+                "넷째 문단: Buchwald-Hartwig 체크포인트와 DRFP 회귀는 왜 이 경로에 쓸 수 없는지 쓴다. "
+                "표의 원시 출력 열은 그 두 모델의 영역 밖 진단값이지 수율이 아니다. DRFP 진단값"
+                "(학습 반응과의 최근접 유사도, 나무 간 표준편차)이 그 판정을 어떻게 뒷받침하는지 쓴다.\n"
+                "수율로 경로 순위를 매기지 않았다는 점을 쓴다.\n"
+                "실험으로 측정한 수율이 아니라 예측값이라는 점을 분명히 쓴다.\n"
                 "그림은 넣지 않는다."
             ),
             "evidence": [
                 block("수율 표 (그대로 옮길 것)", tables["yields"]),
+                json_block("USPTO 체크포인트 정보", uspto_yield["models"]),
+                json_block("이 체크포인트를 쓴 이유", {"why": uspto_yield["why_this_checkpoint"]}),
+                json_block("전체 수율", {**uspto_overall, "overall_yield_percent": overall_ko}),
                 json_block("적용 판정 사유", yields["reasons"]),
                 json_block("DRFP 진단값", drfp_diagnostics),
                 json_block("순위 산정 허용 여부", {"ranking_permitted": yields["ranking_permitted"]}),
@@ -360,10 +388,13 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "key": "s6",
             "brief": (
                 "`## 6. 합성 실험에 대한 결론` 절을 쓴다.\n"
-                "`표 5. 단계별 권장 조건과 수율 보고 가능 여부` 캡션의 표를 만든다.\n"
-                "열은 단계, 반응 유형, 권장 조건(ASKCOS 1순위), 온도(°C), 수율 보고 가능 여부로 한다.\n"
+                "`표 5. 단계별 권장 조건과 예측 수율` 캡션의 표를 만든다.\n"
+                "열은 단계, 반응 유형, 권장 조건(ASKCOS 1순위), 온도(°C), 예측 수율(%)로 한다.\n"
+                "예측 수율 열에는 수율 표의 `보고 수율(%)` 값을 그대로 옮긴다. 예·아니오를 쓰지 않는다.\n"
                 "값은 근거 자료에서 가져오고 없는 값은 비워 두지 않고 '예측하지 못함'으로 쓴다.\n"
                 "그 뒤 이 경로를 실제로 시도한다면 무엇이 정해졌고 무엇이 정해지지 않았는지를 두 문단으로 쓴다.\n"
+                "수율은 USPTO 체크포인트로 예측했고 전체 수율도 구했다는 점, 그러나 그 값이 "
+                "실험 측정값이 아니고 단계마다 R² 가 낮아 범위로 읽어야 한다는 점을 쓴다.\n"
                 "이때 표에 이미 있는 단계별 조건과 온도를 문장으로 다시 나열하지 않는다.\n"
                 "표가 말하지 않는 판단만 쓴다.\n"
                 "그림은 넣지 않는다."
@@ -372,6 +403,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 block("경로 표", tables["route_steps"]),
                 block("조건 표", tables["conditions_top3"]),
                 block("수율 표", tables["yields"]),
+                json_block("전체 수율(%)", overall_ko),
             ],
         },
         {
@@ -379,15 +411,29 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "brief": (
                 "`## 7. 모델의 성능과 한계` 절을 쓴다.\n"
                 "`표 6. 모델 검증 결과` 캡션과 함께 주어진 검증 표를 **그대로** 옮긴다.\n"
+                "본문에서 표의 값을 다시 쓸 때는 어느 줄에서 가져왔는지 확인하고 옮긴다. "
+                "gram 과 milligram 처럼 비슷한 줄이 여럿이면 짝을 바꾸지 않도록 한 번에 한 줄씩 "
+                "읽어 쓴다.\n"
                 "이어서 `![그림 3. Yield-BERT의 학습 범위 안 대조군](figures/fig3_yieldbert.png){width=14}` 를 넣는다.\n"
-                "Yield-BERT가 학습 범위 안에서는 정확하고 이 경로에서는 쓸 수 없다는 대비를 수치로 쓴다.\n"
+                "Buchwald-Hartwig 체크포인트가 학습 범위 안에서는 정확하고 이 경로에서는 쓸 수 없다는 대비를 수치로 쓴다.\n"
+                "USPTO 체크포인트는 왜 다른지 한 문단으로 짧게 쓴다. 반응 부류에 묶이지 않아 이 경로에 "
+                "쓸 수 있지만 R² 가 낮다. 예측 폭과 무작위 대조 폭을 근거 자료에서 가져와 저울마다 "
+                "비교하고, 신호는 있으나 정밀하지 않다고 쓴다. 이 R² 가 배포된 평가 기록이고 우리가 "
+                "재현한 값이 아니라는 점도 적는다.\n"
                 "DRFP 회귀가 평균 예측 기준보다 얼마나 나은지 쓴다.\n"
-                "실행 과정에서 실제로 막혔던 일들을 한 문단으로 쓴다."
+                "실행 과정에서 실제로 막혔던 일들을 한 문단으로 쓴다.\n"
+                "절 전체를 네 문단 이내로 쓰고 한 문단은 네 문장을 넘기지 않는다. "
+                "표에 있는 값을 문장으로 그대로 다시 나열하지 않는다."
             ),
             "evidence": [
                 block("검증 표 (그대로 옮길 것)", tables["model_checks"]),
                 json_block("Yield-BERT 대조군", yields["checks"]["yieldbert"]),
                 json_block("DRFP 회귀 성능", yields["checks"]["drfp_random_forest"]),
+                json_block("USPTO 예측 폭과 무작위 대조 폭(%p)", uspto_overall["spread"]),
+                json_block("USPTO 체크포인트 성능", {
+                    name: {k: m[k] for k in ("label", "reported_r2", "reported_r2_source",
+                                             "negative_control_r2", "inverse_transform_note")}
+                    for name, m in uspto_yield["models"].items()}),
                 json_block("실행 중 발생한 문제", {
                     "aizynthfinder": "채택한 네 단계 모두 템플릿 라벨이 '0.0 Unrecognized' 로 나와 반응 유형을 제공하지 못했다.",
                     "askcos": "기본 포트 9901 이 이 컴퓨터의 Windows 예약 포트 구간에 속해 바인딩할 수 없었고 8901 로 바꿔 실행했다.",
@@ -399,7 +445,9 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                         "final_status": (synthex or {}).get("status"),
                         "completed_stages": (synthex or {}).get("completed_stages", []),
                     },
-                    "yield_models": "두 수율 모델 모두 네 단계 전부에서 수율로 쓸 수 없다고 판정됐다.",
+                    "yield_models": ("Buchwald-Hartwig 체크포인트와 DRFP 회귀는 네 단계 전부에서 적용 범위 밖으로 "
+                                     "판정됐다. 같은 저장소의 USPTO 체크포인트는 반응 부류에 묶이지 않아 "
+                                     "이 경로에 적용할 수 있었고, 보고한 수율은 거기서 나왔다."),
                 }),
             ],
         },
@@ -408,7 +456,10 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
             "brief": (
                 "`## 8. 사용한 모델과 설정` 절을 쓴다.\n"
                 "`표 7. 사용한 모델` 캡션의 표를 만든다. 열은 역할, 모델, 버전 또는 커밋, 설정, 실행 여부로 한다.\n"
-                "여섯 모델을 모두 넣는다. 실행하지 않은 모델이 있으면 '실행하지 않음'과 이유를 쓴다.\n"
+                "근거 자료에 있는 모델을 하나도 빼지 말고 모두 넣는다. 실행하지 않은 모델이 있으면 "
+                "'실행하지 않음'과 이유를 쓴다.\n"
+                "적용 여부를 말할 때 역할을 섞지 않는다. 경로 모델과 조건 모델에는 수율 적용 여부를 "
+                "말하지 않는다. 수율 모델 중에서도 적용할 수 있는 것과 없는 것을 구분해 쓴다.\n"
                 "그 뒤 재현에 필요한 사항을 두 문단 이내로 쓴다. API 키 값은 절대 쓰지 않는다.\n"
                 "마지막 문장으로 추가 분석에 쓴 도구는 9절부터 11절에서 따로 적는다고 한 번만 알린다.\n"
                 "그림은 넣지 않는다."
@@ -450,7 +501,7 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "첫 문단에서 무엇을 쟀는지 쓴다. 앞 절에서 최적화한 같은 구조를 썼다는 점, 묻힌 부피 "
                 "비율은 반응 자리에 반지름 3.5 Å 공을 씌워 그 안이 얼마나 차 있는지 센 값이라는 점, "
                 "값이 클수록 시약이 닿기 어렵다는 점을 적는다.\n"
-                "이어서 `![그림 4. 반응 자리의 3차원 공간 채움 구조](figures/fig4_cpk.png){width=16}` 를 넣는다.\n"
+                "이어서 `![그림 4. 반응 자리의 3차원 공간 채움 구조](figures/fig4_cpk.png){width=15}` 를 넣는다.\n"
                 "그 다음 `표 10. 반응 자리의 입체 지표` 캡션의 표를 넣는다.\n"
                 "이어서 `![그림 6. 반응 자리의 묻힌 부피 비율](figures/fig6_buried.png){width=15}` 를 넣는다.\n"
                 "그 뒤 두 문단으로 읽는다. 한 문단은 공격을 받는 자리끼리 비교해 어느 단계가 가장 "
@@ -501,19 +552,26 @@ def build_sections(root: Path, summary: dict, synthex: dict | None, tables: dict
                 "첫 문단에서 무엇을 비교했는지 쓴다. 같은 SKILL.md, 같은 근거 자료, 같은 모델을 주고 "
                 "하네스만 바꾸었다는 점을 적는다. 두 하네스의 이름을 모두 쓴다. 문장이 글자까지 같을 "
                 "필요는 없고 절 구성과 수치와 결론이 같으면 재현된 것으로 본다는 기준을 한 문장으로 "
-                "밝힌다.\n"
+                "밝힌다. 두 번 돌렸고 표와 아래 문단은 **2차 실행** 기준이며, 비교에 넣은 두 판을 "
+                "`harness/` 에 그대로 남겨 두었다는 점도 적는다. 이 문단은 네 문장을 넘기지 "
+                "않는다.\n"
                 "이어서 `표 12. 두 하네스가 만든 보고서 비교` 캡션의 표를 넣는다.\n"
-                "그 뒤 한 문단에서 같게 나온 것을 쓴다. 절 제목, 넣은 그림, 표 캡션, 표의 줄 수가 모두 "
-                "같았다는 점과 수치 일치율을 적는다. 한쪽에만 나온 수치는 서로 어긋나는 값이 아니라 "
-                "어느 보조 수치를 문장에 넣었는지가 달랐을 뿐이라고 쓴다.\n"
-                "다음 문단이 이 절에서 가장 중요하다. 한 군데에서 갈렸다는 사실을 쓴다. 다른 하네스는 "
-                "쪽수를 셀 때 DOCX 파일을 PDF 읽는 도구로 열어 39쪽이라는 값을 얻었고, 20쪽 제한을 "
-                "넘었다고 판단해 생성 스크립트를 고치려 했다. 실제 쪽수는 두 보고서 모두 18쪽이었다. "
-                "원인은 하네스의 능력 차이가 아니라 Skill 문서가 쪽수를 어떻게 세는지 적지 않은 "
-                "것이었다고 쓴다.\n"
-                "마지막 문단에서 그래서 무엇을 고쳤는지 쓴다. Skill 문서에 쪽수는 Word로 세고 DOCX를 "
-                "PDF처럼 열어 세지 않는다는 내용을 넣었다고 적는다. 비교의 쓸모는 두 결과가 같았다는 "
-                "확인보다, 문서가 비워 둔 자리를 찾아낸 데 있었다고 한 문장으로 맺는다."
+                "그 뒤 한 문단에서 2차 실행에서 같게 나온 것을 쓴다. 절 제목, 넣은 그림, 표의 줄 수가 "
+                "모두 같았다는 점과 수치 일치율을 적는다. 한쪽에만 나온 수치는 서로 어긋나는 값이 "
+                "아니라 어느 보조 수치를 문장에 넣었는지가 달랐을 뿐이라고 쓰고, 그 수치가 무엇이었는지 "
+                "적는다. 그 수치 가운데 몇 개는 양쪽 12절이 각자 읽은 비교 결과를 인용한 것이어서 "
+                "자기 자신을 세고 있다는 점을 한 문장으로 밝히고, 실제로 다른 보조 수치가 무엇인지 "
+                "적는다. 이 문단은 네 문장을 넘기지 않는다.\n"
+                "다음 문단이 이 절에서 가장 중요하다. 두 번 모두 **쪽수를 세는 대목**에서 갈렸다는 "
+                "사실을 쓴다. 1차에서는 다른 하네스가 DOCX 를 PDF 읽는 도구로 열어 39쪽이라는 값을 "
+                "얻고 제한을 넘었다고 판단했으며 실제 쪽수는 두 보고서 모두 18쪽이었다. 그래서 Skill "
+                "문서에 쪽수는 Word 로 센다고 적었다. 2차에서는 같은 하네스가 그 Word 호출을 "
+                "PowerShell 한 줄로 직접 짜다 따옴표에서 거듭 막혔고 결국 쪽수를 확인하지 못한 채 "
+                "끝냈다. 세는 방법만 적었을 뿐 실행할 명령을 적어 두지 않은 것이 원인이었다고 쓴다.\n"
+                "그 문단 끝에 이어서, 쪽수를 세고 PDF 로 내보내는 일을 `skill/scripts/page_count.ps1` 한 줄 "
+                "호출로 바꾸어 Skill 문서에 적었다고 쓴다. 그리고 비교의 쓸모는 두 결과가 같았다는 "
+                "확인보다 문서가 비워 둔 자리를 두 번 다 같은 곳에서 찾아낸 데 있었다고 한 문장으로 "
+                "맺는다. 문단을 새로 나누지 않는다. 절 전체를 세 문단으로 쓴다."
             ),
             "evidence": [
                 tables["harness_comparison"],
@@ -665,10 +723,13 @@ def main() -> None:
     synthex_path = root / "synthex_summary.json"
     synthex = json.loads(synthex_path.read_text(encoding="utf-8")) if synthex_path.exists() else None
     extra = json.loads((root / "extra_summary.json").read_text(encoding="utf-8"))
+    uspto_yield = json.loads((root / "raw" / "uspto_yield_results.json").read_text(encoding="utf-8"))
+    uspto_overall = json.loads((root / "raw" / "uspto_overall_yield.json").read_text(encoding="utf-8"))
     # Columns dropped from the printed tables only; tables/*.csv keeps every column.
     drop_columns = {
         "route_steps": ("id", "aizynth_template_label"),
-        "yields": ("id",),
+        # 표가 넓어지면 값이 끊긴다. 아래 열은 본문 문장으로 옮기고 CSV 에는 그대로 둔다.
+        "yields": ("id", "drfp_tree_std_pp", "yieldbert_bh_applicable", "drfp_applicable"),
         # 열이 많으면 인쇄된 표에서 값이 중간에 끊긴다. 아래 열은 다른 열에서 읽어낼 수
         # 있거나 근거 JSON 에 그대로 들어 있으므로 표에서만 뺀다. CSV 는 그대로 둔다.
         "thermo_steps": ("enthalpy_anchored_kj",),
@@ -683,7 +744,7 @@ def main() -> None:
     system = Path(args.prompt).read_text(encoding="utf-8")
     bibliography = render_bibliography(Path("skill/references/bibliography.json"))
     sections = build_sections(root, summary, synthex, tables, extra, step_notes, drfp,
-                              bibliography)
+                              uspto_yield, uspto_overall, bibliography)
 
     name_ko = summary["target"]["name_ko"]
     pieces = [f"# {name_ko} 합성 보고서", ""]
