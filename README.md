@@ -10,7 +10,7 @@ Solar Pro 4가 한국어 보고서를 쓰는 재사용 가능한 Skill이다. �
 | 분량 | 20쪽 (제한 20쪽), 14개 절, 그림 6장, 표 12개 |
 | 보고서 작성 | Solar Pro 4 단독. 사람이 본문을 고치지 않았다 |
 | 참고문헌 | 13절. 사람이 확인한 서지정보만, DOI 10건 |
-| 수치 검증 | 본문 수치 258개 전부 근거 자료에서 확인, 미확인 0개 |
+| 수치 검증 | 본문 수치 221개가 모델 원자료에 있는 값, 미확인 0개 |
 
 ## 📋 무엇을 했는가
 
@@ -130,8 +130,10 @@ CSV, `report/`는 생성된 보고서와 생성 기록이다.
 | `mopac` | — | MOPAC 23.2.6 |
 | `.venv` | 3.10 | 후처리·그림·보고서 (rdkit, drfp, python-docx) |
 
-정확한 버전과 설치 명령, 내려받아야 하는 자산은 [`skill/SKILL.md`](skill/SKILL.md)의 환경 표와
-[`docs/model_registry.md`](docs/model_registry.md)에 있다. 모델 가중치와 재고 파일은 용량과
+정확한 버전과 설치 명령은 [`skill/SKILL.md`](skill/SKILL.md)의 환경 표와
+[`docs/model_registry.md`](docs/model_registry.md)에 있다. **내려받아야 하는 자산**(배포처,
+놓을 경로, 체크섬, 윈도우 호환 수정)은 [`skill/references/assets.md`](skill/references/assets.md)에
+따로 정리했다. 모델을 다시 돌리지 않고 보고서만 만드는 절차도 거기 있다. 모델 가중치와 재고 파일은 용량과
 라이선스 때문에 저장소에 넣지 않았고, 받는 방법·버전·놓을 경로만 적어 두었다.
 
 ### 2. 실행
@@ -151,6 +153,17 @@ export BAZE_API_KEY=...          # 키는 환경변수로만 전달한다
 .venv/Scripts/python skill/scripts/generate_report.py --dir results/ibuprofen --out results/ibuprofen/report
 .venv/Scripts/python skill/scripts/check_numbers.py   --report results/ibuprofen/report/report.md --dir results/ibuprofen
 ```
+
+`check_numbers.py` 는 보고서의 수치가 `raw/` 와 `tables/` 의 값인지 본다. 근거를 찾을 때
+보고서 자신과 `report/` · `harness/` 아래 파일은 뺀다. 그러지 않으면 보고서가 자기 자신과
+일치하는 것만으로 통과해 순환 논증이 된다. 실제로 예전 판이 그랬고, 정수 119종이 보고서에서만
+오던 값이었다. 검사기가 작동하는지는 보고서 사본에 그럴듯한 가짜 값 다섯 개를 넣어 확인했고
+다섯 개 모두 잡혔다.
+
+이 검사가 보이는 것은 **모든 수치가 원자료에서 왔다**는 것까지다. 그 값이 올바른 문맥에
+쓰였는지(단위, 단계 번호, 점수와 수율의 구분)는 숫자 일치만으로는 알 수 없다. 그 부분은
+보고서 4·5절의 해석 규칙과 사람의 검토로 다룬다. 참고문헌 절의 DOI·권·쪽 번호는 화학 결과가
+아니므로 검사에서 뺀다.
 
 > **보고서 본문을 손으로 고치지 않는다.** 문장이 어색하면 `skill/templates/report_prompt.md`나
 > `generate_report.py`의 지시문을 고치고 다시 생성한다. 이 프로젝트에서 실제로 세 번 그렇게 했다.

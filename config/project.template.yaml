@@ -1,34 +1,50 @@
+# 복사해 project.local.yaml 로 쓴다. project.local.yaml 은 .gitignore 에 있다.
+# 비밀 값은 여기에 적지 않는다. 환경변수 이름만 적는다.
+
 project:
-  target_input: inputs/target.example.json
-  output_root: runs
-  report_output: report
+  target_input: inputs/ibuprofen.json
+  output_root: results          # 실행 결과는 results/<물질>/ 아래에 쌓인다
+  report_output: report         # 제출본을 두는 자리
 
 models:
   route:
-    name: null
-    version: null
-    repository: null
-    command: null
+    name: aizynthfinder
+    version: 4.4.1
+    repository: https://github.com/MolecularAI/aizynthfinder
+    config: assets/models/aizynthfinder/config.yml   # 절대경로를 쓰므로 컴퓨터마다 고친다
+  route_second:
+    name: synthex
+    commit: e4ff392
+    repository: https://github.com/schwallergroup/synthex
   conditions:
-    name: null
-    version: null
-    repository: null
-    command: null
+    name: askcos_context_recommender
+    commit: d3422bf
+    endpoint: http://127.0.0.1:8901/api/v2/condition/FP   # 기본 9901 은 윈도우 예약 구간이다
+  conditions_second:
+    name: parrot
+    commit: 0fb2325
+    checkpoint: outputs/Parrot_train_in_USPTO_Condition_enhance
   yield:
-    name: null
-    version: null
-    repository: null
-    command: null
+    name: yield_bert
+    commit: d9e6b87
+    checkpoint: trained_models/buchwald_hartwig/FullCV_01_split_2768/checkpoint-1730-epoch-10
+    applicable: false           # 이 경로의 반응은 학습 범위 밖이다
+  yield_second:
+    name: drfp
+    version: 0.3.7
+    applicable: false
   report:
     provider: upstage
     model: solar-pro4
-    command: null
+    endpoint: https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions
+    temperature: 0.2
 
 credentials:
-  route_api_key_env: null
-  report_api_key_env: null
+  # 값이 아니라 환경변수 '이름'이다.
+  report_api_key_env: BAZE_API_KEY
+  synthex_api_key_env: BAZE_API_KEY
 
 limits:
-  max_route_steps: null
-  max_model_calls: null
   max_report_pages: 20
+
+# 내려받아야 하는 자산과 놓을 경로는 skill/references/assets.md 를 본다.
