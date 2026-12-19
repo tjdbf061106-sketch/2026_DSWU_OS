@@ -4,10 +4,11 @@ Solar Pro 4가 Skill을 읽고 생성한 최종 제출 보고서다.
 
 | 파일 | 크기 | 비고 |
 |---|---:|---|
-| `final_report.docx` | 642 KB | 제출본 |
-| `final_report.pdf` | 1,062 KB | 같은 내용을 PDF로 내보낸 것 |
+| `final_report.docx` | 643 KB | 제출본 |
+| `final_report.pdf` | 1,077 KB | 같은 내용을 PDF로 내보낸 것 |
 
 두 파일은 `results/ibuprofen/report/` 에서 만들어 이곳으로 옮겨 놓은 사본이다.
+바이트까지 같다 — DOCX 의 SHA-256 은 양쪽 모두 `be33534b033a…` 다.
 만들어진 자리에는 본문 마크다운(`report.md`), 생성 기록(`generation_log.json`),
 그림 원본(`figures/`)이 함께 있다. 보고서를 다시 만들 때는 그쪽을 고치지 말고
 `skill/SKILL.md` 의 절차를 따른다.

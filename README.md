@@ -145,15 +145,21 @@ OpenCode는 `SKILL.md`만 읽고 보고서 생성·그림·검증·변환을 스
 | 경로 | 내용 |
 |---|---|
 | [`skill/`](skill/README.md) | **제출용 Skill.** `SKILL.md`(16단계 절차), `scripts/`(20개), `references/`, `templates/` |
-| [`report/`](report/README.md) | 최종 보고서 DOCX·PDF |
-| [`results/ibuprofen/`](results/ibuprofen/) | 실행 결과 전부 — 원본 모델 출력, 표, 그림, 보고서, 하네스 비교 |
+| [`report/`](report/README.md) | **채점용 최종 보고서.** `final_report.docx` · `final_report.pdf` |
+| [`results/ibuprofen/`](results/ibuprofen/) | 실행 결과 전부 — 원본 모델 출력, 표, 그림, 생성 기록, 하네스 비교 |
 | [`inputs/`](inputs/README.md) | 재현용 입력 JSON |
 | [`docs/`](docs/README.md) | 요구사항 추적, 모델 선정 기록 |
 | [`config/`](config/README.md) | 로컬 경로·한도 설정 템플릿 |
 | [`practice/`](practice/README.md) | 수업 중 연습 산출물 (제출 범위 밖) |
 
 `results/ibuprofen/` 안에서 `raw/`는 모델이 낸 원본 출력과 오류, `tables/`는 보고서가 인용하는
-CSV, `report/`는 생성된 보고서와 생성 기록이다.
+CSV, `report/`는 보고서가 만들어진 자리다.
+
+**보고서 파일은 두 곳에 있지만 같은 파일이다.** `results/ibuprofen/report/report.docx` 와
+`report/final_report.docx` 는 SHA-256 이 `be33534b033a…` 로 같고, PDF 도 마찬가지다.
+채점은 `report/` 쪽을 보면 된다. `results/` 쪽을 함께 둔 것은 그 옆에 본문 마크다운과
+생성 기록(`generation_log.json`), 그림 원본이 같이 있어야 이 보고서가 어느 근거에서
+나왔는지 확인할 수 있기 때문이다.
 
 ## ⚙️ 재현 방법
 
