@@ -16,7 +16,7 @@
 | 수율 | DRFP + RandomForest | 0.3.7 / `f3b7134` | ✅ | **적용 불가 판정** |
 | 양자화학 | MOPAC | 23.2.6 (PM7) | ✅ | NIST 실험값으로 검증 |
 | 물성 | EPI Suite | 4.11 (EPA CTS REST) | ✅ | 내려받은 판은 GUI 전용이라 REST 사용 |
-| 보고서 | Solar Pro 4 | `solar-pro4-260806` | ✅ | 본문 전체를 단독 작성 |
+| 보고서 | Solar Pro 4 | `solar-pro-4-260806` | ✅ | 본문 전체를 단독 작성 |
 
 ## 경로
 
@@ -88,7 +88,7 @@ EPA CTS REST(`https://qed.epa.gov/cts/rest/epi/run`)를 썼다. 무기물·강�
 
 ## 보고서
 
-**Solar Pro 4** (`solar-pro4-260806`) — BAZE 게이트웨이의 OpenAI 호환 엔드포인트, 온도 0.2.
+**Solar Pro 4** (Upstage 공개 id `solar-pro-4-260806`, 2026-08-06) — BAZE 게이트웨이의 OpenAI 호환 엔드포인트에 `solar-pro4` 로 요청, 온도 0.2. 게이트웨이는 날짜 없는 별칭만 돌려주므로 어느 스냅숏이 응답했는지는 확인하지 못했다.
 13개 절을 각각 호출해 작성했고 절마다 모델·토큰·근거 해시를
 [`generation_log.json`](../results/ibuprofen/report/generation_log.json)에 남겼다.
 

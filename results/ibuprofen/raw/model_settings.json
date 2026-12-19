@@ -134,5 +134,21 @@
       "context_length": "문서에 숫자가 없다. 게이트웨이가 알려 준 512,000 을 쓴다.",
       "temperature_default": "1.0 (우리는 0.2 로 낮춰 쓴다)"
     }
+  },
+  "model_identifier": {
+    "_note": "보고서 참고문헌 [16] 의 모델 식별자를 어디서 확인했는지.",
+    "checked_on": "2026-12-19",
+    "source": "https://console.upstage.ai/docs/models/history",
+    "upstage_published_id": "solar-pro-4-260806",
+    "upstage_alias": "solar-pro-4",
+    "release_date": "2026-08-06",
+    "sibling_version": {
+      "id": "solar-pro-4-260806-contributor",
+      "released": "2026-11-23"
+    },
+    "what_we_sent": "solar-pro4 (BAZE 게이트웨이가 쓰는 별칭. 하이픈이 하나 적다)",
+    "resolved_snapshot": null,
+    "resolved_snapshot_note": "게이트웨이도 Upstage 문서도 날짜 없는 별칭이 어느 스냅숏으로 가는지 말하지 않는다. 응답 본문도 모델명을 되돌려주지 않아 우리가 받은 스냅숏을 확인하지 못했다.",
+    "correction": "처음에는 solar-pro4-260806 이라고 적었다. 게이트웨이 별칭과 Upstage 날짜 접미사를 섞은 형태로, 어느 쪽에도 없는 문자열이었다. Upstage 버전 이력 페이지를 보고 solar-pro-4-260806 로 고쳤다. 날짜 부분은 맞았다."
   }
 }

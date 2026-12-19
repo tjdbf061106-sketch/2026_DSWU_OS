@@ -310,7 +310,7 @@ PM7 생성 엔탈피의 평균 절대 오차는 4.74 kcal/mol이다. 수소 기�
 - [13] NIST Chemistry WebBook, NIST Standard Reference Database Number 69. National Institute of Standards and Technology, Gaithersburg MD. https://webbook.nist.gov/chemistry/ — PM7 을 검증한 실험 생성 엔탈피 14종 (9절, 표 8)
 - [14] U.S. EPA. Estimation Programs Interface (EPI) Suite, 4.11판. https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface — 끓는점·녹는점 추정 (11절)
 - [15] U.S. EPA. Chemical Transformation Simulator (CTS), EPI Suite 4.11 을 제공하는 REST 서비스. https://qed.epa.gov/cts/ — 11절 물성 질의. 내려받은 EPI Suite 가 화면 전용이라 이쪽을 썼다
-- [16] Upstage. Solar Pro 4 (solar-pro4-260806). BAZE API Gateway 경유. — 보고서 본문 전체 작성
+- [16] Upstage. Solar Pro 4 (solar-pro-4-260806, 2026-08-06). 요청 모델명 solar-pro4, BAZE API Gateway 경유. — 보고서 본문 전체 작성
 
 **코드 저장소**
 
