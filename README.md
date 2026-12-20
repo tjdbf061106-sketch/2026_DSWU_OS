@@ -151,6 +151,7 @@ OpenCode는 `SKILL.md`만 읽고 보고서 생성·그림·검증·변환을 스
 | [`inputs/`](inputs/README.md) | 재현용 입력 JSON |
 | [`docs/`](docs/README.md) | 요구사항 추적, 모델 선정 기록 |
 | [`config/`](config/README.md) | 로컬 경로·한도 설정 템플릿 |
+| [`experiment/`](experiment/README.md) | 안내문 한 장. 계산 증거는 `results/ibuprofen/` 에 있다 |
 
 `results/ibuprofen/` 안에서 `raw/`는 모델이 낸 원본 출력과 오류, `tables/`는 보고서가 인용하는
 CSV, `report/`는 보고서가 만들어진 자리다.
